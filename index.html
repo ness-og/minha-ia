@@ -62,9 +62,9 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smo
 #emptyHero{text-align:center;padding:30px 4px 6px;animation:heroIn .5s cubic-bezier(.22,1,.36,1) both}
 @keyframes heroIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #emptyHero.hidden{display:none}
-.hero-mascot{width:132px;height:132px;margin:0 auto 6px;border-radius:44px;background:radial-gradient(120% 120% at 30% 20%,rgba(183,172,255,.32),rgba(124,108,240,.14) 55%,transparent),var(--surface);border:1px solid var(--border);display:grid;place-items:center;box-shadow:0 18px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);animation:heroFloat 4.2s ease-in-out infinite}
+.hero-mascot{width:152px;height:152px;margin:2px auto 4px;border-radius:50%;background:radial-gradient(120% 120% at 32% 22%,rgba(240,217,174,.22),rgba(124,108,240,.12) 55%,rgba(255,255,255,.02)),var(--surface);border:1px solid rgba(240,217,174,.25);display:grid;place-items:center;box-shadow:0 18px 38px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);animation:heroFloat 4.2s ease-in-out infinite;overflow:hidden}
 @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-.hero-mascot .hero-face{font-size:64px;line-height:1;filter:drop-shadow(0 8px 16px rgba(124,108,240,.35))}
+.hero-mascot svg{width:128px;height:auto;margin-top:8px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.30))}
 #emptyHero h2{margin:14px 0 0;font-size:31px;font-weight:800;letter-spacing:-.035em;line-height:1.15}
 #emptyHero h2 em{font-style:normal;background:linear-gradient(120deg,#B7ACFF,#2DD4BF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 #emptyHero .hero-sub{margin:10px auto 0;font-size:15px;line-height:1.65;color:var(--muted);max-width:470px}
@@ -214,8 +214,8 @@ textarea:disabled{opacity:.5}
   footer{padding-left:12px;padding-right:12px}
   #emptyHero{padding-top:20px}
   #emptyHero h2{font-size:26px}
-  .hero-mascot{width:108px;height:108px;border-radius:36px}
-  .hero-mascot .hero-face{font-size:52px}
+  .hero-mascot{width:128px;height:128px}
+  .hero-mascot svg{width:108px}
   .chips{grid-template-columns:1fr}
   .msg.user .bubble{max-width:86vw}
   .bubble{font-size:15px}
@@ -229,7 +229,7 @@ textarea:disabled{opacity:.5}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 /* ============ MASCOTE LUMI — pelúcia animada em SVG/CSS puro ============ */
-#mascotWrap{--mascot-main:#7C6CF0;--mascot-dark:#5B4ED6;--mascot-light:#B7ACFF;position:fixed;right:16px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:flex;flex-direction:column;align-items:center;gap:4px;width:118px}
+#mascotWrap{--mascot-main:#7C6CF0;--mascot-dark:#5B4ED6;--mascot-light:#B7ACFF;--hair:#DDBB8A;--hair-dark:#C49A67;--face:#FFEFD2;position:fixed;right:16px;bottom:calc(104px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:45;display:flex;flex-direction:column;align-items:center;gap:4px;width:118px}
 #mascotWrap[data-style="rosa"]{--mascot-main:#F06BA8;--mascot-dark:#D14B8C;--mascot-light:#FFC2DC}
 #mascotWrap[data-style="oceano"]{--mascot-main:#3AA7E8;--mascot-dark:#2474C6;--mascot-light:#9AD9FF}
 #mascotWrap[data-style="menta"]{--mascot-main:#2BBFA5;--mascot-dark:#15967F;--mascot-light:#8DEBD9}
@@ -237,7 +237,7 @@ textarea:disabled{opacity:.5}
 #mascotBubble.show{opacity:1;transform:none}
 #mascotBtn{background:none;border:0;padding:0;cursor:pointer;min-height:0!important;min-width:0!important;width:110px;height:118px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 #mascotBtn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:18px}
-#mascotBtn svg{width:110px;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)) drop-shadow(0 4px 16px rgba(124,108,240,.32)) saturate(1.06)}
+#mascotBtn svg{width:110px;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)) drop-shadow(0 4px 16px rgba(196,154,103,.30)) saturate(1.05)}
 .mascot-svg{animation:mascotFloat 3.6s ease-in-out infinite;transform-origin:50% 82%}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
 .m-body-g{transform-box:fill-box;transform-origin:50% 92%;animation:mascotBreath 3.6s ease-in-out infinite}
@@ -311,6 +311,22 @@ textarea:disabled{opacity:.5}
 .mascot-styles span{font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2)}
 .style-dot{width:18px!important;height:18px!important;min-width:18px!important;min-height:18px!important;border-radius:50%;border:2px solid rgba(255,255,255,.25);background:var(--dot);padding:0;cursor:pointer;transition:transform .15s,border-color .15s}
 .style-dot.active{border-color:#fff;transform:scale(1.18)}
+
+/* --- Lumi de crochê: lã cacheada, rostinho creme, roupinha colorida --- */
+.m-hair{fill:url(#lumiHairGrad)}
+.m-hair-curl{fill:url(#lumiHairGrad);stroke:rgba(146,110,66,.35);stroke-width:1}
+.m-curl-line{fill:none;stroke:rgba(146,110,66,.55);stroke-width:1.6;stroke-linecap:round}
+.m-face-shape{fill:url(#lumiFaceGrad)}
+.knit-face{fill:url(#knitDots);opacity:.55}
+.knit-over{fill:url(#knitStitch);opacity:.30}
+.m-outfit{fill:url(#lumiOutfitGrad)}
+.m-outfit-dark{fill:var(--mascot-dark)}
+.m-collar{fill:#FFF4E0}
+.m-hand{fill:url(#lumiFaceGrad);stroke:rgba(146,110,66,.28);stroke-width:1}
+.m-shoe{fill:#7A5A3E}
+.m-heart{fill:#FFF7EA;stroke:rgba(90,50,20,.28);stroke-width:1.4;stroke-dasharray:3.5 2.5}
+.m-body-stitch{fill:none;stroke:rgba(255,255,255,.60);stroke-width:1.6;stroke-dasharray:4 4;stroke-linecap:round}
+.m-brow{stroke:#7A4A34!important;opacity:.65!important}
 /* Transição suave ao mostrar/esconder a mascote flutuante */
 #mascotWrap{transition:opacity .25s ease,transform .25s ease,visibility .25s ease}
 @media(max-width:560px){
@@ -395,7 +411,7 @@ textarea:disabled{opacity:.5}
 <main id="mainScroll">
   <div class="wrap panel active" id="panel-chat">
     <div id="emptyHero">
-      <div class="hero-mascot"><svg viewBox="0 0 200 210" width="96" height="100" aria-hidden="true"><defs><radialGradient id="heroBody" cx="35%" cy="26%" r="88%"><stop offset="0%" stop-color="#B7ACFF"/><stop offset="52%" stop-color="#7C6CF0"/><stop offset="100%" stop-color="#5B4ED6"/></radialGradient><radialGradient id="heroBelly" cx="50%" cy="36%" r="72%"><stop offset="0%" stop-color="#fff" stop-opacity=".96"/><stop offset="100%" stop-color="#fff" stop-opacity=".26"/></radialGradient><radialGradient id="heroCheek" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF8FAB" stop-opacity=".95"/><stop offset="100%" stop-color="#FF9EBB" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="192" rx="40" ry="8" fill="#000" opacity=".22"/><circle cx="55" cy="59" r="18" fill="#7C6CF0"/><circle cx="145" cy="59" r="18" fill="#7C6CF0"/><circle cx="55" cy="60" r="8.5" fill="#FFB3C9"/><circle cx="145" cy="60" r="8.5" fill="#FFB3C9"/><ellipse cx="71" cy="185" rx="16" ry="8.5" fill="#5B4ED6"/><ellipse cx="129" cy="185" rx="16" ry="8.5" fill="#5B4ED6"/><ellipse cx="100" cy="118" rx="56" ry="62" fill="url(#heroBody)"/><ellipse cx="74" cy="80" rx="19" ry="10" fill="#fff" opacity=".3" transform="rotate(-26 74 80)"/><ellipse cx="100" cy="138" rx="34" ry="30" fill="url(#heroBelly)"/><path d="M51 99 Q47 51 100 48 Q153 51 149 99" fill="none" stroke="#B7ACFF" stroke-width="11" stroke-linecap="round" opacity=".95"/><ellipse cx="43" cy="124" rx="11.5" ry="21" fill="#5B4ED6" transform="rotate(18 43 124)"/><ellipse cx="157" cy="124" rx="11.5" ry="21" fill="#5B4ED6" transform="rotate(-18 157 124)"/><g><circle cx="81" cy="106" r="8.4" fill="#221C3F"/><circle cx="84.2" cy="102.6" r="3.1" fill="#fff"/><circle cx="119" cy="106" r="8.4" fill="#221C3F"/><circle cx="122.2" cy="102.6" r="3.1" fill="#fff"/><ellipse cx="63" cy="123" rx="11.5" ry="7" fill="url(#heroCheek)"/><ellipse cx="137" cy="123" rx="11.5" ry="7" fill="url(#heroCheek)"/><ellipse cx="100" cy="117.5" rx="4.2" ry="3" fill="#FF8FAB"/><path d="M91 126 Q100 133 109 126" fill="none" stroke="#221C3F" stroke-width="3.6" stroke-linecap="round"/></g></svg></div>
+      <div class="hero-mascot"><svg viewBox="0 0 200 212" width="134" height="142" aria-hidden="true"><defs><radialGradient id="heroHair" cx="38%" cy="30%" r="80%"><stop offset="0%" stop-color="#F0D9AE"/><stop offset="55%" stop-color="#DDBB8A"/><stop offset="100%" stop-color="#C49A67"/></radialGradient><radialGradient id="heroFace" cx="42%" cy="34%" r="78%"><stop offset="0%" stop-color="#FFF6E6"/><stop offset="70%" stop-color="#FFEFD2"/><stop offset="100%" stop-color="#F7DCB4"/></radialGradient><linearGradient id="heroOutfit" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#B7ACFF"/><stop offset="55%" stop-color="#7C6CF0"/><stop offset="100%" stop-color="#5B4ED6"/></linearGradient><radialGradient id="heroCheek" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FF8FAB" stop-opacity=".95"/><stop offset="100%" stop-color="#FF9EBB" stop-opacity="0"/></radialGradient><pattern id="heroKnit" width="11" height="9" patternUnits="userSpaceOnUse"><path d="M1.5 1.5 L5.5 7 L9.5 1.5" fill="none" stroke="rgba(60,30,10,.28)" stroke-width="1.3" stroke-linecap="round"/></pattern></defs><ellipse cx="100" cy="200" rx="42" ry="7" fill="#000" opacity=".22"/><ellipse cx="70" cy="196" rx="15" ry="7.5" fill="#7A5A3E"/><ellipse cx="130" cy="196" rx="15" ry="7.5" fill="#7A5A3E"/><path d="M57 142 Q100 130 143 142 L150 184 Q151 197 100 197 Q49 197 50 184 Z" fill="url(#heroOutfit)"/><path d="M57 142 Q100 130 143 142 L150 184 Q151 197 100 197 Q49 197 50 184 Z" fill="url(#heroKnit)" opacity=".3"/><path d="M100 178 C88 168 84 160 90 154 C95 150 100 154 100 158 C100 154 105 150 110 154 C116 160 112 168 100 178Z" fill="#FFF7EA"/><ellipse cx="47" cy="160" rx="11" ry="21" fill="#5B4ED6" transform="rotate(20 47 160)"/><circle cx="40" cy="179" r="8.5" fill="url(#heroFace)"/><ellipse cx="153" cy="160" rx="11" ry="21" fill="#5B4ED6" transform="rotate(-20 153 160)"/><circle cx="160" cy="179" r="8.5" fill="url(#heroFace)"/><ellipse cx="100" cy="88" rx="63" ry="61" fill="url(#heroHair)"/><g fill="url(#heroHair)" stroke="rgba(146,110,66,.35)"><circle cx="46" cy="72" r="14"/><circle cx="52" cy="52" r="15"/><circle cx="70" cy="40" r="16"/><circle cx="90" cy="34" r="17"/><circle cx="110" cy="34" r="17"/><circle cx="130" cy="40" r="16"/><circle cx="148" cy="52" r="15"/><circle cx="154" cy="72" r="14"/><circle cx="156" cy="94" r="13"/><circle cx="150" cy="114" r="12"/><circle cx="50" cy="94" r="13"/><circle cx="50" cy="114" r="12"/></g><ellipse cx="100" cy="94" rx="43" ry="47" fill="url(#heroFace)"/><g fill="url(#heroHair)" stroke="rgba(146,110,66,.35)"><circle cx="62" cy="58" r="11"/><circle cx="76" cy="50" r="12"/><circle cx="92" cy="46" r="12"/><circle cx="108" cy="46" r="12"/><circle cx="124" cy="50" r="12"/><circle cx="138" cy="58" r="11"/><circle cx="56" cy="76" r="10"/><circle cx="144" cy="76" r="10"/></g><g fill="none" stroke="rgba(146,110,66,.55)" stroke-width="1.6" stroke-linecap="round"><path d="M72 50 q6 -6 11 -1"/><path d="M102 44 q6 -5 11 0"/><path d="M128 52 q6 -4 10 1"/></g><g><circle cx="82" cy="96" r="7.5" fill="#231815"/><circle cx="84.8" cy="92.8" r="2.6" fill="#fff"/><circle cx="79.8" cy="99" r="1.1" fill="#fff" opacity=".9"/><circle cx="118" cy="96" r="7.5" fill="#231815"/><circle cx="120.8" cy="92.8" r="2.6" fill="#fff"/><circle cx="115.8" cy="99" r="1.1" fill="#fff" opacity=".9"/><ellipse cx="68" cy="112" rx="10" ry="6" fill="url(#heroCheek)"/><ellipse cx="132" cy="112" rx="10" ry="6" fill="url(#heroCheek)"/><path d="M97 106 Q100 109 103 106" fill="none" stroke="#C97B63" stroke-width="2.2" stroke-linecap="round"/><path d="M90 118 Q100 126 110 118" fill="none" stroke="#5B3428" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 2.5"/></g></svg></div>
       <h2>Olá, eu sou a <em>Lumi</em></h2>
       <p class="hero-sub">Pergunte qualquer coisa — famosos, países, ciência, história, curiosidades e dúvidas do dia a dia. Respondo <strong>direto, em português</strong>.</p>
       <div class="hero-credits"><span>Você tem</span><b>100 créditos</b><span>• 1 por pergunta • +50 a cada hora</span></div>
@@ -630,27 +646,34 @@ O jogo se passa no estado fictício de Leonida</textarea>
 <div id="mascotWrap" data-state="idle" data-tab="chat" data-style="violeta">
   <div id="mascotBubble" role="status" aria-live="polite"></div>
   <button id="mascotBtn" aria-label="Lumi, a mascote — tocar para ela reagir">
-    <svg class="mascot-svg" viewBox="0 0 200 210" role="img" aria-label="Lumi, mascote de pelúcia da Lumi AI">
+    <svg class="mascot-svg" viewBox="0 0 200 212" role="img" aria-label="Lumi, mascote de crochê da Lumi AI">
       <defs>
-        <radialGradient id="lumiBodyGrad" cx="35%" cy="26%" r="88%">
+        <radialGradient id="lumiHairGrad" cx="38%" cy="30%" r="80%">
+          <stop offset="0%" stop-color="#F0D9AE"/>
+          <stop offset="55%" stop-color="#DDBB8A"/>
+          <stop offset="100%" stop-color="#C49A67"/>
+        </radialGradient>
+        <radialGradient id="lumiFaceGrad" cx="42%" cy="34%" r="78%">
+          <stop offset="0%" stop-color="#FFF6E6"/>
+          <stop offset="70%" stop-color="#FFEFD2"/>
+          <stop offset="100%" stop-color="#F7DCB4"/>
+        </radialGradient>
+        <linearGradient id="lumiOutfitGrad" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" style="stop-color:var(--mascot-light)"/>
-          <stop offset="52%" style="stop-color:var(--mascot-main)"/>
+          <stop offset="55%" style="stop-color:var(--mascot-main)"/>
           <stop offset="100%" style="stop-color:var(--mascot-dark)"/>
-        </radialGradient>
-        <radialGradient id="lumiBellyGrad" cx="50%" cy="36%" r="72%">
-          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>
-          <stop offset="68%" stop-color="#FFFFFF" stop-opacity=".58"/>
-          <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".26"/>
-        </radialGradient>
+        </linearGradient>
         <radialGradient id="lumiCheekGrad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FF8FAB" stop-opacity=".95"/>
           <stop offset="58%" stop-color="#FF9EBB" stop-opacity=".62"/>
           <stop offset="100%" stop-color="#FF9EBB" stop-opacity="0"/>
         </radialGradient>
-        <radialGradient id="lumiEarGrad" cx="38%" cy="32%" r="78%">
-          <stop offset="0%" style="stop-color:var(--mascot-light)"/>
-          <stop offset="100%" style="stop-color:var(--mascot-dark)"/>
-        </radialGradient>
+        <pattern id="knitStitch" width="11" height="9" patternUnits="userSpaceOnUse">
+          <path d="M1.5 1.5 L5.5 7 L9.5 1.5" fill="none" stroke="rgba(60,30,10,.28)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+        </pattern>
+        <pattern id="knitDots" width="7" height="7" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r=".9" fill="rgba(150,100,60,.20)"/>
+        </pattern>
       </defs>
       <!-- brilhos de comemoração -->
       <g class="acc acc-sparkles" fill="#FFD94D">
@@ -659,74 +682,86 @@ O jogo se passa no estado fictício de Leonida</textarea>
         <path d="M164 118l2 4.8 4.8 2-4.8 2-2 4.8-2-4.8-4.8-2 4.8-2z"/>
       </g>
       <!-- pontinhos de pensamento -->
-      <g class="acc acc-think" fill="#B7ACFF">
+      <g class="acc acc-think" fill="#E9C893">
         <circle cx="152" cy="26" r="4"/>
         <circle cx="166" cy="16" r="5"/>
         <circle cx="182" cy="10" r="6"/>
       </g>
-      <!-- sombra -->
-      <ellipse cx="100" cy="192" rx="40" ry="8" fill="#000" opacity=".22"/>
-      <!-- coroinha do Premium -->
-      <g class="acc acc-crown">
-        <path d="M72 40 L82 18 L94 34 L100 14 L106 34 L118 18 L128 40 Z" fill="#FFC93C" stroke="#E8A812" stroke-width="2.5" stroke-linejoin="round"/>
-        <rect x="72" y="38" width="56" height="7" rx="3.5" fill="#E8A812"/>
-        <circle cx="100" cy="30" r="3.4" fill="#2DD4BF"/>
-        <circle cx="83" cy="33" r="2.6" fill="#F472B6"/>
-        <circle cx="117" cy="33" r="2.6" fill="#F472B6"/>
-      </g>
       <g class="m-body-g">
-        <!-- orelhinhas de pelúcia com degradê e brilho -->
-        <circle class="m-ear" cx="55" cy="59" r="18"/>
-        <circle class="m-ear" cx="145" cy="59" r="18"/>
-        <circle class="m-ear-inner" cx="55" cy="60" r="8.5"/>
-        <circle class="m-ear-inner" cx="145" cy="60" r="8.5"/>
-        <ellipse cx="49" cy="52" rx="5" ry="3" fill="#fff" opacity=".28" transform="rotate(-24 49 52)"/>
-        <ellipse cx="139" cy="52" rx="5" ry="3" fill="#fff" opacity=".28" transform="rotate(-24 139 52)"/>
-        <!-- pezinhos -->
-        <ellipse class="m-foot" cx="71" cy="185" rx="16" ry="8.5"/>
-        <ellipse class="m-foot" cx="129" cy="185" rx="16" ry="8.5"/>
-        <!-- corpinho de pelúcia: degradê suave, brilho e barriguinha costurada -->
-        <ellipse class="m-body" cx="100" cy="118" rx="56" ry="62"/>
-        <ellipse class="m-sheen" cx="74" cy="80" rx="19" ry="10" transform="rotate(-26 74 80)"/>
-        <ellipse class="m-belly" cx="100" cy="138" rx="34" ry="30"/>
-        <ellipse class="m-stitch" cx="100" cy="138" rx="29.5" ry="25.5"/>
-        <ellipse class="m-foot-pad" cx="71" cy="186" rx="7" ry="3.6"/>
-        <ellipse class="m-foot-pad" cx="129" cy="186" rx="7" ry="3.6"/>
-        <!-- capuz de pelúcia: faixa fofinha sobre a cabecinha + pompons laterais -->
-        <path class="m-hood" d="M51 99 Q47 51 100 48 Q153 51 149 99"/>
-        <circle class="m-fluff" cx="50" cy="95" r="8.5"/>
-        <circle class="m-fluff" cx="150" cy="95" r="8.5"/>
-        <circle class="m-fluff" cx="72" cy="56" r="7"/>
-        <circle class="m-fluff" cx="128" cy="56" r="7"/>
-        <!-- prendedorzinho de estrelinha no capuz -->
-        <path d="M150 76l1.9 4.3 4.3 1.9-4.3 1.9-1.9 4.3-1.9-4.3-4.3-1.9 4.3-1.9z" fill="#FFD94D" stroke="#E8A812" stroke-width="1.2" stroke-linejoin="round"/>
-        <!-- bracinhos -->
-        <g class="m-arm m-arm-left"><ellipse class="m-arm-shape" cx="43" cy="124" rx="11.5" ry="21" transform="rotate(18 43 124)"/></g>
-        <g class="m-arm m-arm-right"><ellipse class="m-arm-shape" cx="157" cy="124" rx="11.5" ry="21" transform="rotate(-18 157 124)"/></g>
+        <!-- sombra -->
+        <ellipse cx="100" cy="200" rx="42" ry="7" fill="#000" opacity=".22"/>
+        <!-- sapatinhos de lã -->
+        <ellipse class="m-shoe" cx="70" cy="196" rx="15" ry="7.5"/>
+        <ellipse class="m-shoe" cx="130" cy="196" rx="15" ry="7.5"/>
+        <!-- corpinho: roupinha de crochê na cor do estilo escolhido -->
+        <path class="m-outfit" d="M57 142 Q100 130 143 142 L150 184 Q151 197 100 197 Q49 197 50 184 Z"/>
+        <path class="knit-over" d="M57 142 Q100 130 143 142 L150 184 Q151 197 100 197 Q49 197 50 184 Z"/>
+        <path class="m-body-stitch" d="M63 149 Q100 139 137 149 L142 181 Q100 189 58 181 Z"/>
+        <!-- golinha creme de crochê -->
+        <g class="m-collar"><circle cx="78" cy="140" r="5.5"/><circle cx="92" cy="144" r="5.5"/><circle cx="108" cy="144" r="5.5"/><circle cx="122" cy="140" r="5.5"/><path d="M74 138 Q100 150 126 138 L126 146 Q100 156 74 146 Z"/></g>
+        <!-- coraçãozinho costurado no peito -->
+        <path class="m-heart" d="M100 178 C88 168 84 160 90 154 C95 150 100 154 100 158 C100 154 105 150 110 154 C116 160 112 168 100 178Z"/>
+        <!-- bracinhos: manguinha colorida + mãozinha creme -->
+        <g class="m-arm m-arm-left"><ellipse class="m-outfit-dark" cx="47" cy="160" rx="11" ry="21" transform="rotate(20 47 160)"/><circle class="m-hand" cx="40" cy="179" r="8.5"/></g>
+        <g class="m-arm m-arm-right"><ellipse class="m-outfit-dark" cx="153" cy="160" rx="11" ry="21" transform="rotate(-20 153 160)"/><circle class="m-hand" cx="160" cy="179" r="8.5"/></g>
+        <!-- cabecinha: lã cacheada em volta do rostinho creme -->
+        <ellipse class="m-hair" cx="100" cy="88" rx="63" ry="61"/>
+        <g>
+          <circle class="m-hair-curl" cx="46" cy="72" r="14"/><circle class="m-hair-curl" cx="52" cy="52" r="15"/>
+          <circle class="m-hair-curl" cx="70" cy="40" r="16"/><circle class="m-hair-curl" cx="90" cy="34" r="17"/>
+          <circle class="m-hair-curl" cx="110" cy="34" r="17"/><circle class="m-hair-curl" cx="130" cy="40" r="16"/>
+          <circle class="m-hair-curl" cx="148" cy="52" r="15"/><circle class="m-hair-curl" cx="154" cy="72" r="14"/>
+          <circle class="m-hair-curl" cx="156" cy="94" r="13"/><circle class="m-hair-curl" cx="150" cy="114" r="12"/>
+          <circle class="m-hair-curl" cx="50" cy="94" r="13"/><circle class="m-hair-curl" cx="50" cy="114" r="12"/>
+        </g>
+        <!-- rostinho creme oval, com texturinha de pontinhos -->
+        <ellipse class="m-face-shape" cx="100" cy="94" rx="43" ry="47"/>
+        <ellipse class="knit-face" cx="100" cy="94" rx="43" ry="47"/>
+        <!-- cachinhos da franja sobre a testa -->
+        <g>
+          <circle class="m-hair-curl" cx="62" cy="58" r="11"/><circle class="m-hair-curl" cx="76" cy="50" r="12"/>
+          <circle class="m-hair-curl" cx="92" cy="46" r="12"/><circle class="m-hair-curl" cx="108" cy="46" r="12"/>
+          <circle class="m-hair-curl" cx="124" cy="50" r="12"/><circle class="m-hair-curl" cx="138" cy="58" r="11"/>
+          <circle class="m-hair-curl" cx="56" cy="76" r="10"/><circle class="m-hair-curl" cx="144" cy="76" r="10"/>
+          <circle class="m-hair-curl" cx="54" cy="96" r="9"/><circle class="m-hair-curl" cx="146" cy="96" r="9"/>
+        </g>
+        <path class="m-curl-line" d="M72 50 q6 -6 11 -1"/>
+        <path class="m-curl-line" d="M102 44 q6 -5 11 0"/>
+        <path class="m-curl-line" d="M128 52 q6 -4 10 1"/>
+        <path class="m-curl-line" d="M50 84 q-5 5 -1 10"/>
+        <path class="m-curl-line" d="M150 84 q5 5 1 10"/>
         <!-- rostinho -->
         <g class="m-face">
-          <path class="m-brow" d="M72 93 Q81 89.5 90 93"/>
-          <path class="m-brow" d="M110 93 Q119 89.5 128 93"/>
-          <g class="m-eyes-normal" fill="#221C3F">
-            <g class="m-eye"><circle cx="81" cy="106" r="8.4"/><circle cx="84.2" cy="102.6" r="3.1" fill="#fff"/><circle cx="78.4" cy="109.2" r="1.4" fill="#fff" opacity=".9"/></g>
-            <g class="m-eye"><circle cx="119" cy="106" r="8.4"/><circle cx="122.2" cy="102.6" r="3.1" fill="#fff"/><circle cx="116.4" cy="109.2" r="1.4" fill="#fff" opacity=".9"/></g>
+          <path class="m-brow" d="M73 84 Q82 80.5 91 84"/>
+          <path class="m-brow" d="M109 84 Q118 80.5 127 84"/>
+          <g class="m-eyes-normal" fill="#231815">
+            <g class="m-eye"><circle cx="82" cy="96" r="7.5"/><circle cx="84.8" cy="92.8" r="2.6" fill="#fff"/><circle cx="79.8" cy="99" r="1.1" fill="#fff" opacity=".9"/></g>
+            <g class="m-eye"><circle cx="118" cy="96" r="7.5"/><circle cx="120.8" cy="92.8" r="2.6" fill="#fff"/><circle cx="115.8" cy="99" r="1.1" fill="#fff" opacity=".9"/></g>
           </g>
-          <g class="m-eyes-happy" fill="none" stroke="#221C3F" stroke-width="4" stroke-linecap="round">
-            <path d="M72 108 Q81 97 90 108"/>
-            <path d="M110 108 Q119 97 128 108"/>
+          <g class="m-eyes-happy" fill="none" stroke="#231815" stroke-width="4" stroke-linecap="round">
+            <path d="M73 98 Q82 87 91 98"/>
+            <path d="M109 98 Q118 87 127 98"/>
           </g>
-          <g class="m-eyes-sad" fill="none" stroke="#221C3F" stroke-width="4" stroke-linecap="round">
-            <path d="M72 104 Q81 112 90 106"/>
-            <path d="M110 106 Q119 112 128 104"/>
+          <g class="m-eyes-sad" fill="none" stroke="#231815" stroke-width="4" stroke-linecap="round">
+            <path d="M73 94 Q82 102 91 96"/>
+            <path d="M109 96 Q118 102 127 94"/>
           </g>
-          <ellipse class="m-cheek" cx="63" cy="123" rx="11.5" ry="7"/>
-          <ellipse class="m-cheek" cx="137" cy="123" rx="11.5" ry="7"/>
-          <ellipse class="m-nose" cx="100" cy="117.5" rx="4.2" ry="3"/>
-          <path class="m-mouth-idle" d="M91 126 Q100 133 109 126" fill="none" stroke="#221C3F" stroke-width="3.6" stroke-linecap="round"/>
-          <g class="m-mouth-talk"><ellipse cx="100" cy="129" rx="6" ry="6.5" fill="#5B2340"/><ellipse cx="100" cy="132" rx="3.6" ry="2.2" fill="#FF8FA8"/></g>
-          <path class="m-mouth-happy" d="M88 124 Q100 140 112 124 Q100 130 88 124 Z" fill="#5B2340"/>
-          <path class="m-mouth-sad" d="M91 133 Q100 126 109 133" fill="none" stroke="#221C3F" stroke-width="3.6" stroke-linecap="round"/>
-          <circle class="m-mouth-think" cx="110" cy="130" r="3.4" fill="#221C3F"/>
+          <ellipse class="m-cheek" cx="68" cy="112" rx="10" ry="6"/>
+          <ellipse class="m-cheek" cx="132" cy="112" rx="10" ry="6"/>
+          <path d="M97 106 Q100 109 103 106" fill="none" stroke="#C97B63" stroke-width="2.2" stroke-linecap="round"/>
+          <path class="m-mouth-idle" d="M90 118 Q100 126 110 118" fill="none" stroke="#5B3428" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 2.5"/>
+          <g class="m-mouth-talk"><ellipse cx="100" cy="121" rx="6" ry="6.5" fill="#5B2340"/><ellipse cx="100" cy="124" rx="3.6" ry="2.2" fill="#FF8FA8"/></g>
+          <path class="m-mouth-happy" d="M88 116 Q100 132 112 116 Q100 122 88 116 Z" fill="#5B2340"/>
+          <path class="m-mouth-sad" d="M91 125 Q100 118 109 125" fill="none" stroke="#5B3428" stroke-width="3" stroke-linecap="round" stroke-dasharray="4 2.5"/>
+          <circle class="m-mouth-think" cx="110" cy="122" r="3.4" fill="#5B3428"/>
+        </g>
+        <!-- coroinha do Premium, sobre os cachinhos -->
+        <g class="acc acc-crown">
+          <path d="M72 32 L82 10 L94 26 L100 6 L106 26 L118 10 L128 32 Z" fill="#FFC93C" stroke="#E8A812" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="72" y="30" width="56" height="7" rx="3.5" fill="#E8A812"/>
+          <circle cx="100" cy="22" r="3.4" fill="#2DD4BF"/>
+          <circle cx="83" cy="25" r="2.6" fill="#F472B6"/>
+          <circle cx="117" cy="25" r="2.6" fill="#F472B6"/>
         </g>
         <!-- acessório: plaquinha de enquete -->
         <g class="acc acc-sign">
@@ -747,11 +782,11 @@ O jogo se passa no estado fictício de Leonida</textarea>
         </g>
         <!-- acessório: controle de jogo -->
         <g class="acc acc-controller">
-          <rect x="66" y="146" width="68" height="34" rx="16" fill="#23233A" stroke="#3D3D5C" stroke-width="2"/>
-          <path d="M82 157 v12 M76 163 h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-          <circle cx="112" cy="159" r="4" fill="#F87171"/>
-          <circle cx="122" cy="167" r="4" fill="#FFD94D"/>
-          <circle cx="102" cy="167" r="4" fill="#2DD4BF"/>
+          <rect x="66" y="152" width="68" height="34" rx="16" fill="#23233A" stroke="#3D3D5C" stroke-width="2"/>
+          <path d="M82 163 v12 M76 169 h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="112" cy="165" r="4" fill="#F87171"/>
+          <circle cx="122" cy="173" r="4" fill="#FFD94D"/>
+          <circle cx="102" cy="173" r="4" fill="#2DD4BF"/>
         </g>
       </g>
     </svg>
