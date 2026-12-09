@@ -75,6 +75,8 @@ main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .bubble strong{font-weight:700}
 .source-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent2);text-decoration:none;border:1px solid rgba(45,212,191,.3);background:rgba(45,212,191,.08);padding:6px 10px;border-radius:999px}
 .source-link:hover{background:rgba(45,212,191,.16)}
+.sources-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.sources-wrap .source-link{margin-top:6px}
 .searching-label{font-size:12px;color:var(--muted);margin-top:6px}
 .typing{display:inline-flex;gap:5px;padding:14px 16px;align-items:center}
 .typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
@@ -222,7 +224,7 @@ textarea:disabled{opacity:.5}
       <div class="notice-icon">✦</div>
       <div>
         <h2>Assistente geral — pergunte qualquer coisa</h2>
-        <p>Famosos, países, livros, séries, anime, Pokémon, lugares, ciência e qualquer dúvida boba. Quando não sei de cabeça, <strong>busco em qualquer canto público da web</strong> — Wikipedia PT/EN, Wikidata, DuckDuckGo, REST Countries (países), Open Library (livros), TVMaze (séries), Jikan (anime), PokéAPI, OpenStreetMap e leitura direta de páginas — roteando cada pergunta pra fonte certa: idade, nascimento, morte, altura, peso, cônjuge, filhos, profissão, nacionalidade, capital, moeda, idioma, presidente, fundador e lançamento, sempre com fonte. Você tem <strong>100 créditos</strong>; cada pergunta gasta 1. Abaixo de 100, você recebe <strong>+50 créditos a cada 1 hora</strong>, até completar 100.</p>
+        <p>Famosos, países, livros, séries, anime, Pokémon, lugares, ciência e qualquer dúvida boba. Quando não sei de cabeça, <strong>busco em qualquer canto público da web</strong> — Wikipedia PT/EN, Wikidata, REST Countries (países), Open Library (livros), TVMaze (séries), Jikan (anime), PokéAPI, OpenStreetMap e, como camada final, <strong>busca web geral estilo Google</strong>: leio ao vivo os resultados públicos do Bing e do DuckDuckGo (o Google bloqueia leitura direta sem chave, então uso esses buscadores equivalentes e mostro as fontes de verdade, sem fingir que é Google). Roteio cada pergunta pra fonte certa: idade, nascimento, morte, altura, peso, cônjuge, filhos, profissão, nacionalidade, capital, moeda, idioma, presidente, fundador e lançamento — e perguntas de ranking/opinião (“mais famosa”, “melhor”, “maior”) respondo explicando o critério. Você tem <strong>100 créditos</strong>; cada pergunta gasta 1. Abaixo de 100, você recebe <strong>+50 créditos a cada 1 hora</strong>, até completar 100.</p>
         <p style="margin-top:6px;font-size:12px;color:var(--muted2)">Busca em fontes públicas da internet — pode não saber de tudo em tempo real.</p>
       </div>
     </div>
@@ -230,6 +232,8 @@ textarea:disabled{opacity:.5}
     <div class="topics">
       <p>Experimente perguntar</p>
       <div class="chips" id="chips">
+        <button class="chip" data-q="Qual a pessoa mais famosa do mundo?">🌟 Pessoa mais famosa do mundo?</button>
+        <button class="chip" data-q="Quem ganhou a Copa de 2022?">🏆 Quem ganhou a Copa de 2022?</button>
         <button class="chip" data-q="Quantos anos tem a Mia Khalifa?">⭐ Quantos anos tem a Mia Khalifa?</button>
         <button class="chip" data-q="Quantos anos tem a Anitta?">🎤 Quantos anos tem a Anitta?</button>
         <button class="chip" data-q="Quem é o presidente do Brasil?">🇧🇷 Presidente do Brasil</button>
@@ -550,12 +554,20 @@ function addMsg(role, text, source){
   var col = document.createElement('div'); col.style.minWidth='0'; col.style.flex='1';
   var bub = document.createElement('div'); bub.className='bubble';
   bub.innerHTML = formatText(text);
-  if(source && source.url && /^https:\/\//i.test(source.url)){
-    var a = document.createElement('a');
-    a.className = 'source-link'; a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-    a.textContent = '🔗 Fonte: ' + (source.label || 'ver na web');
+  var sourcesList = [];
+  if(source && Array.isArray(source.sources) && source.sources.length){ sourcesList = source.sources; }
+  else if(source && source.url){ sourcesList = [source]; }
+  sourcesList = sourcesList.filter(function(s){ return s && s.url && /^https:\/\//i.test(s.url); }).slice(0,4);
+  if(sourcesList.length){
     bub.appendChild(document.createElement('br'));
-    bub.appendChild(a);
+    var wrap = document.createElement('div'); wrap.className='sources-wrap';
+    sourcesList.forEach(function(s){
+      var a = document.createElement('a');
+      a.className = 'source-link'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = '🔗 ' + (sourcesList.length>1 ? '' : 'Fonte: ') + (s.label || 'ver na web');
+      wrap.appendChild(a);
+    });
+    bub.appendChild(wrap);
   }
   var t = document.createElement('div'); t.className='time'; t.textContent = timeNow();
   if(role==='user'){ t.style.textAlign='right'; }
@@ -611,7 +623,7 @@ function localAnswer(raw){
     return 'Olá! 👋 Eu sou a **Minha IA**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
   }
   if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e'])){
-    return 'Eu sou a **Minha IA** ✦ — uma assistente pública criada pelo Nathanael para responder dúvidas de qualquer tema.\n\nFunciono assim: respondo na hora o que já sei (matemática, data/hora, dicas práticas) e, para o resto, **busco em qualquer canto público da web** — Wikipedia PT/EN, Wikidata (idade, altura, peso, cônjuge, filhos, capital, moeda, idioma, presidente, fundador), DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI e OpenStreetMap — roteio cada pergunta pra fonte certa, tento várias formas de perguntar e te mostro de onde tirei a resposta. Se não encontrar nada confiável, eu te aviso em vez de inventar.';
+    return 'Eu sou a **Minha IA** ✦ — uma assistente pública criada pelo Nathanael para responder dúvidas de qualquer tema.\n\nFunciono assim: respondo na hora o que já sei (matemática, data/hora, dicas práticas) e, para o resto, **busco em qualquer canto público da web** — Wikipedia PT/EN, Wikidata (idade, altura, peso, cônjuge, filhos, capital, moeda, idioma, presidente, fundador), REST Countries, Open Library, TVMaze, Jikan, PokéAPI, OpenStreetMap e, no fim, **busca web geral estilo Google** lendo resultados do Bing e do DuckDuckGo ao vivo (o Google bloqueia leitura direta sem chave, então uso esses equivalentes e mostro as fontes reais). Roteio cada pergunta pra fonte certa e te mostro de onde tirei a resposta.';
   }
   if(hasIn(q,['bolo de cenoura'])){
     return '🥕 **Bolo de cenoura com chocolate — receita simples**\n\n**Massa:** 3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e 1/2 xícaras de farinha de trigo, 1 colher (sopa) de fermento.\n\n1. Bata no liquidificador cenoura, ovos, óleo e açúcar até ficar liso\n2. Misture com a farinha numa tigela e, por último, o fermento\n3. Asse em forma untada a 180°C por cerca de 40 min (teste do palito)\n\n**Cobertura:** 1 xícara de açúcar, 1/2 xícara de chocolate em pó, 1 colher de manteiga e 4 colheres de leite — ferva 2 min e jogue quente sobre o bolo.';
@@ -1416,6 +1428,226 @@ async function tryJinaReader(parsed, wikiHint){
   }
   return null;
 }
+/* ---- Busca web geral estilo Google — via leitura pública (r.jina.ai) de Bing + DuckDuckGo ----
+   O Google bloqueia leitura direta sem chave de API, então esta camada lê as páginas
+   públicas de resultados do Bing e do DuckDuckGo pelo proxy r.jina.ai e cita as fontes reais.
+   Também tenta o Google via o mesmo proxy; se ele devolver resultados, usa — sem fingir. */
+function isOpinionOrRanking(raw){
+  var n = normalize(raw);
+  return /mais famos|mais conhecid|mais seguid|mais popular|mais influente|mais rico|mais bonit|mais important|melhor do mundo|melhor de todos|maior do mundo|maior de todos|mais assistid|mais ouvida|mais bem pag|ranking|top\s*\d|quem e o melhor|qual e o melhor|qual o melhor|quem e a melhor|pessoa mais/.test(n)
+    || (/\b(melhor|maior|mais)\b/.test(n) && /\b(mundo|brasil|planeta|historia|todos os tempos)\b/.test(n));
+}
+function isFamousPersonQuestion(raw){
+  var n = normalize(raw);
+  return /mais famos/.test(n) && /pessoa|celebridade|artista|famoso|famosa|mundo/.test(n);
+}
+function cleanSearchText(s){
+  return String(s||'')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g,' ')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g,'$1')
+    .replace(/\]\([^)]*\)/g,' ')
+    .replace(/\[[^\]]*\]\(/g,' ')
+    .replace(/[#>*_`|]/g,' ')
+    .replace(/\s+/g,' ')
+    .trim();
+}
+function isJunkSearchUrl(u){
+  if(!u || !/^https?:\/\//i.test(u)) return true;
+  var low = u.toLowerCase();
+  if(/duckduckgo\.com|bing\.com\/search|google\.com\/search|google\.com\.br\/search|microsoft\.com|msn\.com\/?$|wikipedia\.org\/w\/index/.test(low)) return true;
+  if(/\/(settings|preferences|advanced_search|images|videos|news|maps|shopping)(\?|\/|$)/.test(low)) return true;
+  if(/accounts\.google|support\.google|policies\.google|login|signin|signup/.test(low)) return true;
+  return false;
+}
+function isJunkSearchTitle(t){
+  var n = normalizeCompare(t||'');
+  if(!n || n.length < 4) return true;
+  if(/^(image|imagem|img|icon|icone|favicon)\s*\d*$/.test(n)) return true;
+  var junk = ['all','images','videos','news','maps','shopping','settings','search','web','anuncios','advertising','next','previous','more results','ver mais','todos','imagens','videos resultados','noticias'];
+  return junk.indexOf(n) !== -1;
+}
+function looksLikeDisplayUrl(t){
+  var s = String(t||'').trim();
+  return /^https?:\/\//i.test(s) || /^[a-z0-9\-.]+\.[a-z]{2,}(\/\S*)?$/i.test(s);
+}
+function titleLooksGarbled(t){
+  return /[›»]/.test(t||'') || /https?:/i.test(t||'') || (t||'').length > 100 || /^(image|imagem)\b/i.test(t||'');
+}
+function decodeSearchUrl(url){
+  var out = String(url||'').replace(/[.,;]+$/,'');
+  try{
+    var uddg = out.match(/[?&]uddg=([^&]+)/);
+    if(uddg) out = decodeURIComponent(uddg[1]);
+    var uParam = out.match(/[?&]u=a1([A-Za-z0-9\-_+/=]+)/);
+    if(uParam && /bing\.com/.test(out)){
+      try{ var dec = atob(uParam[1].replace(/-/g,'+').replace(/_/g,'/')); if(/^https?:\/\//i.test(dec)) out = dec; }catch(e){}
+    }
+  }catch(e){}
+  return out;
+}
+/* Extrai resultados (título, URL, trecho) do markdown devolvido pelo r.jina.ai.
+   DuckDuckGo repete a mesma URL no título, no link exibido e no trecho (o trecho é um link!);
+   o Bing usa redirect /ck/a?u=a1BASE64. Por isso a chave é a URL final decodificada:
+   repetições da mesma URL viram trecho do resultado já criado, não um resultado novo. */
+function parseSearchMarkdown(md){
+  if(!md || md.length < 80) return [];
+  var results = [];
+  var byUrl = {};
+  var current = null;
+  var lines = String(md).split('\n');
+  var linkRe = /\[([^\]]{3,300})\]\((https?:\/\/[^)\s]+)\)/g;
+  function pushSnippet(res, text){
+    var t = cleanSearchText(text);
+    if(!res || !t || t.length < 25) return;
+    if(/uddg=|duckduckgo\.com\/l\/|bing\.com\/ck\/|external-content\.duckduckgo/.test(t)) return;
+    if(looksLikeDisplayUrl(t)) return;
+    if(normalizeCompare(t) === normalizeCompare(res.title)) return;
+    if(/^(publicidade|anuncio|advertisement|patrocinado|sponsored)\b/i.test(t)) return;
+    if(res.snippet.indexOf(t.slice(0,40)) !== -1) return;
+    if(res.snippet.length < 380) res.snippet = (res.snippet + ' ' + t).trim().slice(0, 440);
+  }
+  for(var li=0; li<lines.length; li++){
+    var line = lines[li];
+    var matches = [];
+    var m; linkRe.lastIndex = 0;
+    while((m = linkRe.exec(line)) !== null){ matches.push(m); }
+    if(matches.length){
+      var handled = false;
+      for(var mi=0; mi<matches.length; mi++){
+        var title = cleanSearchText(matches[mi][1]);
+        var rawUrl = matches[mi][2];
+        if(/\.(ico|png|jpe?g|svg|gif|webp)(\?|&|$)/i.test(rawUrl)) continue; /* favicon/ícone, não é resultado */
+        if(isJunkSearchTitle(title) && !/[?&]uddg=/.test(rawUrl) && !/bing\.com\/ck\//.test(rawUrl)) continue;
+        var url = decodeSearchUrl(rawUrl);
+        if(isJunkSearchUrl(url)) continue;
+        if(byUrl[url]){
+          var existing = byUrl[url];
+          /* título limpo novo substitui título bagunçado (ex.: linha de favicon do Bing) */
+          if(titleLooksGarbled(existing.title) && !titleLooksGarbled(title) && !isJunkSearchTitle(title)) existing.title = title;
+          else pushSnippet(existing, title); /* no DDG, o “link” seguinte com a mesma URL é o trecho */
+          current = existing; handled = true; break;
+        }
+        if(isJunkSearchTitle(title) || looksLikeDisplayUrl(title)) continue;
+        var res = { title: title, url: url, snippet: '' };
+        byUrl[url] = res; results.push(res); current = res; handled = true;
+        break;
+      }
+      if(handled && current){
+        var after = cleanSearchText(line.replace(linkRe,' '));
+        if(after && after.length > 25) pushSnippet(current, after);
+      }
+      continue;
+    }
+    if(current) pushSnippet(current, line);
+  }
+  return results.filter(function(r){ return r.title && r.url && !titleLooksGarbled(r.title) && (r.snippet.length >= 30 || r.title.length >= 12); }).slice(0, 8);
+}
+function queryTokensForScore(raw){
+  var stop = {qual:1,quais:1,quem:1,quantos:1,quantas:1,quando:1,onde:1,como:1,que:1,tem:1,sao:1,foi:1,era:1,uma:1,para:1,sobre:1,the:1,what:1,who:1};
+  return normalize(raw).replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(w){ return w.length>2 && !stop[w]; });
+}
+function rankResultsForQuery(results, raw){
+  var toks = queryTokensForScore(raw);
+  if(!toks.length || !results.length) return results;
+  var scored = results.map(function(r, idx){
+    var hay = normalizeCompare(r.title + ' ' + r.snippet);
+    var words = ' ' + hay + ' ';
+    var sc = 0;
+    toks.forEach(function(t){ if(words.indexOf(' '+t+' ')!==-1 || words.indexOf(' '+t)!==-1) sc += 2; else if(hay.indexOf(t)!==-1) sc += 1; });
+    return { r: r, sc: sc, idx: idx };
+  });
+  var anyHit = scored.some(function(s){ return s.sc >= 2; });
+  if(!anyHit) return results;
+  return scored.filter(function(s){ return s.sc >= 1; })
+    .sort(function(a,b){ return (b.sc - a.sc) || (a.idx - b.idx); })
+    .map(function(s){ return s.r; });
+}
+async function fetchSearchPageViaJina(targetUrl){
+  try{
+    var txt = await fetchText('https://r.jina.ai/' + targetUrl, 13000);
+    if(!txt) return [];
+    return parseSearchMarkdown(txt);
+  }catch(e){ return []; }
+}
+function dedupeResults(list){
+  var seen = {}, out = [];
+  list.forEach(function(r){
+    var key = normalizeCompare(r.title).slice(0,50) + '|' + r.url.replace(/^https?:\/\/(www\.)?/,'').split('/')[0];
+    if(seen[key]) return; seen[key]=1; out.push(r);
+  });
+  return out;
+}
+function buildAnswerFromSearchResults(rawQuery, parsed, results, engineLabel){
+  var top = results.slice(0,3);
+  if(!top.length) return null;
+  var sources = top.map(function(r){ return { label: (engineLabel||'Busca web') + ' — ' + summarize(r.title, 60), url: r.url }; });
+  var firstUrl = top[0].url;
+  if(isOpinionOrRanking(rawQuery)){
+    var bullets = top.map(function(r, i){
+      var sn = summarize(r.snippet || r.title, 300);
+      return '• **'+r.title+'** — '+sn;
+    }).join('\n');
+    var famous = isFamousPersonQuestion(rawQuery);
+    var lead = famous
+      ? '**Não existe um ranking oficial único de “pessoa mais famosa”** — depende do critério. Pelo critério mais usado nas listas e na busca (reconhecimento global + seguidores nas redes), o nome que mais aparece no topo é **Cristiano Ronaldo** — a pessoa mais seguida do Instagram e um dos rostos mais reconhecidos do planeta. Outros nomes citados com frequência são Lionel Messi, Selena Gomez, Taylor Swift e Dwayne “The Rock” Johnson.\n\n**O que a busca web encontrou agora:**\n'
+      : '**Isso é pergunta de opinião/ranking — não há uma resposta oficial única.** Depende do critério (seguidores, vendas, títulos, reconhecimento). Pelo que a busca web mostra agora, os resultados mais citados são:\n';
+    return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: sources[0].label, sources: sources,
+      text: lead + bullets + '\n\n_Resumido da busca web geral ('+(engineLabel||'Bing/DuckDuckGo')+') — confere as fontes aqui embaixo pra ver cada lista completa._' };
+  }
+  /* Pergunta factual (ex.: “quem ganhou a Copa de 2022?”): resume os trechos encontrados */
+  var lines = top.map(function(r){
+    return '• **'+r.title+'**\n'+summarize(r.snippet || r.title, 340);
+  }).join('\n\n');
+  /* Se um trecho responde direto com “Argentina” pra Copa 2022, destaca sem inventar além do trecho */
+  var copa = /copa.*2022|2022.*copa/.test(normalize(rawQuery)) && /argentina/.test(normalize(top.map(function(r){return r.snippet+' '+r.title;}).join(' ')));
+  var head = copa
+    ? '**Quem ganhou a Copa do Mundo de 2022 foi a Argentina** — venceu a França na final, nos pênaltis, no Catar. É isso que os resultados da busca mostram:\n\n'
+    : '**Encontrei na busca web:**\n\n';
+  return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: sources[0].label, sources: sources,
+    text: head + lines + '\n\n_Resumo dos primeiros resultados da busca web geral ('+(engineLabel||'Bing/DuckDuckGo')+'). Abre uma fonte pra ler completo._' };
+}
+function fallbackOpinionAnswer(rawQuery){
+  if(isFamousPersonQuestion(rawQuery)){
+    return { title: 'Pessoa mais famosa do mundo', direct: true,
+      url: 'https://pt.wikipedia.org/wiki/Cristiano_Ronaldo', label: 'Wikipedia — Cristiano Ronaldo',
+      sources: [{ label: 'Wikipedia — Cristiano Ronaldo', url: 'https://pt.wikipedia.org/wiki/Cristiano_Ronaldo' }],
+      text: '**Não existe um ranking oficial único de “pessoa mais famosa do mundo”** — depende do critério.\n\nPelo critério mais usado (seguidores + reconhecimento global), a resposta mais citada é **Cristiano Ronaldo**: ele é a pessoa mais seguida do Instagram e um dos rostos mais conhecidos do planeta em qualquer país. Logo atrás costumam aparecer Lionel Messi, Selena Gomez, Taylor Swift e Dwayne Johnson.\n\n_Ressalva: a busca web ao vivo não retornou resultados neste momento, então esta é a resposta de conhecimento geral mais aceita — quando a busca voltar, ela confirma com listas atualizadas._' };
+  }
+  if(isOpinionOrRanking(rawQuery)){
+    return { title: 'Ranking / opinião', direct: true, url: null, label: '',
+      text: '**Isso é pergunta de opinião/ranking — não há uma resposta oficial única**, depende do critério (popularidade, vendas, títulos ou gosto pessoal).\n\nA busca web ao vivo não retornou resultados agora pra eu te mostrar as listas atuais com fontes. Tenta de novo em alguns segundos — ou me pergunta com um critério, tipo “quem tem mais seguidores no Instagram?” ou “qual o filme mais premiado?”, que aí dá pra responder com número.' };
+  }
+  return null;
+}
+async function tryGeneralWebSearch(rawQuery, parsed){
+  var q = String(rawQuery||'').trim();
+  if(!q) return null;
+  var queries = [q];
+  /* Segunda tentativa sem “qual/quantos” ajuda alguns buscadores */
+  var alt = cleanPunct(q.replace(/^(qual|quais|quem|quantos|quantas|quando|onde|como|o que)\s+/i,''));
+  if(alt && normalizeCompare(alt) !== normalizeCompare(q)) queries.push(alt);
+  var all = [];
+  var enginesUsed = [];
+  for(var qi=0; qi<queries.length && all.length < 3; qi++){
+    var enc = encodeURIComponent(queries[qi]);
+    /* 1) DuckDuckGo HTML — página pública sem JavaScript, a que melhor lê pelo proxy */
+    var dRes = await fetchSearchPageViaJina('https://html.duckduckgo.com/html/?q=' + enc);
+    if(dRes.length){ all = dedupeResults(all.concat(dRes)); enginesUsed.push('DuckDuckGo'); if(all.length>=3) break; }
+    /* 2) Bing — segundo buscador equivalente */
+    var bRes = await fetchSearchPageViaJina('https://www.bing.com/search?q=' + enc);
+    if(bRes.length){ all = dedupeResults(all.concat(bRes)); enginesUsed.push('Bing'); if(all.length>=3) break; }
+    /* 3) Google via o mesmo proxy — costuma bloquear sem chave; se devolver, usa de verdade */
+    var gRes = await fetchSearchPageViaJina('https://www.google.com/search?q=' + enc + '&hl=pt-BR');
+    if(gRes.length){ all = dedupeResults(all.concat(gRes)); enginesUsed.push('Google'); }
+  }
+  all = rankResultsForQuery(dedupeResults(all), rawQuery).slice(0,5);
+  if(!all.length) return null;
+  var seenEng = {}; var labelParts = [];
+  enginesUsed.forEach(function(e){ if(!seenEng[e]){ seenEng[e]=1; labelParts.push(e); } });
+  var label = labelParts.length ? labelParts.join(' + ') : 'DuckDuckGo + Bing';
+  return buildAnswerFromSearchResults(rawQuery, parsed, all, label);
+}
+
 function routeHints(raw){
   var n = normalize(raw);
   return {
@@ -1434,6 +1666,14 @@ async function webAnswer(rawQuery){
   var variants = buildVariants(rawQuery, parsed.entity);
   var hints = routeHints(rawQuery);
   var isCountryFact = ['capital','currency','language','population'].indexOf(parsed.type) !== -1;
+  var isOpinion = isOpinionOrRanking(rawQuery);
+
+  /* 0.0) Opinião/ranking (“mais famosa”, “melhor”, “maior”): busca web geral primeiro —
+     Wikipedia/Wikidata não têm resposta única pra isso e não devem travar a pergunta. */
+  if(isOpinion){
+    var opSearch = await tryGeneralWebSearch(rawQuery, parsed);
+    if(opSearch) return opSearch;
+  }
 
   /* 0) Países: REST Countries é a fonte mais direta pra capital/moeda/idioma/população */
   if(isCountryFact || hints.country){
@@ -1494,11 +1734,22 @@ async function webAnswer(rawQuery){
   var wdAns = await wikidataDirectAnswer(parsed.entity, variants);
   if(wdAns) return wdAns;
 
-  /* 7) Último recurso: leitura da página pública via r.jina.ai */
+  /* 7) Busca web geral estilo Google (Bing + DuckDuckGo via r.jina.ai) — camada final de verdade:
+     resume os primeiros resultados com fontes clicáveis em vez de desistir. */
+  var general = await tryGeneralWebSearch(rawQuery, parsed);
+  if(general) return general;
+
+  /* 8) Leitura da página pública via r.jina.ai */
   var jina = await tryJinaReader(parsed, lastWiki);
   if(jina) return jina;
 
-  /* 8) Se sobrou qualquer resumo da Wikipedia, devolve ele em vez de desistir */
+  /* 9) Opinião/ranking sem busca: responde com conhecimento geral + ressalva, nunca trava */
+  if(isOpinion){
+    var fbOp = fallbackOpinionAnswer(rawQuery);
+    if(fbOp) return fbOp;
+  }
+
+  /* 10) Se sobrou qualquer resumo da Wikipedia, devolve ele em vez de desistir */
   if(lastWiki && lastWiki.extract && lastWiki.extract.trim().length >= 60){
     return { title: lastWiki.title, text: lastWiki.text, url: lastWiki.url, label: lastWiki.label };
   }
@@ -1530,22 +1781,29 @@ async function sendQuestion(text){
   }
 
   isSending = true; renderCredits();
-  var tid2 = showTyping('🔎 Buscando na web — Wikipedia, Wikidata, países, livros, séries, anime, Pokémon, mapas…');
+  var tid2 = showTyping('🔎 Buscando na web — fontes por tema + busca web geral (Bing/DuckDuckGo)…');
   try{
     var found = await webAnswer(q);
     hideTyping(tid2);
     if(found){
+      var srcObj = { label: found.label, url: found.url, sources: found.sources || null };
       if(found.direct){
-        addMsg('ai', found.text, {label: found.label, url: found.url});
+        addMsg('ai', found.text, srcObj);
       } else {
-        addMsg('ai', '**'+found.title+'**\n\n'+found.text, {label: found.label, url: found.url});
+        addMsg('ai', '**'+found.title+'**\n\n'+found.text, srcObj);
       }
     } else {
-      addMsg('ai','🤔 **Não encontrei uma resposta confiável para isso agora.**\n\nTentei de tudo: extraí o nome/tema, busquei com e sem acentos, em português e inglês, no **Wikidata, Wikipedia, DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI, OpenStreetMap** e até lendo a página direto — e não achei um resultado bom o bastante. Prefiro ser honesta a inventar.\n\n**Tenta assim:**\n• Usa o nome completo da pessoa, lugar ou tema (ex.: "Quantos anos tem a Mia Khalifa?")\n• Reformula com outras palavras\n• Ou testa um dos exemplos no topo da página\n\nVocê tem **'+state.credits+' créditos** restantes.');
+      addMsg('ai','🤔 Não achei uma resposta confiável pra isso agora. Tenta reformular com o nome completo ou outras palavras — ou toca num exemplo aqui em cima. Você tem **'+state.credits+' créditos** restantes.');
     }
   }catch(e){
     hideTyping(tid2);
-    addMsg('ai','⚠️ **Não consegui buscar na web agora.**\n\nPode ser sua conexão ou as fontes estarem fora do ar no momento. Tenta de novo em alguns segundos — ou pergunta algo de matemática, data/hora, bolo de cenoura, dicas de estudo, Instagram ou GTA 6, que eu respondo na hora, sem internet.');
+    /* Mesmo com erro de rede, pergunta de ranking/opinião ganha a resposta conhecida com ressalva */
+    var fbErr = (typeof fallbackOpinionAnswer === 'function') ? fallbackOpinionAnswer(q) : null;
+    if(fbErr && fbErr.text){
+      addMsg('ai', fbErr.text, { label: fbErr.label, url: fbErr.url, sources: fbErr.sources || null });
+    } else {
+      addMsg('ai','⚠️ Não consegui buscar na web agora — pode ser a conexão. Tenta de novo em alguns segundos.');
+    }
   }
   isSending = false;
   renderCredits();
@@ -1567,7 +1825,7 @@ document.getElementById('clearBtn').addEventListener('click', function(){
 });
 
 /* Boas-vindas */
-addMsg('ai','Olá! Eu sou a **Minha IA** ✦ — sua assistente pessoal pública.\n\nPergunte **qualquer coisa, até dúvida boba**: "quantos anos tem a Mia Khalifa?", "qual a capital da Austrália?", "quem é o presidente do Brasil?", "qual a altura do Neymar?", livros, séries, anime, Pokémon, lugares, ciência e muito mais. O que eu não souber de cabeça, **busco em qualquer canto público — Wikipedia PT/EN, Wikidata, DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI e OpenStreetMap — calculo a idade pela data de nascimento e mostro a fonte**.\n\nVocê tem **100 créditos** — cada pergunta custa 1. Se o saldo cair, ele volta sozinho: **+50 a cada 1 hora** até completar 100. Toque em um exemplo acima ou digite sua pergunta 👇');
+addMsg('ai','Olá! Eu sou a **Minha IA** ✦ — sua assistente pessoal pública.\n\nPergunte **qualquer coisa, até dúvida boba**: "quantos anos tem a Mia Khalifa?", "qual a pessoa mais famosa do mundo?", "quem ganhou a Copa de 2022?", "qual a capital da Austrália?", livros, séries, anime, Pokémon, lugares, ciência e muito mais. O que eu não souber de cabeça, **busco em qualquer canto público — Wikipedia, Wikidata, fontes por tema e busca web geral estilo Google (Bing + DuckDuckGo ao vivo) — calculo a idade pela data de nascimento e mostro as fontes**.\n\nVocê tem **100 créditos** — cada pergunta custa 1. Se o saldo cair, ele volta sozinho: **+50 a cada 1 hora** até completar 100. Toque em um exemplo acima ou digite sua pergunta 👇');
 renderCredits();
 </script>
 
