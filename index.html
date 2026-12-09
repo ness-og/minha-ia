@@ -695,8 +695,29 @@ function commonFastAnswer(raw){
   return null;
 }
 
+function identityAnswer(raw){
+  var n = ' ' + normalize(raw).replace(/[?!.,;:]+/g,' ').replace(/\s+/g,' ').trim() + ' ';
+  /* Perguntas sobre outras empresas/coisas famosas NÃO são sobre esta IA */
+  if(/(apple|facebook|instagram|google|microsoft|tesla|amazon|youtube|tiktok|whatsapp|netflix|disney|minecraft|gta|nasa|brasil|mundo|universo|internet|computador|bitcoin|openai|chatgpt|samsung|nike)/.test(n)){
+    if(!/(minha ia|desse site|deste site|dessa ia|desta ia|desse app|daqui)/.test(n)) return null;
+  }
+  /* "Quem é você?" — apresentação */
+  if(/quem e (voce|vc)|o que (voce|vc) e |qual (e )?o seu nome|como (voce|vc) se chama|se apresenta|quem e essa ia|quem e esta ia/.test(n)){
+    return 'Eu sou a **Minha IA** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
+  }
+  var selfRef = /(voce|vc|te\b|ti\b|essa ia|esta ia|dessa ia|desta ia|esse site|este site|desse site|deste site|do site|da ia|daqui|desse app|deste app|dessa pagina|desta pagina|dessa pagina|minha ia|esse chatbot|desse chatbot)/.test(n);
+  var creatorWord = /(criou|criador|fundou|fundador|fez|dono|desenvolveu|desenvolvedor|inventou|inventor|programou|construiu|autor|responsavel)/.test(n);
+  var standaloneCreator = /(quem|qual)/.test(n) && creatorWord && !/(criador|fundador|dono|desenvolvedor)\s+(do|da|de|dos|das)\s+(?!site|ia|daqui|voce|vc|minha)/.test(n) && !/(criou|fundou|fez|desenvolveu)\s+(o|a|os|as)\s+(?!site|ia|voce|vc)/.test(n);
+  if((selfRef && creatorWord) || standaloneCreator){
+    return 'Fui criada pelo **Ness**, o fundador deste site. Ele criou a Minha IA pra responder dúvidas de qualquer tema de forma simples e direta.';
+  }
+  return null;
+}
+
 function localAnswer(raw){
   var q = raw.trim();
+  var identity = identityAnswer(q);
+  if(identity) return identity;
   var math = tryMath(q);
   if(math) return math;
   var common = commonFastAnswer(q);
@@ -705,8 +726,8 @@ function localAnswer(raw){
   if(hasIn(q,['bom dia','boa tarde','boa noite']) || ((hasIn(q,['ola','hey','eai','e ai']) || /^oi\b/i.test(q)) && q.length < 30)){
     return 'Olá! 👋 Eu sou a **Minha IA**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
   }
-  if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e'])){
-    return 'Eu sou a **Minha IA** ✦ — uma assistente pública criada pelo Nathanael para responder dúvidas de qualquer tema.\n\nFunciono assim: respondo na hora o que já sei (matemática, data/hora, dicas práticas) e, para o resto, **busco em qualquer canto público da web** — Wikipedia PT/EN, Wikidata (idade, altura, peso, cônjuge, filhos, capital, moeda, idioma, presidente, fundador), REST Countries, Open Library, TVMaze, Jikan, PokéAPI, OpenStreetMap e, no fim, **busca web geral estilo Google** lendo resultados do Bing e do DuckDuckGo ao vivo (o Google bloqueia leitura direta sem chave, então uso esses equivalentes e mostro as fontes reais). Roteio cada pergunta pra fonte certa e te mostro de onde tirei a resposta.';
+  if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e','quem criou voce','quem fundou','quem e o dono','quem fez'])){
+    return 'Eu sou a **Minha IA** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
   }
   if(hasIn(q,['bolo de cenoura'])){
     return '🥕 **Bolo de cenoura com chocolate — receita simples**\n\n**Massa:** 3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e 1/2 xícaras de farinha de trigo, 1 colher (sopa) de fermento.\n\n1. Bata no liquidificador cenoura, ovos, óleo e açúcar até ficar liso\n2. Misture com a farinha numa tigela e, por último, o fermento\n3. Asse em forma untada a 180°C por cerca de 40 min (teste do palito)\n\n**Cobertura:** 1 xícara de açúcar, 1/2 xícara de chocolate em pó, 1 colher de manteiga e 4 colheres de leite — ferva 2 min e jogue quente sobre o bolo.';
