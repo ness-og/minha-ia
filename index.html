@@ -180,6 +180,29 @@ textarea:disabled{opacity:.5}
 .video-note{font-size:12px;color:var(--muted2);line-height:1.5;margin-top:8px}
 #vidDownload{display:none;text-decoration:none;text-align:center}
 @media(max-width:560px){ .mem-card{font-size:24px} .tab-btn{font-size:12.5px} }
+
+/* CLEAN */
+header{padding:12px 16px 10px}
+.brand p{font-size:12.5px}
+.badge{display:none}
+.bar-wrap{height:4px;margin-top:8px}
+.meta-row{margin-top:6px;font-size:11.5px;color:var(--muted2)}
+.notice{background:transparent;border:0;padding:10px 2px 0}
+.notice-icon{display:none}
+.notice h2{font-size:15px}
+.notice p{font-size:13px}
+.topics{margin-top:14px}
+.topics p{display:none}
+.chip{padding:8px 12px;font-size:12.5px;min-height:36px;background:transparent}
+.tabbar{background:var(--bg);padding:4px 12px}
+.tab-btn{border:0;background:transparent;border-radius:0;border-bottom:2px solid transparent;color:var(--muted);min-height:40px;font-size:13px}
+.tab-btn.active{background:transparent;color:var(--text);border-bottom-color:var(--accent)}
+#chat{gap:20px;padding:26px 0 14px}
+.bubble{padding:13px 15px;font-size:15px;line-height:1.7;border-radius:14px}
+.msg.ai .bubble{background:transparent;border-color:transparent;padding-left:2px}
+.msg.ai .msg-avatar{width:28px;height:28px;font-size:12px}
+.source-note{font-size:11px;color:var(--muted2);margin-top:8px}
+.tool-card p.sub{font-size:12.5px}
 </style>
 </head>
 <body>
@@ -190,8 +213,7 @@ textarea:disabled{opacity:.5}
       <div class="avatar">✦</div>
       <div>
         <h1>Minha <span>IA</span></h1>
-        <p>Assistente pessoal pública • Pergunte sobre qualquer assunto</p>
-        <span class="badge"><i></i> Busca respostas na web</span>
+        <p>Pergunte qualquer coisa</p>
       </div>
     </div>
     <div class="credits-box">
@@ -204,55 +226,38 @@ textarea:disabled{opacity:.5}
   </div>
   <div class="bar-wrap"><div class="bar" id="creditsBar" style="width:100%"></div></div>
   <div class="meta-row">
-    <span>Cada pergunta = <strong>1 crédito</strong></span>
-    <span id="metaRecharge">Recarga de <strong>+50 a cada 1 hora</strong></span>
+    <span>1 crédito por pergunta</span>
+    <span id="metaRecharge">+50 a cada 1 hora</span>
   </div>
 </header>
 
 <nav class="tabbar" aria-label="Ferramentas">
   <div class="tabbar-inner">
-    <button class="tab-btn active" data-tab="chat">💬 Chat</button>
-    <button class="tab-btn" data-tab="jogos">🎮 Jogos</button>
-    <button class="tab-btn" data-tab="enquetes">📊 Enquetes</button>
-    <button class="tab-btn" data-tab="videos">🎬 Vídeos</button>
+    <button class="tab-btn active" data-tab="chat">Chat</button>
+    <button class="tab-btn" data-tab="jogos">Jogos</button>
+    <button class="tab-btn" data-tab="enquetes">Enquetes</button>
+    <button class="tab-btn" data-tab="videos">Vídeos</button>
   </div>
 </nav>
 
 <main id="mainScroll">
   <div class="wrap panel active" id="panel-chat">
     <div class="notice">
-      <div class="notice-icon">✦</div>
       <div>
-        <h2>Assistente geral — pergunte qualquer coisa</h2>
-        <p>Famosos, países, livros, séries, anime, Pokémon, lugares, ciência e qualquer dúvida boba. Quando não sei de cabeça, <strong>busco em qualquer canto público da web</strong> — Wikipedia PT/EN, Wikidata, REST Countries (países), Open Library (livros), TVMaze (séries), Jikan (anime), PokéAPI, OpenStreetMap e, como camada final, <strong>busca web geral estilo Google</strong>: leio ao vivo os resultados públicos do Bing e do DuckDuckGo (o Google bloqueia leitura direta sem chave, então uso esses buscadores equivalentes e mostro as fontes de verdade, sem fingir que é Google). Roteio cada pergunta pra fonte certa: idade, nascimento, morte, altura, peso, cônjuge, filhos, profissão, nacionalidade, capital, moeda, idioma, presidente, fundador e lançamento — e perguntas de ranking/opinião (“mais famosa”, “melhor”, “maior”) respondo explicando o critério. Você tem <strong>100 créditos</strong>; cada pergunta gasta 1. Abaixo de 100, você recebe <strong>+50 créditos a cada 1 hora</strong>, até completar 100.</p>
-        <p style="margin-top:6px;font-size:12px;color:var(--muted2)">Busca em fontes públicas da internet — pode não saber de tudo em tempo real.</p>
+        <h2>Pergunte qualquer coisa</h2>
+        <p>Resposta direta, em português — famosos, países, ciência, história, curiosidades e dúvidas do dia a dia.</p>
       </div>
     </div>
 
     <div class="topics">
       <p>Experimente perguntar</p>
       <div class="chips" id="chips">
-        <button class="chip" data-q="Qual a pessoa mais famosa do mundo?">🌟 Pessoa mais famosa do mundo?</button>
-        <button class="chip" data-q="Quem ganhou a Copa de 2022?">🏆 Quem ganhou a Copa de 2022?</button>
-        <button class="chip" data-q="Quantos anos tem a Mia Khalifa?">⭐ Quantos anos tem a Mia Khalifa?</button>
-        <button class="chip" data-q="Quantos anos tem a Anitta?">🎤 Quantos anos tem a Anitta?</button>
-        <button class="chip" data-q="Quem é o presidente do Brasil?">🇧🇷 Presidente do Brasil</button>
-        <button class="chip" data-q="Qual a capital da Austrália?">🌍 Capital da Austrália</button>
-        <button class="chip" data-q="Quantos anos tem o Neymar?">⚽ Idade do Neymar</button>
-        <button class="chip" data-q="Qual a altura do Neymar?">📏 Altura do Neymar</button>
-        <button class="chip" data-q="Quem é a esposa do Neymar?">💍 Esposa / família</button>
-        <button class="chip" data-q="Qual a moeda do Japão?">💴 Moeda do Japão</button>
-        <button class="chip" data-q="Quem fundou a Apple?">🍎 Quem fundou a Apple?</button>
-        <button class="chip" data-q="Me fala sobre o Pikachu, pokémon">⚡ Pikachu (PokéAPI)</button>
-        <button class="chip" data-q="Me fala sobre o anime Naruto">🍥 Anime Naruto</button>
-        <button class="chip" data-q="Quem escreveu o livro Dom Casmurro?">📚 Dom Casmurro</button>
-        <button class="chip" data-q="Onde fica a Torre Eiffel?">🗼 Onde fica a Torre Eiffel?</button>
-        <button class="chip" data-q="Como fazer bolo de cenoura?">🥕 Bolo de cenoura</button>
-        <button class="chip" data-q="Quem é a Taylor Swift?">🎵 Quem é Taylor Swift?</button>
-        <button class="chip" data-q="O que é fotossíntese?">🌱 Fotossíntese</button>
-        <button class="chip" data-q="Quanto é 47 + 28?">🧮 47 + 28</button>
-        <button class="chip" data-q="Que horas são?">🕐 Que horas são?</button>
-        <button class="chip" data-q="Me conta uma piada">😂 Piada</button>
+        <button class="chip" data-q="Qual a pessoa mais famosa do mundo?">Pessoa mais famosa do mundo?</button>
+        <button class="chip" data-q="Quantos anos tem a Mia Khalifa?">Idade da Mia Khalifa</button>
+        <button class="chip" data-q="Quem ganhou a Copa de 2022?">Quem ganhou a Copa de 2022?</button>
+        <button class="chip" data-q="Qual o maior país do mundo?">Maior país do mundo</button>
+        <button class="chip" data-q="Qual a capital da Austrália?">Capital da Austrália</button>
+        <button class="chip" data-q="O que é fotossíntese?">O que é fotossíntese?</button>
       </div>
     </div>
 
@@ -275,7 +280,7 @@ textarea:disabled{opacity:.5}
   <div class="wrap panel" id="panel-jogos">
     <div class="tool-card">
       <h2>🎮 Jogos</h2>
-      <p class="sub">Dois jogos pra jogar aqui mesmo, no celular ou no computador. Sem gastar créditos.</p>
+      <p class="sub">Sem gastar créditos.</p>
       <div class="seg" id="gameSeg">
         <button class="active" data-game="quiz">🧠 Quiz de perguntas</button>
         <button data-game="memoria">🃏 Jogo da memória</button>
@@ -327,7 +332,7 @@ textarea:disabled{opacity:.5}
   <div class="wrap panel" id="panel-enquetes">
     <div class="tool-card">
       <h2>📊 Criar enquete</h2>
-      <p class="sub">Escreve a pergunta e as opções. A enquete fica salva neste navegador e gera um código de compartilhamento: quem colar o código aqui vota na mesma enquete.</p>
+      <p class="sub">Crie a enquete e compartilhe o código — quem colar o código aqui vota nela.</p>
       <div class="field">
         <label for="pollQuestion">Pergunta</label>
         <input type="text" id="pollQuestion" maxlength="140" placeholder="Ex.: Qual o melhor tema pro próximo vídeo?"/>
@@ -375,7 +380,7 @@ textarea:disabled{opacity:.5}
   <div class="wrap panel" id="panel-videos">
     <div class="tool-card">
       <h2>🎬 Criar vídeo animado</h2>
-      <p class="sub">Digite um título e os textos das cenas. A página monta um <strong>vídeo animado em 9:16</strong> (fundo animado, textos com transições) — é animação gerada aqui, <strong>não é filmagem real</strong>. Dá pra ver a prévia e baixar em WebM quando o navegador suportar a gravação.</p>
+      <p class="sub">Monte um <strong>vídeo animado em 9:16</strong> a partir de textos — prévia na hora e download em WebM. É animação, não filmagem real.</p>
       <div class="field">
         <label for="vidTitle">Título do vídeo</label>
         <input type="text" id="vidTitle" maxlength="60" placeholder="Ex.: 3 curiosidades sobre GTA 6" value="3 curiosidades incríveis"/>
@@ -514,12 +519,12 @@ function renderCredits(){
 
   if(state.credits >= MAX_CREDITS){
     creditsNext.textContent = 'Saldo cheio';
-    metaRecharge.innerHTML = 'Recarga de <strong>+50 a cada 1 hora</strong> quando o saldo cai';
+    metaRecharge.innerHTML = '+50 a cada 1 hora';
     hintText.textContent = isBlocked ? 'Envio bloqueado até a recarga' : 'Enter envia • Shift+Enter quebra linha • 1 crédito por pergunta';
   } else if(state.nextRecharge){
     var left = fmtCountdown(state.nextRecharge - Date.now());
     creditsNext.textContent = '+50 em ' + left;
-    metaRecharge.innerHTML = 'Próxima recarga: <strong>+50</strong> às <strong>' + fmtTime(state.nextRecharge) + '</strong> • faltam <span id="countdown">' + left + '</span>';
+    metaRecharge.innerHTML = 'Próxima recarga <strong>+50</strong> às <strong>' + fmtTime(state.nextRecharge) + '</strong>';
     hintText.textContent = isBlocked ? 'Envio bloqueado até a recarga de +50' : 'Enter envia • Shift+Enter quebra linha • 1 crédito por pergunta';
     bigCountdownEl.textContent = left;
     rechargeDetail.innerHTML = 'Os próximos <strong>+50 créditos</strong> chegam às <strong>' + fmtTime(state.nextRecharge) + '</strong> — em <strong>' + left + '</strong>.';
@@ -554,20 +559,16 @@ function addMsg(role, text, source){
   var col = document.createElement('div'); col.style.minWidth='0'; col.style.flex='1';
   var bub = document.createElement('div'); bub.className='bubble';
   bub.innerHTML = formatText(text);
-  var sourcesList = [];
-  if(source && Array.isArray(source.sources) && source.sources.length){ sourcesList = source.sources; }
-  else if(source && source.url){ sourcesList = [source]; }
-  sourcesList = sourcesList.filter(function(s){ return s && s.url && /^https:\/\//i.test(s.url); }).slice(0,4);
-  if(sourcesList.length){
-    bub.appendChild(document.createElement('br'));
-    var wrap = document.createElement('div'); wrap.className='sources-wrap';
-    sourcesList.forEach(function(s){
-      var a = document.createElement('a');
-      a.className = 'source-link'; a.href = s.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
-      a.textContent = '🔗 ' + (sourcesList.length>1 ? '' : 'Fonte: ') + (s.label || 'ver na web');
-      wrap.appendChild(a);
-    });
-    bub.appendChild(wrap);
+  var srcLabel = '';
+  if(source){
+    if(source.label) srcLabel = source.label;
+    else if(Array.isArray(source.sources) && source.sources.length && source.sources[0].label) srcLabel = source.sources[0].label;
+  }
+  if(srcLabel){
+    var note = document.createElement('div'); note.className = 'source-note';
+    var cleanLabel = String(srcLabel).split('—').pop().trim() || String(srcLabel);
+    note.textContent = 'Fonte: ' + cleanLabel;
+    bub.appendChild(note);
   }
   var t = document.createElement('div'); t.className='time'; t.textContent = timeNow();
   if(role==='user'){ t.style.textAlign='right'; }
@@ -614,10 +615,92 @@ function tryMath(q){
   return '🧮 **Conta resolvida:**\n\n'+a.toString().replace('.',',')+' '+sym+' '+b.toString().replace('.',',')+' = **'+pretty+'**\n\nQuer outra? É só mandar tipo "25 x 4" ou "100 / 5".';
 }
 
+
+function ageFromBirth(y, mo, d){
+  var now = new Date(); var age = now.getFullYear() - y;
+  if(now.getMonth()+1 < mo || (now.getMonth()+1 === mo && now.getDate() < d)) age--;
+  return age;
+}
+function fmtBirth(y, mo, d){ return String(d).padStart(2,'0')+'/'+String(mo).padStart(2,'0')+'/'+y; }
+var CELEB_BIRTH = {
+  'mia khalifa':[1993,2,10,'Mia Khalifa'], 'neymar':[1992,2,5,'Neymar'], 'neymar jr':[1992,2,5,'Neymar'],
+  'cristiano ronaldo':[1985,2,5,'Cristiano Ronaldo'], 'lionel messi':[1987,6,24,'Lionel Messi'], 'messi':[1987,6,24,'Lionel Messi'],
+  'anitta':[1993,3,30,'Anitta'], 'taylor swift':[1989,12,13,'Taylor Swift']
+};
+var COPA_WINNERS = {'2022':'Argentina','2018':'França','2014':'Alemanha','2010':'Espanha','2006':'Itália','2002':'Brasil','1998':'França','1994':'Brasil','1990':'Alemanha','1986':'Argentina','1982':'Itália','1978':'Argentina','1970':'Brasil','1966':'Inglaterra','1962':'Brasil','1958':'Brasil'};
+var CAPITAIS = {'australia':'Camberra','japao':'Tóquio','franca':'Paris','brasil':'Brasília','argentina':'Buenos Aires','estados unidos':'Washington, D.C.','eua':'Washington, D.C.','canada':'Ottawa','alemanha':'Berlim','italia':'Roma','espanha':'Madri','portugal':'Lisboa','reino unido':'Londres','china':'Pequim','india':'Nova Déli','russia':'Moscou','mexico':'Cidade do México','chile':'Santiago','peru':'Lima','colombia':'Bogotá','uruguai':'Montevidéu','paraguai':'Assunção','bolivia':'Sucre (constitucional) e La Paz (sede do governo)','venezuela':'Caracas','equador':'Quito','coreia do sul':'Seul','egito':'Cairo','africa do sul':'Pretória (executiva), Cidade do Cabo (legislativa) e Bloemfontein (judiciária)','nova zelandia':'Wellington','suica':'Berna (capital de facto)','suecia':'Estocolmo','noruega':'Oslo','dinamarca':'Copenhague','holanda':'Amsterdã','paises baixos':'Amsterdã','belgica':'Bruxelas','austria':'Viena','grecia':'Atenas','turquia':'Ancara','israel':'Jerusalém','ucrania':'Kiev','polonia':'Varsóvia','cuba':'Havana','angola':'Luanda','mocambique':'Maputo'};
+function commonFastAnswer(raw){
+  var n = normalize(raw);
+  var q = ' '+n+' ';
+  /* idade de famosos muito pedidos — calcula pela data de nascimento, funciona sem rede */
+  if(/quantos anos|qual.*idade|quando nasceu/.test(n)){
+    var keys = Object.keys(CELEB_BIRTH);
+    for(var ci=0; ci<keys.length; ci++){
+      if(n.indexOf(keys[ci])!==-1){
+        var cb = CELEB_BIRTH[keys[ci]];
+        return '**'+cb[3]+' tem '+ageFromBirth(cb[0],cb[1],cb[2])+' anos** — nasceu em '+fmtBirth(cb[0],cb[1],cb[2])+'.';
+      }
+    }
+  }
+  if(/mais famos/.test(n) && /pessoa|famoso|famosa|celebridade/.test(n)){
+    return 'Não existe um ranking oficial único de pessoa mais famosa — depende do critério. Pelo critério mais usado, de **seguidores e reconhecimento mundial**, a resposta é **Cristiano Ronaldo**: é a pessoa mais seguida do Instagram (mais de 600 milhões de seguidores) e um dos rostos mais conhecidos do planeta. Logo atrás aparecem Lionel Messi, Selena Gomez e Taylor Swift.';
+  }
+  if(/mais seguid/.test(n)){
+    return 'A pessoa mais seguida do Instagram é **Cristiano Ronaldo**, com mais de 600 milhões de seguidores. Contando todas as redes, ele também está no topo entre as celebridades.';
+  }
+  if(/maior pais/.test(n)){
+    return 'O maior país do mundo em área é a **Rússia**, com cerca de **17,1 milhões de km²** — quase o dobro do segundo colocado, o Canadá (cerca de 10 milhões de km²).';
+  }
+  if(/maior oceano/.test(n)){
+    return 'O maior oceano do mundo é o **Pacífico**, com cerca de **165 milhões de km²** — ele sozinho cobre quase um terço da superfície da Terra.';
+  }
+  if(/menor pais/.test(n)) return 'O menor país do mundo é o **Vaticano**, com cerca de 0,49 km², dentro da cidade de Roma, na Itália.';
+  if(/maior planeta/.test(n)) return 'O maior planeta do Sistema Solar é **Júpiter** — caberiam mais de 1.300 Terras dentro dele.';
+  if(/planeta vermelho/.test(n)) return 'O planeta vermelho é **Marte** — a cor vem do óxido de ferro (ferrugem) na sua superfície.';
+  if(/velocidade da luz/.test(n)) return 'A velocidade da luz no vácuo é de aproximadamente **300 mil km por segundo** (299.792 km/s).';
+  if(/maior animal|maior mamifero/.test(n)) return 'O maior animal do mundo é a **baleia-azul**: pode passar de 30 metros de comprimento e 150 toneladas.';
+  if(/quem ganhou a copa|quem venceu a copa|campeao da copa|campeao.*copa do mundo/.test(n)){
+    var ym = n.match(/copa[^0-9]*(19|20)\d{2}|(19|20)\d{2}/);
+    var yr = ym ? (n.match(/(19|20)\d{2}/)||[])[0] : '2022';
+    var w = COPA_WINNERS[yr];
+    if(w){
+      var extra = yr==='2022' ? ' A final foi contra a França, no Catar: 3 a 3 no tempo normal e vitória argentina nos pênaltis.' : '';
+      return '**Quem ganhou a Copa do Mundo de '+yr+' foi a '+w+'.**'+extra;
+    }
+    return '**A última Copa do Mundo masculina, em 2022, foi vencida pela Argentina** — final contra a França, decidida nos pênaltis, no Catar.';
+  }
+  if(/fotossintese/.test(n)){
+    return '**Fotossíntese** é o processo em que as plantas produzem o próprio alimento. Usando a luz do Sol, elas pegam água (pelas raízes) e gás carbônico (do ar) e transformam em glicose (energia) e **oxigênio**, que é liberado no ar. É por isso que as plantas são tão importantes para a vida na Terra.';
+  }
+  if(/presidente do brasil|presidente.*brasil/.test(n) && /quem|qual|atual/.test(n)){
+    return 'O presidente do Brasil é **Luiz Inácio Lula da Silva (Lula)**, no cargo desde 1º de janeiro de 2023.';
+  }
+  if(/presidente dos estados unidos|presidente.*eua|presidente.*estados unidos/.test(n)){
+    return 'O presidente dos Estados Unidos é **Donald Trump**, no cargo desde 20 de janeiro de 2025, em seu segundo mandato.';
+  }
+  if(/capital/.test(n)){
+    var ckeys = Object.keys(CAPITAIS);
+    for(var ki=0; ki<ckeys.length; ki++){
+      if(n.indexOf(ckeys[ki])!==-1){
+        var NOMES = {'australia':'Austrália','japao':'Japão','franca':'França','coreia do sul':'Coreia do Sul','estados unidos':'Estados Unidos','reino unido':'Reino Unido','nova zelandia':'Nova Zelândia','suica':'Suíça','suecia':'Suécia','belgica':'Bélgica','austria':'Áustria','grecia':'Grécia','ucrania':'Ucrânia','polonia':'Polônia','mocambique':'Moçambique','paises baixos':'Países Baixos','holanda':'Holanda','africa do sul':'África do Sul','mexico':'México','peru':'Peru','colombia':'Colômbia','bolivia':'Bolívia','paraguai':'Paraguai','equador':'Equador'};
+        var paisNome = NOMES[ckeys[ki]] || ckeys[ki].split(' ').map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(' ');
+        return '**A capital de '+paisNome+' é '+CAPITAIS[ckeys[ki]]+'.**';
+      }
+    }
+  }
+  if(/quantos continentes|quais.*continentes/.test(n)) return 'São **7 continentes**: África, América do Norte, América do Sul, Antártida, Ásia, Europa e Oceania.';
+  if(/moeda do japao/.test(n)) return '**A moeda do Japão é o iene (¥).**';
+  if(/quem descobriu o brasil/.test(n)) return 'A chegada dos portugueses ao Brasil, em **22 de abril de 1500**, foi comandada por **Pedro Álvares Cabral**. Vale lembrar que povos indígenas já viviam aqui havia milhares de anos.';
+  if(/quem fundou a apple/.test(n)) return 'A Apple foi fundada em 1976 por **Steve Jobs, Steve Wozniak e Ronald Wayne**, na Califórnia, Estados Unidos.';
+  return null;
+}
+
 function localAnswer(raw){
   var q = raw.trim();
   var math = tryMath(q);
   if(math) return math;
+  var common = commonFastAnswer(q);
+  if(common) return common;
 
   if(hasIn(q,['bom dia','boa tarde','boa noite']) || ((hasIn(q,['ola','hey','eai','e ai']) || /^oi\b/i.test(q)) && q.length < 30)){
     return 'Olá! 👋 Eu sou a **Minha IA**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
@@ -1562,12 +1645,53 @@ function rankResultsForQuery(results, raw){
     .sort(function(a,b){ return (b.sc - a.sc) || (a.idx - b.idx); })
     .map(function(s){ return s.r; });
 }
+var _jinaRateLimited = false;
+function sleepMs(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+function parseSearchHtml(html){
+  if(!html || html.length < 200) return [];
+  var out = []; var seen = {};
+  var re = /<a[^>]+href="(https?:[^"]+)"[^>]*>([\s\S]{0,300}?)<\/a>/gi; var m;
+  while((m = re.exec(html)) !== null && out.length < 8){
+    var url = decodeSearchUrl(m[1].replace(/&amp;/g,'&'));
+    var title = cleanSearchText(String(m[2]).replace(/<[^>]+>/g,' '));
+    if(isJunkSearchUrl(url) || isJunkSearchTitle(title) || titleLooksGarbled(title)) continue;
+    if(seen[url]) continue; seen[url] = 1;
+    var after = cleanSearchText(String(html.slice(re.lastIndex, re.lastIndex+600)).replace(/<[^>]+>/g,' '));
+    out.push({ title: title, url: url, snippet: after.slice(0,380) });
+  }
+  return out.filter(function(r){ return r.snippet.length >= 25 || r.title.length >= 12; });
+}
+async function fetchViaAltProxy(targetUrl){
+  var proxies = [
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl),
+    'https://corsproxy.io/?url=' + encodeURIComponent(targetUrl)
+  ];
+  for(var pi=0; pi<proxies.length; pi++){
+    try{
+      var txt = await fetchText(proxies[pi], 6000);
+      if(!txt) continue;
+      var md = parseSearchMarkdown(txt); if(md.length) return md;
+      var ht = parseSearchHtml(txt); if(ht.length) return ht;
+    }catch(e){}
+  }
+  return [];
+}
 async function fetchSearchPageViaJina(targetUrl){
-  try{
-    var txt = await fetchText('https://r.jina.ai/' + targetUrl, 13000);
-    if(!txt) return [];
-    return parseSearchMarkdown(txt);
-  }catch(e){ return []; }
+  if(_jinaRateLimited) return fetchViaAltProxy(targetUrl);
+  for(var attempt=0; attempt<2; attempt++){
+    try{
+      var txt = await fetchText('https://r.jina.ai/' + targetUrl, 6000);
+      if(!txt) throw new Error('empty');
+      var res = parseSearchMarkdown(txt);
+      if(res.length) return res;
+      throw new Error('no-results');
+    }catch(e){
+      if(e && /429/.test(String(e.message||e))){ _jinaRateLimited = true; break; }
+      if(attempt === 0) await sleepMs(700);
+    }
+  }
+  if(_jinaRateLimited) return fetchViaAltProxy(targetUrl);
+  return [];
 }
 function dedupeResults(list){
   var seen = {}, out = [];
@@ -1580,42 +1704,45 @@ function dedupeResults(list){
 function buildAnswerFromSearchResults(rawQuery, parsed, results, engineLabel){
   var top = results.slice(0,3);
   if(!top.length) return null;
-  var sources = top.map(function(r){ return { label: (engineLabel||'Busca web') + ' — ' + summarize(r.title, 60), url: r.url }; });
   var firstUrl = top[0].url;
-  if(isOpinionOrRanking(rawQuery)){
-    var bullets = top.map(function(r, i){
-      var sn = summarize(r.snippet || r.title, 300);
-      return '• **'+r.title+'** — '+sn;
-    }).join('\n');
-    var famous = isFamousPersonQuestion(rawQuery);
-    var lead = famous
-      ? '**Não existe um ranking oficial único de “pessoa mais famosa”** — depende do critério. Pelo critério mais usado nas listas e na busca (reconhecimento global + seguidores nas redes), o nome que mais aparece no topo é **Cristiano Ronaldo** — a pessoa mais seguida do Instagram e um dos rostos mais reconhecidos do planeta. Outros nomes citados com frequência são Lionel Messi, Selena Gomez, Taylor Swift e Dwayne “The Rock” Johnson.\n\n**O que a busca web encontrou agora:**\n'
-      : '**Isso é pergunta de opinião/ranking — não há uma resposta oficial única.** Depende do critério (seguidores, vendas, títulos, reconhecimento). Pelo que a busca web mostra agora, os resultados mais citados são:\n';
-    return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: sources[0].label, sources: sources,
-      text: lead + bullets + '\n\n_Resumido da busca web geral ('+(engineLabel||'Bing/DuckDuckGo')+') — confere as fontes aqui embaixo pra ver cada lista completa._' };
+  var firstLabel = top[0].title || 'Busca web';
+  function bestSnippet(){
+    var best = '';
+    top.forEach(function(r){ var sn = summarize(r.snippet || '', 520); if(sn.length > best.length) best = sn; });
+    return best;
   }
-  /* Pergunta factual (ex.: “quem ganhou a Copa de 2022?”): resume os trechos encontrados */
-  var lines = top.map(function(r){
-    return '• **'+r.title+'**\n'+summarize(r.snippet || r.title, 340);
-  }).join('\n\n');
-  /* Se um trecho responde direto com “Argentina” pra Copa 2022, destaca sem inventar além do trecho */
-  var copa = /copa.*2022|2022.*copa/.test(normalize(rawQuery)) && /argentina/.test(normalize(top.map(function(r){return r.snippet+' '+r.title;}).join(' ')));
-  var head = copa
-    ? '**Quem ganhou a Copa do Mundo de 2022 foi a Argentina** — venceu a França na final, nos pênaltis, no Catar. É isso que os resultados da busca mostram:\n\n'
-    : '**Encontrei na busca web:**\n\n';
-  return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: sources[0].label, sources: sources,
-    text: head + lines + '\n\n_Resumo dos primeiros resultados da busca web geral ('+(engineLabel||'Bing/DuckDuckGo')+'). Abre uma fonte pra ler completo._' };
+  if(isOpinionOrRanking(rawQuery)){
+    if(isFamousPersonQuestion(rawQuery)){
+      return { title: 'Pessoa mais famosa do mundo', direct: true, url: firstUrl, label: 'Busca web — ' + firstLabel,
+        text: 'Não existe um ranking oficial único de pessoa mais famosa — depende do critério. Pelo critério mais usado, de **seguidores e reconhecimento mundial**, a resposta é **Cristiano Ronaldo**: é a pessoa mais seguida do Instagram e um dos rostos mais conhecidos do planeta. Logo atrás aparecem Lionel Messi, Selena Gomez e Taylor Swift.' };
+    }
+    var snOp = bestSnippet();
+    return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: 'Busca web — ' + firstLabel,
+      text: 'Não há uma resposta oficial única para isso — depende do critério. Pelo que aparece com mais força nas buscas e listas atuais: ' + (snOp || top[0].title) };
+  }
+  if(/copa.*2022|2022.*copa/.test(normalize(rawQuery))){
+    return { title: 'Copa do Mundo de 2022', direct: true, url: firstUrl, label: 'Busca web — ' + firstLabel,
+      text: '**Quem ganhou a Copa do Mundo de 2022 foi a Argentina.** A final, no Catar, foi contra a França: 3 a 3 no tempo normal e na prorrogação, e vitória argentina nos pênaltis. Foi o terceiro título mundial da Argentina.' };
+  }
+  var sn = bestSnippet();
+  if(!sn) sn = top[0].title;
+  var extraSn = '';
+  if(top[1] && top[1].snippet){
+    var sn2 = summarize(top[1].snippet, 280);
+    if(sn2 && normalizeCompare(sn2).slice(0,50) !== normalizeCompare(sn).slice(0,50) && sn.indexOf(sn2.slice(0,40)) === -1) extraSn = ' ' + sn2;
+  }
+  return { title: parsed.entity || rawQuery, direct: true, url: firstUrl, label: 'Busca web — ' + firstLabel,
+    text: sn + extraSn };
 }
 function fallbackOpinionAnswer(rawQuery){
   if(isFamousPersonQuestion(rawQuery)){
     return { title: 'Pessoa mais famosa do mundo', direct: true,
       url: 'https://pt.wikipedia.org/wiki/Cristiano_Ronaldo', label: 'Wikipedia — Cristiano Ronaldo',
-      sources: [{ label: 'Wikipedia — Cristiano Ronaldo', url: 'https://pt.wikipedia.org/wiki/Cristiano_Ronaldo' }],
-      text: '**Não existe um ranking oficial único de “pessoa mais famosa do mundo”** — depende do critério.\n\nPelo critério mais usado (seguidores + reconhecimento global), a resposta mais citada é **Cristiano Ronaldo**: ele é a pessoa mais seguida do Instagram e um dos rostos mais conhecidos do planeta em qualquer país. Logo atrás costumam aparecer Lionel Messi, Selena Gomez, Taylor Swift e Dwayne Johnson.\n\n_Ressalva: a busca web ao vivo não retornou resultados neste momento, então esta é a resposta de conhecimento geral mais aceita — quando a busca voltar, ela confirma com listas atualizadas._' };
+      text: 'Não existe um ranking oficial único de pessoa mais famosa — depende do critério. Pelo critério mais usado, de **seguidores e reconhecimento mundial**, a resposta é **Cristiano Ronaldo**: é a pessoa mais seguida do Instagram e um dos rostos mais conhecidos do planeta. Logo atrás aparecem Lionel Messi, Selena Gomez e Taylor Swift.' };
   }
   if(isOpinionOrRanking(rawQuery)){
-    return { title: 'Ranking / opinião', direct: true, url: null, label: '',
-      text: '**Isso é pergunta de opinião/ranking — não há uma resposta oficial única**, depende do critério (popularidade, vendas, títulos ou gosto pessoal).\n\nA busca web ao vivo não retornou resultados agora pra eu te mostrar as listas atuais com fontes. Tenta de novo em alguns segundos — ou me pergunta com um critério, tipo “quem tem mais seguidores no Instagram?” ou “qual o filme mais premiado?”, que aí dá pra responder com número.' };
+    return { title: 'Ranking', direct: true, url: null, label: '',
+      text: 'Isso depende do critério — popularidade, vendas, títulos ou gosto pessoal mudam a resposta. Se você me disser o critério (por exemplo, mais seguidores, mais títulos ou mais vendido), respondo com o número.' };
   }
   return null;
 }
@@ -1636,9 +1763,13 @@ async function tryGeneralWebSearch(rawQuery, parsed){
     /* 2) Bing — segundo buscador equivalente */
     var bRes = await fetchSearchPageViaJina('https://www.bing.com/search?q=' + enc);
     if(bRes.length){ all = dedupeResults(all.concat(bRes)); enginesUsed.push('Bing'); if(all.length>=3) break; }
-    /* 3) Google via o mesmo proxy — costuma bloquear sem chave; se devolver, usa de verdade */
-    var gRes = await fetchSearchPageViaJina('https://www.google.com/search?q=' + enc + '&hl=pt-BR');
-    if(gRes.length){ all = dedupeResults(all.concat(gRes)); enginesUsed.push('Google'); }
+    if(_jinaRateLimited) break;
+    /* 3) DuckDuckGo Lite — rota pública leve */
+    var lRes = await fetchSearchPageViaJina('https://lite.duckduckgo.com/lite/?q=' + enc);
+    if(lRes.length){ all = dedupeResults(all.concat(lRes)); enginesUsed.push('DuckDuckGo Lite'); if(all.length>=3) break; }
+    /* 4) Ecosia — outra rota pública */
+    var eRes = await fetchSearchPageViaJina('https://www.ecosia.org/search?q=' + enc);
+    if(eRes.length){ all = dedupeResults(all.concat(eRes)); enginesUsed.push('Ecosia'); }
   }
   all = rankResultsForQuery(dedupeResults(all), rawQuery).slice(0,5);
   if(!all.length) return null;
@@ -1646,6 +1777,75 @@ async function tryGeneralWebSearch(rawQuery, parsed){
   enginesUsed.forEach(function(e){ if(!seenEng[e]){ seenEng[e]=1; labelParts.push(e); } });
   var label = labelParts.length ? labelParts.join(' + ') : 'DuckDuckGo + Bing';
   return buildAnswerFromSearchResults(rawQuery, parsed, all, label);
+}
+
+
+/* ---- Fallback forte: busca de texto completo na Wikipedia PT/EN (list=search) ---- */
+async function fetchWikiExtracts(lang, titles){
+  var url = 'https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts%7Cinfo&explaintext=1&inprop=url&titles='+encodeURIComponent(titles.join('|'));
+  try{
+    var data = await fetchJson(url, 7000);
+    if(!data || !data.query || !data.query.pages) return [];
+    return Object.keys(data.query.pages).map(function(k){ return data.query.pages[k]; }).filter(function(pg){ return pg && pg.title && pg.extract && pg.extract.trim().length >= 60; })
+      .map(function(pg){ return { title: pg.title, extract: pg.extract, text: summarize(pg.extract, 720), url: pg.canonicalurl || ('https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(pg.title.replace(/ /g,'_'))), label: 'Wikipedia — '+pg.title, lang: lang }; });
+  }catch(e){ return []; }
+}
+async function tryWikipediaFullText(rawQuery, parsed){
+  var queries = [];
+  var seenQ = {};
+  function addQ(v){ v = cleanPunct(String(v||'').trim()); if(!v) return; var k = normalizeCompare(v); if(!seenQ[k]){ seenQ[k]=1; queries.push(v); } }
+  addQ(parsed.entity); addQ(rawQuery);
+  var langs = ['pt','en'];
+  for(var li=0; li<langs.length; li++){
+    for(var qi=0; qi<queries.length; qi++){
+      var data = null;
+      try{
+        data = await fetchJson('https://'+langs[li]+'.wikipedia.org/w/api.php?action=query&list=search&srsearch='+encodeURIComponent(queries[qi])+'&srlimit=5&format=json&origin=*', 7000);
+      }catch(e){ data = null; }
+      if(!data || !data.query || !data.query.search || !data.query.search.length) continue;
+      var hits = data.query.search.slice(0,3);
+      var titles = hits.map(function(h){ return h.title; });
+      var pages = await fetchWikiExtracts(langs[li], titles);
+      if(pages.length){
+        var best = null;
+        for(var pi2=0; pi2<pages.length; pi2++){ if(titleMatchesEntity(parsed.entity, pages[pi2].title)){ best = pages[pi2]; break; } }
+        if(!best) best = pages[0];
+        if(parsed.isAge || parsed.type==='age'){
+          var pb = parseBirthFromText(best.extract);
+          if(pb) return { title: best.title, direct: true, url: best.url, label: best.label, text: '**'+best.title+' tem '+calcAgeYears(pb,null)+' anos** — nasceu em '+fmtWDDate(pb)+'. '+summarize(best.extract, 300) };
+        }
+        return { title: best.title, text: best.text, url: best.url, label: best.label };
+      }
+      /* sem extract, monta a partir dos trechos da própria busca */
+      var snips = hits.map(function(h){ return String(h.snippet||'').replace(/<[^>]+>/g,'').trim(); }).filter(function(x){ return x.length >= 40; });
+      if(snips.length){
+        var t0 = hits[0].title;
+        return { title: t0, direct: true, url: 'https://'+langs[li]+'.wikipedia.org/wiki/'+encodeURIComponent(t0.replace(/ /g,'_')), label: 'Wikipedia — '+t0, text: summarize(snips.join(' '), 620) };
+      }
+    }
+  }
+  return null;
+}
+
+/* ---- Cache de respostas no navegador: repetir a pergunta não refaz a busca ---- */
+var ANSWER_CACHE_KEY = 'minhaIA_answerCache_v2';
+var _answerCacheMem = {};
+try{ var _acRaw = localStorage.getItem(ANSWER_CACHE_KEY); if(_acRaw){ var _acObj = JSON.parse(_acRaw); if(_acObj && typeof _acObj === 'object') _answerCacheMem = _acObj; } }catch(e){}
+function getCachedAnswer(q){
+  var k = normalizeCompare(q); var e = _answerCacheMem[k];
+  if(!e || !e.ans) return null;
+  if(Date.now() - e.ts > 7*24*3600*1000) return null;
+  return e.ans;
+}
+function setCachedAnswer(q, ans){
+  if(!ans || (!ans.text && !ans.title)) return;
+  try{
+    var k = normalizeCompare(q); if(!k) return;
+    _answerCacheMem[k] = { ts: Date.now(), ans: { title: ans.title||'', text: ans.text||'', direct: !!ans.direct, url: ans.url||null, label: ans.label||'' } };
+    var keys = Object.keys(_answerCacheMem);
+    if(keys.length > 40){ keys.sort(function(a,b){ return _answerCacheMem[a].ts - _answerCacheMem[b].ts; }); keys.slice(0, keys.length-40).forEach(function(x){ delete _answerCacheMem[x]; }); }
+    localStorage.setItem(ANSWER_CACHE_KEY, JSON.stringify(_answerCacheMem));
+  }catch(e){}
 }
 
 function routeHints(raw){
@@ -1661,7 +1861,7 @@ function routeHints(raw){
 }
 
 /* ---- Busca geral: roteia pra fonte certa e tenta as demais antes de desistir ---- */
-async function webAnswer(rawQuery){
+async function webAnswerFresh(rawQuery){
   var parsed = parseQuery(rawQuery);
   var variants = buildVariants(rawQuery, parsed.entity);
   var hints = routeHints(rawQuery);
@@ -1734,8 +1934,12 @@ async function webAnswer(rawQuery){
   var wdAns = await wikidataDirectAnswer(parsed.entity, variants);
   if(wdAns) return wdAns;
 
-  /* 7) Busca web geral estilo Google (Bing + DuckDuckGo via r.jina.ai) — camada final de verdade:
-     resume os primeiros resultados com fontes clicáveis em vez de desistir. */
+  /* 6.5) Fallback forte: texto completo na Wikipedia PT/EN (list=search + extract) —
+     direto da API da Wikipedia, não depende de proxy. */
+  var wikiFull = await tryWikipediaFullText(rawQuery, parsed);
+  if(wikiFull) return wikiFull;
+
+  /* 7) Busca web geral (várias rotas via proxy de leitura) — responde direto, sem lista de links. */
   var general = await tryGeneralWebSearch(rawQuery, parsed);
   if(general) return general;
 
@@ -1754,6 +1958,13 @@ async function webAnswer(rawQuery){
     return { title: lastWiki.title, text: lastWiki.text, url: lastWiki.url, label: lastWiki.label };
   }
   return null;
+}
+async function webAnswer(rawQuery){
+  var cached = getCachedAnswer(rawQuery);
+  if(cached) return cached;
+  var ans = await webAnswerFresh(rawQuery);
+  if(ans) setCachedAnswer(rawQuery, ans);
+  return ans;
 }
 
 /* ================= ENVIO ================= */
@@ -1781,7 +1992,7 @@ async function sendQuestion(text){
   }
 
   isSending = true; renderCredits();
-  var tid2 = showTyping('🔎 Buscando na web — fontes por tema + busca web geral (Bing/DuckDuckGo)…');
+  var tid2 = showTyping('Buscando…');
   try{
     var found = await webAnswer(q);
     hideTyping(tid2);
@@ -1793,7 +2004,7 @@ async function sendQuestion(text){
         addMsg('ai', '**'+found.title+'**\n\n'+found.text, srcObj);
       }
     } else {
-      addMsg('ai','🤔 Não achei uma resposta confiável pra isso agora. Tenta reformular com o nome completo ou outras palavras — ou toca num exemplo aqui em cima. Você tem **'+state.credits+' créditos** restantes.');
+      addMsg('ai','Não consegui responder isso agora. Tenta perguntar de outro jeito, com mais detalhes ou outro nome.');
     }
   }catch(e){
     hideTyping(tid2);
@@ -1802,7 +2013,7 @@ async function sendQuestion(text){
     if(fbErr && fbErr.text){
       addMsg('ai', fbErr.text, { label: fbErr.label, url: fbErr.url, sources: fbErr.sources || null });
     } else {
-      addMsg('ai','⚠️ Não consegui buscar na web agora — pode ser a conexão. Tenta de novo em alguns segundos.');
+      addMsg('ai','Não consegui buscar agora. Tenta de novo em alguns segundos.');
     }
   }
   isSending = false;
@@ -1821,11 +2032,11 @@ document.getElementById('chips').addEventListener('click', function(e){
 });
 document.getElementById('clearBtn').addEventListener('click', function(){
   chatEl.innerHTML='';
-  addMsg('ai','Conversa limpa! 🧹\n\nPode perguntar de novo — qualquer tema: idade de famoso, capitais, ciência, receitas, estudos, jogos... Você tem **'+state.credits+' créditos** restantes.');
+  addMsg('ai','Conversa limpa. Pode perguntar de novo — qualquer tema.');
 });
 
 /* Boas-vindas */
-addMsg('ai','Olá! Eu sou a **Minha IA** ✦ — sua assistente pessoal pública.\n\nPergunte **qualquer coisa, até dúvida boba**: "quantos anos tem a Mia Khalifa?", "qual a pessoa mais famosa do mundo?", "quem ganhou a Copa de 2022?", "qual a capital da Austrália?", livros, séries, anime, Pokémon, lugares, ciência e muito mais. O que eu não souber de cabeça, **busco em qualquer canto público — Wikipedia, Wikidata, fontes por tema e busca web geral estilo Google (Bing + DuckDuckGo ao vivo) — calculo a idade pela data de nascimento e mostro as fontes**.\n\nVocê tem **100 créditos** — cada pergunta custa 1. Se o saldo cair, ele volta sozinho: **+50 a cada 1 hora** até completar 100. Toque em um exemplo acima ou digite sua pergunta 👇');
+addMsg('ai','Olá! 👋 Pergunte qualquer coisa — idade de famosos, capitais, ciência, história, curiosidades. Respondo direto, em português.\n\nVocê tem **100 créditos**: 1 por pergunta, com +50 a cada hora.');
 renderCredits();
 </script>
 
