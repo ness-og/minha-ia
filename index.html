@@ -698,7 +698,7 @@ O jogo se passa no estado fictício de Leonida</textarea>
    intermediário (proxy). A chave da IA fica SÓ nesse servidor — nunca aqui.
    Contrato: POST { pergunta, historico } -> resposta JSON { resposta: "texto" }.
    Enquanto endpoint estiver vazio, a página usa o sistema atual de busca/respostas locais. */
-const IA_REAL = { endpoint: "" };
+const IA_REAL = { endpoint: "https://minha-ia.ness-og.workers.dev" };
 
 /* ================= CONFIG — MONETIZAÇÃO & PREMIUM =================
    Preencha só com dados reais quando tiver as contas.
