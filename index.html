@@ -1,0 +1,2041 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="dark"/>
+<link rel="icon" href="data:,"/>
+<title>Minha IA — Assistente Pessoal Pública</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+:root{
+  --bg:#0A0A10; --bg2:#10101A; --card:#15151F; --card2:#1C1C2A;
+  --border:#262636; --border2:#32324A;
+  --text:#F5F5F7; --muted:#A1A1B5; --muted2:#6E6E85;
+  --accent:#7C6CF0; --accent2:#2DD4BF;
+  --accentGrad:linear-gradient(135deg,#7C6CF0,#2DD4BF);
+  --green:#22C55E; --amber:#F59E0B; --red:#F87171;
+  --radius:18px;
+}
+html,body{height:100%}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;-webkit-font-smoothing:antialiased}
+button,input,textarea{font-family:inherit}
+button,[role="button"]{min-height:44px;min-width:44px}
+
+/* HEADER */
+header{flex-shrink:0;background:rgba(10,10,16,.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:14px 16px 12px;z-index:10}
+.header-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;max-width:860px;margin:0 auto;width:100%}
+.brand{display:flex;gap:12px;align-items:center;min-width:0}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--accentGrad);display:grid;place-items:center;font-size:22px;flex-shrink:0;color:#fff;font-weight:800}
+.brand h1{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.brand h1 span{background:var(--accentGrad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.brand p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.badge{display:inline-flex;align-items:center;gap:6px;background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.28);color:#5EEAD4;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-top:6px}
+.badge i{width:6px;height:6px;background:#2DD4BF;border-radius:50%;display:block}
+.credits-box{text-align:right;flex-shrink:0}
+.credits-pill{display:inline-flex;flex-direction:column;align-items:flex-end;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:8px 12px;min-width:124px}
+.credits-num{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;line-height:1}
+.credits-num small{font-size:12px;color:var(--muted);font-weight:500}
+.credits-label{font-size:11px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:2px}
+.credits-next{font-size:11px;color:var(--accent2);font-weight:600;margin-top:4px;text-align:right}
+.bar-wrap{height:6px;background:#20202F;border-radius:99px;margin-top:10px;overflow:hidden;max-width:860px;margin-left:auto;margin-right:auto;width:100%}
+.bar{height:100%;border-radius:99px;background:var(--accentGrad);transition:width .5s ease}
+.bar.low{background:linear-gradient(90deg,#EF4444,#F59E0B)}
+.meta-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;max-width:860px;margin:8px auto 0;width:100%;font-size:12px;color:var(--muted)}
+.meta-row strong{color:var(--text)}
+#countdown{font-family:"JetBrains Mono",monospace;color:var(--accent2);font-weight:700}
+
+/* MAIN */
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 8px;width:100%}
+.notice{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;gap:12px}
+.notice-icon{width:38px;height:38px;border-radius:10px;background:rgba(124,108,240,.14);display:grid;place-items:center;font-size:18px;flex-shrink:0}
+.notice h2{margin:0;font-size:14px;font-weight:700}
+.notice p{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.notice p strong{color:var(--text)}
+.topics{margin-top:16px}
+.topics p{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--border);background:var(--card);color:var(--text);padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.chip:active{transform:scale(.97)}
+.chip:hover{border-color:var(--accent);background:var(--card2)}
+
+/* CHAT */
+#chat{display:flex;flex-direction:column;gap:14px;padding:18px 0 12px}
+.msg{display:flex;gap:10px;max-width:92%}
+.msg.user{align-self:flex-end;flex-direction:row-reverse}
+.msg-avatar{width:32px;height:32px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:14px;margin-top:2px;font-weight:800;color:#fff}
+.msg.ai .msg-avatar{background:var(--accentGrad)}
+.msg.user .msg-avatar{background:#2A2A3E;border:1px solid var(--border)}
+.bubble{padding:12px 14px;border-radius:16px;font-size:14.5px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.ai .bubble{background:var(--card);border:1px solid var(--border);border-top-left-radius:6px}
+.msg.user .bubble{background:var(--accent);color:white;border-top-right-radius:6px}
+.bubble strong{font-weight:700}
+.source-link{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent2);text-decoration:none;border:1px solid rgba(45,212,191,.3);background:rgba(45,212,191,.08);padding:6px 10px;border-radius:999px}
+.source-link:hover{background:rgba(45,212,191,.16)}
+.searching-label{font-size:12px;color:var(--muted);margin-top:6px}
+.typing{display:inline-flex;gap:5px;padding:14px 16px;align-items:center}
+.typing span{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes b{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.time{font-size:11px;color:var(--muted2);margin-top:5px}
+
+/* BLOCKED */
+#blocked{display:none;background:#221114;border:1px solid #5B2530;border-radius:var(--radius);padding:18px;text-align:center;margin:8px 0 4px}
+#blocked.show{display:block}
+#blocked h3{margin:0;font-size:17px}
+#blocked p{color:#FCA5A5;font-size:13.5px;line-height:1.6;margin:8px 0 0}
+#blocked .big-clock{font-family:"JetBrains Mono",monospace;font-size:32px;font-weight:700;margin:12px 0 2px;letter-spacing:-.02em}
+#blocked .big-label{font-size:12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+#blocked .recharge-detail{color:#E7E7EF !important;font-size:14px !important}
+#blocked .recharge-detail strong{color:#5EEAD4}
+
+/* FOOTER */
+footer{flex-shrink:0;background:rgba(10,10,16,.96);backdrop-filter:blur(18px);border-top:1px solid var(--border);padding:12px 16px;padding-bottom:max(12px, env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))}
+.footer-inner{max-width:860px;margin:0 auto;width:100%}
+.input-row{display:flex;gap:8px;align-items:flex-end}
+.input-box{flex:1;display:flex;background:var(--card);border:1.5px solid var(--border);border-radius:16px;overflow:hidden}
+.input-box:focus-within{border-color:var(--accent)}
+textarea{flex:1;background:transparent;border:0;outline:0;color:var(--text);resize:none;padding:13px 14px;font-size:15px;line-height:1.4;max-height:110px;min-height:48px}
+textarea::placeholder{color:var(--muted2)}
+textarea:disabled{opacity:.5}
+.send-btn{width:48px;height:48px;border-radius:14px;border:0;background:var(--accentGrad);color:white;font-size:19px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
+.send-btn:disabled{opacity:.4;cursor:not-allowed}
+.footer-hint{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:11.5px;color:var(--muted2)}
+.footer-hint button{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:600;cursor:pointer;padding:6px 4px;min-height:32px}
+@media(max-width:560px){
+  .brand h1{font-size:21px}
+  .brand p{display:none}
+  .credits-pill{min-width:104px;padding:7px 10px}
+  .credits-num{font-size:19px}
+  .msg{max-width:96%}
+  header{padding:12px 12px 10px}
+  .wrap,footer{padding-left:12px;padding-right:12px}
+  .meta-row{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ABAS */
+.tabbar{flex-shrink:0;display:flex;gap:6px;background:rgba(10,10,16,.96);border-bottom:1px solid var(--border);padding:8px 12px;z-index:9}
+.tabbar-inner{max-width:860px;margin:0 auto;width:100%;display:flex;gap:6px}
+.tab-btn{flex:1;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:12px;padding:9px 4px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:44px}
+.tab-btn.active{background:var(--accentGrad);color:#fff;border-color:transparent}
+.panel{display:none}
+.panel.active{display:block}
+.tool-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-top:14px}
+.tool-card h2{margin:0 0 4px;font-size:17px;font-weight:800}
+.tool-card h3{margin:16px 0 8px;font-size:14px;font-weight:700}
+.tool-card p.sub{margin:0 0 12px;font-size:13px;color:var(--muted);line-height:1.55}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.field input[type="text"],.field textarea,.field select{width:100%;background:var(--bg2);border:1.5px solid var(--border);border-radius:12px;color:var(--text);padding:11px 12px;font-size:14.5px;outline:0}
+.field input[type="text"]:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}
+.field input[type="range"]{width:100%;accent-color:var(--accent)}
+.btn{border:0;border-radius:12px;padding:11px 16px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px;background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn.primary{background:var(--accentGrad);color:#fff;border-color:transparent}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.seg button{border:1px solid var(--border);background:var(--bg2);color:var(--muted);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+.seg button.active{background:var(--accent);color:#fff;border-color:transparent}
+.score-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.score-pill{background:var(--bg2);border:1px solid var(--border);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.score-pill strong{color:var(--accent2)}
+/* Quiz */
+.quiz-q{font-size:16.5px;font-weight:700;line-height:1.5;margin:6px 0 12px}
+.quiz-opts{display:grid;gap:8px}
+.quiz-opt{text-align:left;background:var(--bg2);border:1.5px solid var(--border);color:var(--text);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:48px;width:100%}
+.quiz-opt.correct{border-color:var(--green);background:rgba(34,197,94,.14)}
+.quiz-opt.wrong{border-color:var(--red);background:rgba(248,113,113,.12)}
+.quiz-opt:disabled{cursor:default;opacity:.92}
+.quiz-progress{height:8px;background:#20202F;border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.quiz-progress i{display:block;height:100%;background:var(--accentGrad);transition:width .3s}
+/* Memória */
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.mem-card{aspect-ratio:1;border-radius:14px;border:1.5px solid var(--border);background:var(--bg2);font-size:30px;display:grid;place-items:center;cursor:pointer;min-height:56px;color:transparent;user-select:none}
+.mem-card.open,.mem-card.done{color:inherit;background:var(--card2)}
+.mem-card.done{border-color:var(--green);opacity:.85;cursor:default}
+/* Enquete */
+.poll-opt-row{display:flex;gap:6px;margin-bottom:8px}
+.poll-opt-row input{flex:1}
+.poll-opt-row button{flex-shrink:0}
+.poll-vote{width:100%;text-align:left;background:var(--bg2);border:1.5px solid var(--border);color:var(--text);border-radius:12px;padding:12px 14px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:48px;margin-bottom:8px}
+.poll-vote.mine{border-color:var(--accent)}
+.poll-bar-wrap{margin-bottom:10px}
+.poll-bar-head{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:4px}
+.poll-bar{height:12px;background:#20202F;border-radius:99px;overflow:hidden}
+.poll-bar i{display:block;height:100%;background:var(--accentGrad);transition:width .5s}
+.poll-item{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:8px;background:var(--bg2);cursor:pointer}
+.poll-item strong{font-size:14px}
+.poll-item span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.share-box{display:flex;gap:6px;margin-top:10px}
+.share-box input{flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:10px;color:var(--muted);padding:9px 10px;font-size:12px;min-width:0}
+/* Vídeo */
+.video-stage{display:flex;justify-content:center;margin:12px 0}
+#vidCanvas{width:min(300px,78vw);aspect-ratio:9/16;border-radius:18px;border:1px solid var(--border2);background:#111;max-height:60vh}
+.video-note{font-size:12px;color:var(--muted2);line-height:1.5;margin-top:8px}
+#vidDownload{display:none;text-decoration:none;text-align:center}
+@media(max-width:560px){ .mem-card{font-size:24px} .tab-btn{font-size:12.5px} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <div class="avatar">✦</div>
+      <div>
+        <h1>Minha <span>IA</span></h1>
+        <p>Assistente pessoal pública • Pergunte sobre qualquer assunto</p>
+        <span class="badge"><i></i> Busca respostas na web</span>
+      </div>
+    </div>
+    <div class="credits-box">
+      <div class="credits-pill">
+        <div class="credits-num"><span id="creditsNum">100</span> <small>/ 100</small></div>
+        <div class="credits-label">créditos restantes</div>
+      </div>
+      <div class="credits-next" id="creditsNext">Saldo cheio</div>
+    </div>
+  </div>
+  <div class="bar-wrap"><div class="bar" id="creditsBar" style="width:100%"></div></div>
+  <div class="meta-row">
+    <span>Cada pergunta = <strong>1 crédito</strong></span>
+    <span id="metaRecharge">Recarga de <strong>+50 a cada 1 hora</strong></span>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Ferramentas">
+  <div class="tabbar-inner">
+    <button class="tab-btn active" data-tab="chat">💬 Chat</button>
+    <button class="tab-btn" data-tab="jogos">🎮 Jogos</button>
+    <button class="tab-btn" data-tab="enquetes">📊 Enquetes</button>
+    <button class="tab-btn" data-tab="videos">🎬 Vídeos</button>
+  </div>
+</nav>
+
+<main id="mainScroll">
+  <div class="wrap panel active" id="panel-chat">
+    <div class="notice">
+      <div class="notice-icon">✦</div>
+      <div>
+        <h2>Assistente geral — pergunte qualquer coisa</h2>
+        <p>Famosos, países, livros, séries, anime, Pokémon, lugares, ciência e qualquer dúvida boba. Quando não sei de cabeça, <strong>busco em qualquer canto público da web</strong> — Wikipedia PT/EN, Wikidata, DuckDuckGo, REST Countries (países), Open Library (livros), TVMaze (séries), Jikan (anime), PokéAPI, OpenStreetMap e leitura direta de páginas — roteando cada pergunta pra fonte certa: idade, nascimento, morte, altura, peso, cônjuge, filhos, profissão, nacionalidade, capital, moeda, idioma, presidente, fundador e lançamento, sempre com fonte. Você tem <strong>100 créditos</strong>; cada pergunta gasta 1. Abaixo de 100, você recebe <strong>+50 créditos a cada 1 hora</strong>, até completar 100.</p>
+        <p style="margin-top:6px;font-size:12px;color:var(--muted2)">Busca em fontes públicas da internet — pode não saber de tudo em tempo real.</p>
+      </div>
+    </div>
+
+    <div class="topics">
+      <p>Experimente perguntar</p>
+      <div class="chips" id="chips">
+        <button class="chip" data-q="Quantos anos tem a Mia Khalifa?">⭐ Quantos anos tem a Mia Khalifa?</button>
+        <button class="chip" data-q="Quantos anos tem a Anitta?">🎤 Quantos anos tem a Anitta?</button>
+        <button class="chip" data-q="Quem é o presidente do Brasil?">🇧🇷 Presidente do Brasil</button>
+        <button class="chip" data-q="Qual a capital da Austrália?">🌍 Capital da Austrália</button>
+        <button class="chip" data-q="Quantos anos tem o Neymar?">⚽ Idade do Neymar</button>
+        <button class="chip" data-q="Qual a altura do Neymar?">📏 Altura do Neymar</button>
+        <button class="chip" data-q="Quem é a esposa do Neymar?">💍 Esposa / família</button>
+        <button class="chip" data-q="Qual a moeda do Japão?">💴 Moeda do Japão</button>
+        <button class="chip" data-q="Quem fundou a Apple?">🍎 Quem fundou a Apple?</button>
+        <button class="chip" data-q="Me fala sobre o Pikachu, pokémon">⚡ Pikachu (PokéAPI)</button>
+        <button class="chip" data-q="Me fala sobre o anime Naruto">🍥 Anime Naruto</button>
+        <button class="chip" data-q="Quem escreveu o livro Dom Casmurro?">📚 Dom Casmurro</button>
+        <button class="chip" data-q="Onde fica a Torre Eiffel?">🗼 Onde fica a Torre Eiffel?</button>
+        <button class="chip" data-q="Como fazer bolo de cenoura?">🥕 Bolo de cenoura</button>
+        <button class="chip" data-q="Quem é a Taylor Swift?">🎵 Quem é Taylor Swift?</button>
+        <button class="chip" data-q="O que é fotossíntese?">🌱 Fotossíntese</button>
+        <button class="chip" data-q="Quanto é 47 + 28?">🧮 47 + 28</button>
+        <button class="chip" data-q="Que horas são?">🕐 Que horas são?</button>
+        <button class="chip" data-q="Me conta uma piada">😂 Piada</button>
+      </div>
+    </div>
+
+    <div id="chat" aria-live="polite"></div>
+
+    <div id="blocked">
+      <div style="font-size:28px">⏳</div>
+      <h3>Seus créditos acabaram</h3>
+      <p>Você usou todos os créditos por enquanto. Não precisa pagar nada — a recarga é automática.</p>
+      <p class="recharge-detail" id="rechargeDetail">Os próximos <strong>+50 créditos</strong> chegam em breve.</p>
+      <div class="big-clock" id="bigCountdown">--:--:--</div>
+      <div class="big-label">para os próximos +50 créditos</div>
+      <p id="resetDateText" style="color:#9B9BB4;margin-top:10px"></p>
+    </div>
+
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- JOGOS -->
+  <div class="wrap panel" id="panel-jogos">
+    <div class="tool-card">
+      <h2>🎮 Jogos</h2>
+      <p class="sub">Dois jogos pra jogar aqui mesmo, no celular ou no computador. Sem gastar créditos.</p>
+      <div class="seg" id="gameSeg">
+        <button class="active" data-game="quiz">🧠 Quiz de perguntas</button>
+        <button data-game="memoria">🃏 Jogo da memória</button>
+      </div>
+
+      <div id="game-quiz">
+        <div class="field">
+          <label for="quizTheme">Tema do quiz</label>
+          <select id="quizTheme">
+            <option value="geral">🌎 Conhecimentos gerais</option>
+            <option value="geografia">🗺️ Geografia e países</option>
+            <option value="ciencia">🔬 Ciência</option>
+            <option value="esporte">⚽ Esporte</option>
+            <option value="cultura">🎬 Cultura e entretenimento</option>
+          </select>
+        </div>
+        <div class="score-row">
+          <span class="score-pill">Pontos: <strong id="quizScore">0</strong></span>
+          <span class="score-pill">Pergunta: <strong id="quizProg">–</strong></span>
+          <span class="score-pill">Recorde: <strong id="quizBest">0</strong></span>
+        </div>
+        <div class="quiz-progress"><i id="quizBar" style="width:0%"></i></div>
+        <div id="quizArea">
+          <p class="sub" style="margin-top:10px">Escolhe um tema e toca em começar. São 10 perguntas por rodada, +10 pontos por acerto.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="quizStart">▶ Começar quiz</button>
+          <button class="btn" id="quizNext" style="display:none">Próxima →</button>
+        </div>
+      </div>
+
+      <div id="game-memoria" style="display:none">
+        <div class="score-row">
+          <span class="score-pill">Pares: <strong id="memPairs">0/8</strong></span>
+          <span class="score-pill">Jogadas: <strong id="memMoves">0</strong></span>
+          <span class="score-pill">Tempo: <strong id="memTime">0:00</strong></span>
+        </div>
+        <div class="mem-grid" id="memGrid"></div>
+        <p class="sub" id="memMsg" style="margin-top:10px">Vira duas cartas e ache os 8 pares iguais.</p>
+        <div class="btn-row">
+          <button class="btn primary" id="memRestart">🔀 Embaralhar e recomeçar</button>
+        </div>
+      </div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- ENQUETES -->
+  <div class="wrap panel" id="panel-enquetes">
+    <div class="tool-card">
+      <h2>📊 Criar enquete</h2>
+      <p class="sub">Escreve a pergunta e as opções. A enquete fica salva neste navegador e gera um código de compartilhamento: quem colar o código aqui vota na mesma enquete.</p>
+      <div class="field">
+        <label for="pollQuestion">Pergunta</label>
+        <input type="text" id="pollQuestion" maxlength="140" placeholder="Ex.: Qual o melhor tema pro próximo vídeo?"/>
+      </div>
+      <div id="pollOptsForm">
+        <div class="poll-opt-row"><input type="text" maxlength="60" placeholder="Opção 1"/><button class="btn" data-del-opt aria-label="Remover opção">✕</button></div>
+        <div class="poll-opt-row"><input type="text" maxlength="60" placeholder="Opção 2"/><button class="btn" data-del-opt aria-label="Remover opção">✕</button></div>
+        <div class="poll-opt-row"><input type="text" maxlength="60" placeholder="Opção 3"/><button class="btn" data-del-opt aria-label="Remover opção">✕</button></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="pollAddOpt">+ Adicionar opção</button>
+        <button class="btn primary" id="pollCreate">Criar enquete</button>
+      </div>
+      <p class="sub" id="pollFormMsg" style="margin:8px 0 0;color:var(--red)"></p>
+      <h3>Abrir enquete pelo código</h3>
+      <div class="share-box">
+        <input type="text" id="pollImportCode" placeholder="Cole aqui o código de uma enquete…"/>
+        <button class="btn" id="pollImportBtn">Abrir</button>
+      </div>
+    </div>
+
+    <div class="tool-card" id="pollViewCard" style="display:none">
+      <h2 id="pollViewQ">Enquete</h2>
+      <p class="sub" id="pollViewHint">Toque numa opção pra votar. Seu voto fica salvo neste navegador.</p>
+      <div id="pollViewBody"></div>
+      <div class="share-box">
+        <input type="text" id="pollShareCode" readonly aria-label="Código da enquete"/>
+        <button class="btn" id="pollCopyBtn">📋 Copiar código</button>
+      </div>
+      <p class="sub" style="margin-top:6px">Compartilhe esse código: a pessoa abre esta página, vai em Enquetes e cola o código em “Abrir enquete pelo código”. Os votos de cada aparelho ficam salvos no próprio navegador.</p>
+      <div class="btn-row">
+        <button class="btn" id="pollChangeVote">↩ Trocar meu voto</button>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <h2>🗂️ Minhas enquetes</h2>
+      <p class="sub">Enquetes criadas ou abertas neste navegador.</p>
+      <div id="pollList"></div>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+
+  <!-- VÍDEOS -->
+  <div class="wrap panel" id="panel-videos">
+    <div class="tool-card">
+      <h2>🎬 Criar vídeo animado</h2>
+      <p class="sub">Digite um título e os textos das cenas. A página monta um <strong>vídeo animado em 9:16</strong> (fundo animado, textos com transições) — é animação gerada aqui, <strong>não é filmagem real</strong>. Dá pra ver a prévia e baixar em WebM quando o navegador suportar a gravação.</p>
+      <div class="field">
+        <label for="vidTitle">Título do vídeo</label>
+        <input type="text" id="vidTitle" maxlength="60" placeholder="Ex.: 3 curiosidades sobre GTA 6" value="3 curiosidades incríveis"/>
+      </div>
+      <div class="field">
+        <label for="vidScenes">Textos das cenas (um por linha, até 6)</label>
+        <textarea id="vidScenes" rows="5" maxlength="600">Vice City está de volta, maior e mais viva
+Lucia e Jason são os protagonistas da história
+O jogo se passa no estado fictício de Leonida</textarea>
+      </div>
+      <div class="field">
+        <label for="vidTheme">Estilo visual</label>
+        <select id="vidTheme">
+          <option value="violeta">💜 Violeta &amp; teal</option>
+          <option value="oceano">🌊 Oceano</option>
+          <option value="sunset">🌅 Pôr do sol</option>
+          <option value="neon">🟢 Neon noturno</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="vidDur">Duração de cada cena: <span id="vidDurLabel">3s</span></label>
+        <input type="range" id="vidDur" min="2" max="6" step="1" value="3"/>
+      </div>
+      <div class="video-stage"><canvas id="vidCanvas" width="540" height="960"></canvas></div>
+      <div class="btn-row">
+        <button class="btn primary" id="vidPlay">▶ Prévia</button>
+        <button class="btn" id="vidPause">⏸ Pausar</button>
+        <button class="btn primary" id="vidRecord">⏺ Gravar e gerar vídeo</button>
+        <a class="btn primary" id="vidDownload" download="meu-video.webm">⬇ Baixar vídeo (WebM)</a>
+      </div>
+      <p class="video-note" id="vidStatus">A prévia roda no quadro acima. “Gravar” toca a animação inteira e transforma em arquivo WebM pra baixar — funciona melhor no Chrome/Edge/Android. Se o navegador não suportar gravação, a prévia continua disponível.</p>
+    </div>
+    <div style="height:8px"></div>
+  </div>
+</main>
+
+<footer id="chatFooter">
+  <div class="footer-inner">
+    <div class="input-row">
+      <div class="input-box">
+        <textarea id="input" rows="1" placeholder="Pergunte qualquer coisa..." maxlength="600"></textarea>
+      </div>
+      <button class="send-btn" id="sendBtn" aria-label="Enviar pergunta">➤</button>
+    </div>
+    <div class="footer-hint">
+      <span id="hintText">Enter envia • Shift+Enter quebra linha</span>
+      <button id="clearBtn">Limpar conversa</button>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ================= CRÉDITOS — +50 a cada 1 hora, máximo 100 ================= */
+var LS_CREDITS = 'minhaIA_credits_v1';
+var LS_NEXT = 'minhaIA_nextRecharge_v2';
+var MAX_CREDITS = 100;
+var RECHARGE_AMOUNT = 50;
+var RECHARGE_MS = 60 * 60 * 1000; /* 1 hora */
+
+function saveState(){
+  try{
+    localStorage.setItem(LS_CREDITS, String(state.credits));
+    if(state.nextRecharge){ localStorage.setItem(LS_NEXT, String(state.nextRecharge)); }
+    else { localStorage.removeItem(LS_NEXT); }
+  }catch(e){}
+}
+
+/* Aplica recargas acumuladas: a cada hora completa desde a última recarga, +50 até 100 */
+function applyRecharges(now){
+  var changed = false;
+  var gained = 0;
+  while(state.nextRecharge && now >= state.nextRecharge && state.credits < MAX_CREDITS){
+    var add = Math.min(RECHARGE_AMOUNT, MAX_CREDITS - state.credits);
+    state.credits += add;
+    gained += add;
+    state.nextRecharge += RECHARGE_MS;
+    changed = true;
+    if(state.credits >= MAX_CREDITS){ state.nextRecharge = null; break; }
+  }
+  if(state.nextRecharge && now >= state.nextRecharge && state.credits >= MAX_CREDITS){
+    state.nextRecharge = null; changed = true;
+  }
+  if(changed) saveState();
+  return gained;
+}
+
+function loadState(){
+  var credits = parseInt(localStorage.getItem(LS_CREDITS) || String(MAX_CREDITS), 10);
+  if(isNaN(credits)) credits = MAX_CREDITS;
+  credits = Math.max(0, Math.min(MAX_CREDITS, credits));
+  var next = parseInt(localStorage.getItem(LS_NEXT) || '0', 10);
+  if(isNaN(next) || next <= 0) next = null;
+  /* Saldo cheio não tem contagem ativa */
+  if(credits >= MAX_CREDITS) next = null;
+  /* Abaixo do máximo sem relógio (ex.: migração da versão antiga): começa a contar agora */
+  if(credits < MAX_CREDITS && !next) next = Date.now() + RECHARGE_MS;
+  return { credits: credits, nextRecharge: next };
+}
+var state = loadState();
+applyRecharges(Date.now());
+saveState();
+
+var creditsNum = document.getElementById('creditsNum');
+var creditsBar = document.getElementById('creditsBar');
+var creditsNext = document.getElementById('creditsNext');
+var metaRecharge = document.getElementById('metaRecharge');
+var bigCountdownEl = document.getElementById('bigCountdown');
+var resetDateText = document.getElementById('resetDateText');
+var rechargeDetail = document.getElementById('rechargeDetail');
+var blockedEl = document.getElementById('blocked');
+var inputEl = document.getElementById('input');
+var sendBtn = document.getElementById('sendBtn');
+var chatEl = document.getElementById('chat');
+var mainScroll = document.getElementById('mainScroll');
+var hintText = document.getElementById('hintText');
+
+function fmtCountdown(ms){
+  if(ms < 0) ms = 0;
+  var s = Math.ceil(ms/1000);
+  var h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
+}
+function fmtTime(ts){
+  return new Date(ts).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function renderCredits(){
+  creditsNum.textContent = state.credits;
+  var pct = (state.credits/MAX_CREDITS)*100;
+  creditsBar.style.width = pct+'%';
+  creditsBar.classList.toggle('low', state.credits <= 20);
+  var isBlocked = state.credits <= 0;
+  blockedEl.classList.toggle('show', isBlocked);
+  inputEl.disabled = isBlocked;
+  sendBtn.disabled = isBlocked || isSending;
+  inputEl.placeholder = isBlocked ? 'Créditos esgotados — aguarde a próxima recarga de +50' : 'Pergunte qualquer coisa...';
+
+  if(state.credits >= MAX_CREDITS){
+    creditsNext.textContent = 'Saldo cheio';
+    metaRecharge.innerHTML = 'Recarga de <strong>+50 a cada 1 hora</strong> quando o saldo cai';
+    hintText.textContent = isBlocked ? 'Envio bloqueado até a recarga' : 'Enter envia • Shift+Enter quebra linha • 1 crédito por pergunta';
+  } else if(state.nextRecharge){
+    var left = fmtCountdown(state.nextRecharge - Date.now());
+    creditsNext.textContent = '+50 em ' + left;
+    metaRecharge.innerHTML = 'Próxima recarga: <strong>+50</strong> às <strong>' + fmtTime(state.nextRecharge) + '</strong> • faltam <span id="countdown">' + left + '</span>';
+    hintText.textContent = isBlocked ? 'Envio bloqueado até a recarga de +50' : 'Enter envia • Shift+Enter quebra linha • 1 crédito por pergunta';
+    bigCountdownEl.textContent = left;
+    rechargeDetail.innerHTML = 'Os próximos <strong>+50 créditos</strong> chegam às <strong>' + fmtTime(state.nextRecharge) + '</strong> — em <strong>' + left + '</strong>.';
+    var d = new Date(state.nextRecharge);
+    resetDateText.textContent = 'Recarga em: ' + d.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'long'}) + ' às ' + fmtTime(state.nextRecharge) + ' (seu horário). Depois, +50 a cada hora até voltar a 100.';
+  }
+}
+function tick(){
+  var before = state.credits;
+  var gained = applyRecharges(Date.now());
+  if(gained > 0 && before === 0){
+    addMsg('ai','🎉 **Você recebeu +' + gained + ' créditos!**\n\nSua recarga automática de +50 por hora chegou. Já pode perguntar de novo — saldo atual: **' + state.credits + ' créditos**.');
+  } else if(gained > 0 && chatEl.children.length > 1){
+    addMsg('ai','⏫ **Recarga automática:** +' + gained + ' créditos. Saldo atual: **' + state.credits + ' de 100**.');
+  }
+  renderCredits();
+}
+setInterval(tick, 1000);
+
+/* ================= CHAT ================= */
+function scrollBottom(){ setTimeout(function(){ mainScroll.scrollTop = mainScroll.scrollHeight; }, 30); }
+function timeNow(){ return new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}); }
+function formatText(s){
+  var esc = String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  esc = esc.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+  esc = esc.replace(/\n/g,'<br>');
+  return esc;
+}
+function addMsg(role, text, source){
+  var row = document.createElement('div'); row.className = 'msg '+role;
+  var av = document.createElement('div'); av.className='msg-avatar'; av.textContent = role==='ai' ? '✦' : '👤';
+  var col = document.createElement('div'); col.style.minWidth='0'; col.style.flex='1';
+  var bub = document.createElement('div'); bub.className='bubble';
+  bub.innerHTML = formatText(text);
+  if(source && source.url && /^https:\/\//i.test(source.url)){
+    var a = document.createElement('a');
+    a.className = 'source-link'; a.href = source.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.textContent = '🔗 Fonte: ' + (source.label || 'ver na web');
+    bub.appendChild(document.createElement('br'));
+    bub.appendChild(a);
+  }
+  var t = document.createElement('div'); t.className='time'; t.textContent = timeNow();
+  if(role==='user'){ t.style.textAlign='right'; }
+  col.appendChild(bub); col.appendChild(t);
+  row.appendChild(av); row.appendChild(col);
+  chatEl.appendChild(row); scrollBottom();
+  return row;
+}
+var typingCounter = 0;
+function showTyping(label){
+  typingCounter++;
+  var id = 'typingRow' + typingCounter;
+  var row = document.createElement('div'); row.className='msg ai'; row.id=id;
+  row.innerHTML = '<div class="msg-avatar">✦</div><div><div class="bubble typing"><span></span><span></span><span></span></div><div class="searching-label"></div></div>';
+  row.querySelector('.searching-label').textContent = label || '';
+  chatEl.appendChild(row); scrollBottom();
+  return id;
+}
+function hideTyping(id){ var el=document.getElementById(id); if(el) el.remove(); }
+
+/* ================= RESPOSTAS LOCAIS RÁPIDAS ================= */
+var jokes = [
+  'Por que o computador foi ao médico? Porque estava com vírus! 😂',
+  'O que o pato disse para a pata? Vem quá! 🦆',
+  'Por que a bicicleta não consegue ficar em pé sozinha? Porque ela está cansada de duas rodas! 🚲',
+  'Por que o livro de matemática estava triste? Porque tinha muitos problemas! 📚',
+  'O que o zero disse para o oito? Belo cinto! 😄',
+  'Qual é o cúmulo da força? Dobrar uma esquina! 😂'
+];
+function normalize(s){ return String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function hasIn(q, list){ var n = normalize(q); return list.some(function(k){ return n.indexOf(normalize(k))!==-1; }); }
+
+function tryMath(q){
+  var n = normalize(q).replace(/quanto e|calcule|calcula|resultado de|me fala/gi,'').trim();
+  var m = n.match(/(-?\d+(?:[.,]\d+)?)\s*([\+\-\*\/xX×÷])\s*(-?\d+(?:[.,]\d+)?)/);
+  if(!m) return null;
+  var a = parseFloat(m[1].replace(',','.')), b = parseFloat(m[3].replace(',','.')), op = m[2];
+  var res, sym = op;
+  if(op==='+'){ res=a+b; }
+  else if(op==='-'){ res=a-b; }
+  else if(op==='*'||op==='x'||op==='X'||op==='×'){ res=a*b; sym='×'; }
+  else if(op==='/'||op==='÷'){ if(b===0) return 'Não dá para dividir por zero! Tenta outro número.'; res=a/b; sym='÷'; }
+  var pretty = (Math.round(res*10000)/10000).toString().replace('.',',');
+  return '🧮 **Conta resolvida:**\n\n'+a.toString().replace('.',',')+' '+sym+' '+b.toString().replace('.',',')+' = **'+pretty+'**\n\nQuer outra? É só mandar tipo "25 x 4" ou "100 / 5".';
+}
+
+function localAnswer(raw){
+  var q = raw.trim();
+  var math = tryMath(q);
+  if(math) return math;
+
+  if(hasIn(q,['bom dia','boa tarde','boa noite']) || ((hasIn(q,['ola','hey','eai','e ai']) || /^oi\b/i.test(q)) && q.length < 30)){
+    return 'Olá! 👋 Eu sou a **Minha IA**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
+  }
+  if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e'])){
+    return 'Eu sou a **Minha IA** ✦ — uma assistente pública criada pelo Nathanael para responder dúvidas de qualquer tema.\n\nFunciono assim: respondo na hora o que já sei (matemática, data/hora, dicas práticas) e, para o resto, **busco em qualquer canto público da web** — Wikipedia PT/EN, Wikidata (idade, altura, peso, cônjuge, filhos, capital, moeda, idioma, presidente, fundador), DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI e OpenStreetMap — roteio cada pergunta pra fonte certa, tento várias formas de perguntar e te mostro de onde tirei a resposta. Se não encontrar nada confiável, eu te aviso em vez de inventar.';
+  }
+  if(hasIn(q,['bolo de cenoura'])){
+    return '🥕 **Bolo de cenoura com chocolate — receita simples**\n\n**Massa:** 3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e 1/2 xícaras de farinha de trigo, 1 colher (sopa) de fermento.\n\n1. Bata no liquidificador cenoura, ovos, óleo e açúcar até ficar liso\n2. Misture com a farinha numa tigela e, por último, o fermento\n3. Asse em forma untada a 180°C por cerca de 40 min (teste do palito)\n\n**Cobertura:** 1 xícara de açúcar, 1/2 xícara de chocolate em pó, 1 colher de manteiga e 4 colheres de leite — ferva 2 min e jogue quente sobre o bolo.';
+  }
+  if(hasIn(q,['o que voce sabe','o que sabe fazer','ajuda','help','temas','exemplos','pode fazer'])){
+    return 'Posso te ajudar com praticamente qualquer dúvida boba ou séria:\n\n🎤 **Famosos** — "quantos anos tem a Mia Khalifa?", "quantos anos tem a Anitta?", "qual a altura do Neymar?", "quem é a esposa do Neymar?"\n🏛️ **Países** — capital, população, moeda, idioma, presidente ("qual a capital da Austrália?")\n👑 **Fatos rápidos** — nascimento, morte, peso, filhos, profissão, nacionalidade, fundador, lançamento\n📚 **Livros** • 📺 **Séries (TVMaze)** • 🍥 **Anime (Jikan)** • ⚡ **Pokémon (PokéAPI)** • 🗺️ **Lugares (OpenStreetMap)**\n🔬 **Ciência** — "o que é fotossíntese?" • 🍳 **Receitas** • 📚 **Estudos** • 🧮 **Matemática** • 🕐 **Data e hora** • 😂 **Piadas**\n\nÉ só digitar — se eu não souber de cabeça, busco na fonte certa e mostro a fonte.';
+  }
+  if(hasIn(q,['credito','creditos','recarga','quando volta','limite'])){
+    var extra = state.credits >= MAX_CREDITS ? 'Seu saldo está cheio (100).' :
+      (state.nextRecharge ? 'Próxima recarga: **+50** às **'+fmtTime(state.nextRecharge)+'** — faltam **'+fmtCountdown(state.nextRecharge-Date.now())+'**. Depois, +50 a cada hora até completar 100.' : '');
+    return '💳 **Seus créditos**\n\nVocê tem **'+state.credits+' de 100 créditos**.\nCada pergunta custa 1 crédito. Quando o saldo fica abaixo de 100, ele recarrega automaticamente: **+50 créditos a cada 1 hora**, até voltar a 100.\n\n'+extra;
+  }
+  if(hasIn(q,['que horas','hora agora','que dia','data de hoje','hoje e dia','dia de hoje'])){
+    var now = new Date();
+    var data = now.toLocaleDateString('pt-BR',{weekday:'long', day:'2-digit', month:'long', year:'numeric'});
+    var hora = now.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    return '🕐 **Agora é:**\n\n📅 '+data+'\n⏰ '+hora+' (seu horário local)';
+  }
+  if(hasIn(q,['piada','engracado','me faz rir','humor'])){
+    return '😂 '+jokes[Math.floor(Math.random()*jokes.length)]+'\n\nQuer outra? É só pedir "outra piada".';
+  }
+  if(hasIn(q,['dicas para estudar','estudar melhor','como estudar','dica de estudo','dicas de estudo'])){
+    return '📚 **Dicas para estudar melhor**\n\n1. **Estude em blocos curtos** — 25 min de foco + 5 min de pausa (técnica Pomodoro)\n2. **Explique em voz alta** o que aprendeu, como se ensinasse alguém — isso fixa muito mais que só reler\n3. **Faça perguntas e testes** em vez de só grifar o texto\n4. **Revise em 1 dia, 1 semana e 1 mês** — revisão espaçada combate o esquecimento\n5. **Durma bem** — o cérebro consolida a memória durante o sono\n6. Celular longe durante o bloco de foco\n\nQuer que eu explique algum conteúdo específico? É só perguntar o tema!';
+  }
+  if(hasIn(q,['beneficios de beber agua','beber agua','hidratacao','quanta agua'])){
+    return '💧 **Benefícios de beber água (informação geral)**\n\n• Ajuda a regular a temperatura do corpo\n• Contribui para digestão, circulação e transporte de nutrientes\n• Ajuda rins e pele a funcionarem bem\n• Falta de água pode causar dor de cabeça, cansaço e dificuldade de concentração\n\nA quantidade ideal varia por pessoa, peso, clima e atividade física — a referência mais comum é cerca de 2 litros/dia para adultos, mas isso é só uma média geral.\n\n⚠️ Isto é informação geral de bem-estar, não orientação médica. Sintomas ou dúvidas de saúde, procure um profissional.';
+  }
+  if(hasIn(q,['inteligencia artificial','o que e ia',' ia ','chatgpt'])){
+    return '🤖 **O que é inteligência artificial (IA)**\n\nÉ a área da tecnologia que cria sistemas capazes de realizar tarefas que normalmente exigiriam inteligência humana: entender e gerar texto, reconhecer imagens e voz, recomendar conteúdo, traduzir, jogar e resolver problemas.\n\nNa prática, a IA moderna aprende padrões a partir de grandes quantidades de dados (aprendizado de máquina) e usa esses padrões para responder, prever e criar.\n\nExemplos do dia a dia: assistentes de voz, recomendação de vídeos, correção automática, tradução e chatbots como eu. Quer que eu busque mais detalhes na web? Pergunta algo mais específico!';
+  }
+  if(hasIn(q,['instagram','viralizar','reels','seguidores','engajamento'])){
+    return '📸 **Como viralizar no Instagram**\n\n1. **Gancho nos 2 primeiros segundos** — comece com a parte mais impactante\n2. **Vídeo curto e direto** — 15 a 35s costuma reter melhor\n3. **Mostre, não só fale** — imagem real prende mais que tela parada\n4. **Legenda com pergunta** — gera comentários\n5. **Poste todo dia** no mesmo horário e responda rápido os primeiros comentários\n6. **Áudio em alta + texto grande na tela**, legível no celular\n7. Capa com 3–4 palavras grandes e contraste alto';
+  }
+  if(hasIn(q,['grillz','grill','dominion'])){
+    if(hasIn(q,['preco','quanto custa','valor','custa'])){
+      return '💎 **Preço dos grillz no GTA 6**\n\nNa Dominion Ink você encontra **5 conjuntos de grillz**, de **$1.260 a $22.000** (dinheiro do jogo).\n\nPara comprar: abra o mapa → Style > Tattoos → Dominion Ink (Downtown Vice City) → fale com o atendente → Tattoos & Piercings → aperte R1 até a aba Grillz.';
+    }
+    return '💎 **Grillz no GTA 6 — passo a passo**\n\n1. Abra o mapa e vá em **Style > Tattoos**\n2. Siga até a **Dominion Ink**, em **Downtown Vice City**\n3. Fale com o atendente da loja\n4. Abra **Tattoos & Piercings**\n5. Aperte **R1** até a aba **Grillz**\n6. Escolha entre os **5 conjuntos**, de **$1.260 a $22.000**\n\nOutras lojas da história: Hyper Ink, Black Spot Tattoo e Freedom Tattoo.';
+  }
+  if(hasIn(q,['gta 6','gta vi','grand theft'])){
+    return '🎮 **GTA 6 — resumo rápido**\n\n• Protagonistas: **Lucia e Jason**\n• Local: **Leonida**, com **Vice City** como cidade principal\n• Loja em destaque: **Dominion Ink** (Downtown) — tatuagens, piercings e grillz de $1.260 a $22.000\n\nMas eu não falo só de jogos — pode perguntar qualquer outro assunto também!';
+  }
+  if(hasIn(q,['obrigado','valeu','brigado'])) return 'Por nada! 😊 Precisando de qualquer outra coisa — qualquer tema mesmo — é só perguntar. Você ainda tem **'+state.credits+' créditos**.';
+  if(hasIn(q,['tchau','adeus','fui'])) return 'Até logo! 👋 Volte quando quiser — seus créditos recarregam +50 a cada hora quando estão abaixo de 100.';
+  return null;
+}
+
+/* ================= BUSCA NA WEB — EM CAMADAS ================= */
+function fetchJson(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error('timeout')); }, ms || 8000);
+    fetch(url, ctrl ? {signal: ctrl.signal} : {})
+      .then(function(r){ clearTimeout(timer); if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(resolve).catch(function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+function fetchText(url, ms){
+  return new Promise(function(resolve, reject){
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function(){ if(ctrl) ctrl.abort(); reject(new Error('timeout')); }, ms || 10000);
+    fetch(url, ctrl ? {signal: ctrl.signal} : {})
+      .then(function(r){ clearTimeout(timer); if(!r.ok) throw new Error('http '+r.status); return r.text(); })
+      .then(resolve).catch(function(e){ clearTimeout(timer); reject(e); });
+  });
+}
+function summarize(text, max){
+  var clean = String(text||'').replace(/\s+/g,' ').trim();
+  if(clean.length <= max) return clean;
+  var cut = clean.slice(0, max);
+  var lastDot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if(lastDot > max*0.45) return cut.slice(0, lastDot+1);
+  var lastSpace = cut.lastIndexOf(' ');
+  return (lastSpace > 0 ? cut.slice(0, lastSpace) : cut) + '…';
+}
+function cleanPunct(s){ return String(s||'').replace(/\s+/g,' ').replace(/^[\s¿?¡!.,;:()"']+|[\s?¡!.,;:()"']+$/g,'').trim(); }
+function removeAccents(s){ return String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
+function normalizeCompare(s){ return removeAccents(String(s||'').toLowerCase()).replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim(); }
+function stripLeadingArticles(s){
+  var out = String(s||'').trim();
+  var changed = true;
+  while(changed){
+    changed = false;
+    var m = out.match(/^(a|o|as|os|um|uma|uns|umas|da|do|das|dos|de|del|the)\s+/i);
+    if(m){ out = out.slice(m[0].length).trim(); changed = true; }
+  }
+  return out;
+}
+function titleMatchesEntity(entity, title){
+  var e = normalizeCompare(entity); var t = normalizeCompare(title);
+  if(!e || !t) return false;
+  if(e === t) return true;
+  if(t.indexOf(e) !== -1) return true;
+  if(e.indexOf(t) !== -1 && t.length >= 4) return true;
+  var eToks = e.split(' ').filter(function(w){ return w.length>1; });
+  var tToks = t.split(' ').filter(function(w){ return w.length>1; });
+  if(!eToks.length || !tToks.length) return false;
+  var hits = 0;
+  eToks.forEach(function(w){ if(tToks.indexOf(w)!==-1) hits++; });
+  /* aceita se todos os tokens principais da entidade estão no título (ex.: "Mia Khalifa" em "Mia Khalifa atriz") */
+  if(hits === eToks.length) return true;
+  /* ou se a maioria bate */
+  if(eToks.length >= 2 && hits / eToks.length >= 0.6) return true;
+  return false;
+}
+function titleMatchScore(entity, title){
+  var e = normalizeCompare(entity); var t = normalizeCompare(title);
+  if(e === t) return 100;
+  if(t.indexOf(e) !== -1) return 90;
+  var eToks = e.split(' ').filter(function(w){ return w.length>1; });
+  var tToks = t.split(' ');
+  var hits = 0; eToks.forEach(function(w){ if(tToks.indexOf(w)!==-1) hits++; });
+  return eToks.length ? Math.round(70 * hits / eToks.length) : 0;
+}
+var MONTHS_PT = {janeiro:1,fevereiro:2,marco:3,abril:4,maio:5,junho:6,julho:7,agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12};
+var MONTHS_EN = {january:1,february:2,march:3,april:4,may:5,june:6,july:7,august:8,september:9,october:10,november:11,december:12};
+function parseBirthFromText(text){
+  if(!text) return null;
+  var raw = String(text);
+  var lowNorm = removeAccents(raw.toLowerCase());
+  var m;
+  /* ISO: 1993-02-10 ou (1993-02-10) */
+  m = raw.match(/(\d{4})-(\d{2})-(\d{2})/);
+  if(m){ var y1=parseInt(m[1],10), mo1=parseInt(m[2],10), d1=parseInt(m[3],10); if(y1>1900 && y1<2100 && mo1>=1 && mo1<=12 && d1>=1 && d1<=31) return {year:y1,month:mo1,day:d1,precision:11}; }
+  /* PT: 10 de fevereiro de 1993 (texto normalizado sem acentos) */
+  m = lowNorm.match(/(\d{1,2})\s+de\s+(janeiro|fevereiro|marco|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+(\d{4})/);
+  if(m){ return {year:parseInt(m[3],10), month:MONTHS_PT[m[2]], day:parseInt(m[1],10), precision:11}; }
+  /* EN: February 10, 1993 / born February 10, 1993 */
+  m = lowNorm.match(/(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{1,2}),?\s+(\d{4})/);
+  if(m){ return {year:parseInt(m[3],10), month:MONTHS_EN[m[1]], day:parseInt(m[2],10), precision:11}; }
+  /* EN: 10 February 1993 */
+  m = lowNorm.match(/(\d{1,2})\s+(january|february|march|april|may|june|july|august|september|october|november|december)\s+(\d{4})/);
+  if(m){ return {year:parseInt(m[3],10), month:MONTHS_EN[m[2]], day:parseInt(m[1],10), precision:11}; }
+  return null;
+}
+
+/* ---- 1. Interpretar a pergunta: extrair a entidade principal ---- */
+function extractEntity(raw){
+  var s = ' ' + String(raw||'').trim() + ' ';
+  var pats = [
+    /\squantos anos tem\s+(a\s+|o\s+|da\s+|do\s+|de\s+|das\s+|dos\s+)?/gi,
+    /\squantos anos\s+(a\s+|o\s+)?/gi,
+    /\squal\s+(é|e)?\s*a idade\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\sidade\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squando nasceu\s+(a\s+|o\s+)?/gi,
+    /\squando morreu\s+(a\s+|o\s+)?/gi,
+    /\squando\s+(ele|ela)\s+(nasceu|morreu|faleceu)\s/gi,
+    /\sem que ano (nasceu|morreu)\s+(a\s+|o\s+)?/gi,
+    /\sdata de (nascimento|morte|falecimento)\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squem\s+(é|e|foi|era|são|sao)\s+(a\s+|o\s+|um\s+|uma\s+)?/gi,
+    /\so que\s+(é|e|significa|são|sao)\s+(a\s+|o\s+|um\s+|uma\s+)?/gi,
+    /\sonde\s+(fica|está|esta|nasceu|mora|é|e)\s+(a\s+|o\s+)?/gi,
+    /\squal\s+(é|e)?\s*a capital\s+(de\s+|da\s+|do\s+|das\s+|dos\s+|d[ao]s?\s+)?/gi,
+    /\squal\s+(é|e)?\s*a populacao\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squal\s+(é|e)?\s*a população\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squantos habitantes tem\s+(a\s+|o\s+)?/gi,
+    /\squal\s+(é|e)?\s*a altura\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squanto mede\s+(a\s+|o\s+)?/gi,
+    /\squal\s+(é|e)?\s*o peso\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squanto pesa\s+(a\s+|o\s+)?/gi,
+    /\squantos filhos tem\s+(a\s+|o\s+)?/gi,
+    /\squem\s+(são|sao)\s+os filhos\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squais\s+(são|sao)\s+os filhos\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squal\s+(é|e)?\s*a (nacionalidade|profissao|profissão|ocupacao|ocupação|moeda|lingua|língua)\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squal\s+(é|e)?\s*o (idioma|presidente|fundador)\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squem\s+(é|e)?\s*o presidente\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squal\s+(é|e)?\s*o presidente\s+(de\s+|da\s+|do\s+|das\s+|dos\s+)?/gi,
+    /\squem fundou\s+(a\s+|o\s+)?/gi,
+    /\squem\s+(criou|inventou)\s+(a\s+|o\s+)?/gi,
+    /\squando foi (lancado|lançado|criado|fundado|fundada|lancada|lançada)\s+(a\s+|o\s+)?/gi,
+    /\sdata de (lancamento|lançamento|fundacao|fundação|criacao|criação)\s+(de\s+|da\s+|do\s+)?/gi,
+    /\squanto custa\s+(a\s+|o\s+)?/gi,
+    /\squal\s+(é|e)?\s*o (preco|preço|valor)\s+(de\s+|da\s+|do\s+)?/gi,
+    /\sme\s+(fala|conte|conta|diga|fale)\s+sobre\s+/gi,
+    /\s(fala|conte|conta|fale)\s+sobre\s+/gi,
+    /\scom quem\s+(é|e)?\s*casad[oa]\s+(a\s+|o\s+)?/gi,
+    /\squem\s+(é|e)?\s*(a\s+)?(esposa|esposo|marido|mulher)\s+(de\s+|da\s+|do\s+)?/gi
+  ];
+  for(var i=0;i<pats.length;i++){ s = s.replace(pats[i],' '); }
+  /* sufixos: "Anitta tem quantos anos", "Anitta quantos anos tem" */
+  s = s.replace(/\s+tem quantos anos.*$/i,' ').replace(/\s+quantos anos tem.*$/i,' ').replace(/\s+tem que idade.*$/i,' ');
+  /* "sobre X" no começo */
+  s = s.replace(/^\s+sobre\s+/i,' ');
+  /* remove ? . ! no fim e artigos no começo/fim que sobraram */
+  s = s.replace(/[?!.]+\s*$/,' ');
+  var ent = cleanPunct(s);
+  ent = stripLeadingArticles(ent);
+  ent = cleanPunct(ent.replace(/\s+(tem|anos|idade)$/i,''));
+  ent = stripLeadingArticles(ent);
+  return ent || stripLeadingArticles(cleanPunct(raw));
+}
+function parseQuery(raw){
+  var n = normalize(raw);
+  var isAge = /quantos anos|qual.*idade|quando nasceu|data de nascimento|nasceu em que ano|idade d|aniversario d/.test(n);
+  var isDeath = /quando morreu|data de morte|data de falecimento|quando faleceu|morreu em que ano|idade quando morreu/.test(n);
+  var isCapital = /capital/.test(n);
+  var isPopulation = /populacao|habitantes|quantas pessoas|populoso/.test(n);
+  var isHeight = /altura|quanto mede|qual.*altura/.test(n);
+  var isWeight = /quanto pesa|qual.*peso|peso d/.test(n);
+  var isSpouse = /esposa|esposo|marido|casad|conjuge|mulher de|mulher do|namorad/.test(n);
+  var isChildren = /filhos|filhas|quantos filhos|tem filho/.test(n);
+  var isOccupation = /profissao|ocupacao|o que .* faz|trabalha com|qual.*profissao/.test(n);
+  var isNationality = /nacionalidade|qual.*nacionalidade|de que pais e|natural de onde|cidadania/.test(n);
+  var isCurrency = /moeda|qual.*moeda|dinheiro usad|qual.*currency/.test(n);
+  var isLanguage = /idioma|lingua oficial|qual.*idioma|qual.*lingua|que lingua/.test(n);
+  var isPresident = /presidente|quem governa|chefe de estado|quem e o lider/.test(n);
+  var isFounder = /quem fundou|fundador|quem criou|quem inventou|criador d/.test(n);
+  var isRelease = /quando foi lancad|data de lancamento|quando foi criad|quando foi fundad|data de fundacao|ano de lancamento|quando lancou|quando saiu/.test(n);
+  var isPrice = /quanto custa|qual.*preco|qual.*valor|preco d/.test(n);
+  var isBirthplace = /onde nasceu|local de nascimento|nasceu onde|cidade natal/.test(n);
+  var entity = extractEntity(raw);
+  if(isPresident){ entity = cleanPunct(entity.replace(/^presidente\s+(de\s+|da\s+|do\s+)?/i,'')) || entity; }
+  if(isFounder){ entity = cleanPunct(entity.replace(/^(fundador|criador)\s+(de\s+|da\s+|do\s+)?/i,'')) || entity; }
+  var type = isAge ? 'age' : isDeath ? 'death' : isCapital ? 'capital' : isPopulation ? 'population' : isHeight ? 'height' : isWeight ? 'weight' : isSpouse ? 'spouse' : isChildren ? 'children' : isPresident ? 'president' : isCurrency ? 'currency' : isLanguage ? 'language' : isFounder ? 'founder' : isRelease ? 'release' : isPrice ? 'price' : isBirthplace ? 'birthplace' : isNationality ? 'nationality' : isOccupation ? 'occupation' : 'general';
+  return { raw: raw, entity: entity, isAge: isAge, isDeath: isDeath, type: type };
+}
+var STRUCTURED_TYPES = ['age','death','capital','population','height','weight','spouse','children','occupation','president','birthplace','nationality','currency','language','founder','release','price'];
+function buildVariants(raw, entity){
+  var vars = [];
+  var seen = {};
+  function push(v){
+    v = cleanPunct(stripLeadingArticles(String(v||'').trim())); if(!v) return;
+    var key = normalizeCompare(v);
+    if(!seen[key]){ seen[key]=1; vars.push(v); }
+    var na = removeAccents(v);
+    var key2 = normalizeCompare(na);
+    if(na !== v && !seen[key2]){ seen[key2]=1; vars.push(na); }
+    /* variante só com nome próprio capitalizado ajuda a Wikipedia */
+    var tc = v.split(' ').map(function(w){ return w ? w.charAt(0).toUpperCase()+w.slice(1) : w; }).join(' ');
+    var key3 = normalizeCompare(tc);
+    if(tc !== v && !seen[key3]){ seen[key3]=1; vars.push(tc); }
+  }
+  push(entity);
+  /* entidade sem artigo + raw limpo entram depois — raw completo por último pra não poluir a busca */
+  var rawEnt = extractEntity(raw);
+  if(rawEnt && normalizeCompare(rawEnt)!==normalizeCompare(entity)) push(rawEnt);
+  push(raw);
+  return vars;
+}
+
+/* ---- Wikipedia com wikibase_item ---- */
+function searchWikipediaCandidates(lang, query){
+  var url = 'https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts%7Cinfo%7Cpageprops&exintro=1&explaintext=1&inprop=url&ppprop=wikibase_item&generator=search&gsrnamespace=0&gsrlimit=5&gsrsearch='+encodeURIComponent(query);
+  return fetchJson(url).then(function(data){
+    if(!data || !data.query || !data.query.pages) return [];
+    var pages = Object.keys(data.query.pages).map(function(k){ return data.query.pages[k]; });
+    pages.sort(function(a,b){ return (a.index||99)-(b.index||99); });
+    var out = [];
+    pages.forEach(function(page){
+      if(!page || !page.title) return;
+      var extract = page.extract || '';
+      var wb = page.pageprops && page.pageprops.wikibase_item ? page.pageprops.wikibase_item : null;
+      if(extract.trim().length < 20 && !wb) return;
+      out.push({
+        title: page.title,
+        text: summarize(extract, 750),
+        extract: extract,
+        url: page.canonicalurl || ('https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'))),
+        label: 'Wikipedia — ' + page.title,
+        wikibase_item: wb,
+        lang: lang
+      });
+    });
+    return out;
+  }).catch(function(){ return []; });
+}
+function searchWikipediaDetailed(lang, query){
+  return searchWikipediaCandidates(lang, query).then(function(cands){
+    return cands.length ? cands[0] : null;
+  });
+}
+function pickBestCandidate(cands, entity){
+  if(!cands || !cands.length) return null;
+  var best = null, bestScore = -1;
+  cands.forEach(function(c, idx){
+    var sc = titleMatchScore(entity, c.title) - idx; /* desempate pela ordem da busca */
+    if(c.wikibase_item) sc += 5;
+    if(sc > bestScore){ bestScore = sc; best = c; }
+  });
+  /* só aceita como match se o título realmente corresponde à entidade */
+  if(best && titleMatchesEntity(entity, best.title)) return best;
+  return null;
+}
+function searchWikipedia(lang, query){
+  return searchWikipediaDetailed(lang, query).then(function(r){
+    if(!r || !r.extract || r.extract.trim().length < 60) return null;
+    return { title: r.title, text: r.text, url: r.url, label: r.label, wikibase_item: r.wikibase_item };
+  });
+}
+function searchDuckDuckGo(query){
+  var url = 'https://api.duckduckgo.com/?q='+encodeURIComponent(query)+'&format=json&no_html=1&skip_disambig=1&t=minhaia';
+  return fetchJson(url).then(function(data){
+    if(!data) return null;
+    var text = data.AbstractText || '';
+    var srcUrl = data.AbstractURL || '';
+    var heading = data.Heading || '';
+    if(!text || text.trim().length < 40){
+      if(data.RelatedTopics && data.RelatedTopics.length){
+        for(var i=0;i<data.RelatedTopics.length;i++){
+          var t = data.RelatedTopics[i];
+          if(t && t.Text && t.Text.length >= 40 && t.FirstURL){ text = t.Text; srcUrl = t.FirstURL; heading = heading || query; break; }
+          if(t && t.Topics && t.Topics.length){
+            for(var j=0;j<t.Topics.length;j++){ var tt=t.Topics[j]; if(tt && tt.Text && tt.Text.length>=40 && tt.FirstURL){ text=tt.Text; srcUrl=tt.FirstURL; heading=heading||query; break; } }
+            if(text) break;
+          }
+        }
+      }
+    }
+    if(!text || text.trim().length < 40 || !srcUrl) return null;
+    return { title: heading || query, text: summarize(text, 750), url: srcUrl, label: (data.AbstractSource || 'DuckDuckGo') + (heading ? ' — ' + heading : '') };
+  }).catch(function(){ return null; });
+}
+
+/* ---- Wikidata ---- */
+function getWikidataEntity(qid){
+  if(!qid) return Promise.resolve(null);
+  return fetchJson('https://www.wikidata.org/wiki/Special:EntityData/'+encodeURIComponent(qid)+'.json').then(function(data){
+    if(!data || !data.entities || !data.entities[qid]) return null;
+    return data.entities[qid];
+  }).catch(function(){ return null; });
+}
+function wdLabel(ent){
+  if(!ent || !ent.labels) return '';
+  return (ent.labels.pt && ent.labels.pt.value) || (ent.labels['pt-br'] && ent.labels['pt-br'].value) || (ent.labels.en && ent.labels.en.value) || '';
+}
+function wdDesc(ent){
+  if(!ent || !ent.descriptions) return '';
+  return (ent.descriptions.pt && ent.descriptions.pt.value) || (ent.descriptions['pt-br'] && ent.descriptions['pt-br'].value) || (ent.descriptions.en && ent.descriptions.en.value) || '';
+}
+function parseWDTime(claim){
+  try{
+    var v = claim.mainsnak.datavalue.value;
+    var m = String(v.time).match(/([+-]?\d+)-(\d{2})-(\d{2})/);
+    if(!m) return null;
+    var y = parseInt(m[1],10), mo = parseInt(m[2],10), d = parseInt(m[3],10);
+    return { year: y, month: mo, day: d, precision: v.precision != null ? v.precision : 11 };
+  }catch(e){ return null; }
+}
+function fmtWDDate(p){
+  if(!p) return '';
+  if(p.precision >= 11 && p.month && p.day) return String(p.day).padStart(2,'0')+'/'+String(p.month).padStart(2,'0')+'/'+p.year;
+  if(p.precision === 10 && p.month) return String(p.month).padStart(2,'0')+'/'+p.year;
+  return String(p.year);
+}
+function calcAgeYears(birth, end){
+  if(!birth) return null;
+  var e = end || { year: new Date().getFullYear(), month: new Date().getMonth()+1, day: new Date().getDate(), precision: 11 };
+  var age = e.year - birth.year;
+  if(birth.precision >= 11){
+    if(e.month < birth.month || (e.month === birth.month && e.day < birth.day)) age--;
+  } else if(birth.precision === 10){
+    if(e.month < birth.month) age--;
+  }
+  return age;
+}
+function firstClaim(ent, prop){
+  if(!ent || !ent.claims || !ent.claims[prop] || !ent.claims[prop].length) return null;
+  /* prefere rank preferred, senão o primeiro normal */
+  var arr = ent.claims[prop];
+  for(var i=0;i<arr.length;i++){ if(arr[i].rank === 'preferred') return arr[i]; }
+  return arr[0];
+}
+function claimEntityIds(ent, prop){
+  var ids = [];
+  if(!ent || !ent.claims || !ent.claims[prop]) return ids;
+  ent.claims[prop].forEach(function(c){
+    try{ var id = c.mainsnak.datavalue.value.id; if(id && ids.indexOf(id)===-1) ids.push(id); }catch(e){}
+  });
+  return ids;
+}
+function resolveLabels(ids){
+  if(!ids.length) return Promise.resolve({});
+  var url = 'https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&origin=*&props=labels&languages=pt%7Cpt-br%7Cen&ids='+encodeURIComponent(ids.join('|'));
+  return fetchJson(url).then(function(data){
+    var map = {};
+    if(data && data.entities){
+      Object.keys(data.entities).forEach(function(k){ map[k] = wdLabel(data.entities[k]) || k; });
+    }
+    return map;
+  }).catch(function(){ return {}; });
+}
+function searchWikidataEntity(query){
+  /* tenta PT e EN — nomes como "Mia Khalifa" casam melhor em EN, outros em PT */
+  function one(lang){
+    var url = 'https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&origin=*&language='+lang+'&uselang='+lang+'&type=item&limit=5&search='+encodeURIComponent(query);
+    return fetchJson(url).then(function(data){
+      if(!data || !data.search || !data.search.length) return [];
+      return data.search;
+    }).catch(function(){ return []; });
+  }
+  return Promise.all([one('pt'), one('en')]).then(function(res){
+    var all = (res[0]||[]).concat(res[1]||[]);
+    if(!all.length) return null;
+    /* prefere o resultado cujo label corresponde à entidade buscada */
+    for(var i=0;i<all.length;i++){ if(all[i].label && titleMatchesEntity(query, all[i].label)) return all[i]; }
+    for(var j=0;j<all.length;j++){ if(all[j].label && normalizeCompare(all[j].label)===normalizeCompare(query)) return all[j]; }
+    return all[0];
+  }).catch(function(){ return null; });
+}
+function fetchWikiByTitle(lang, title){
+  var url = 'https://'+lang+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&prop=extracts%7Cinfo%7Cpageprops&exintro=1&explaintext=1&inprop=url&ppprop=wikibase_item&titles='+encodeURIComponent(title);
+  return fetchJson(url).then(function(data){
+    if(!data || !data.query || !data.query.pages) return null;
+    var keys = Object.keys(data.query.pages);
+    for(var i=0;i<keys.length;i++){
+      var page = data.query.pages[keys[i]];
+      if(!page || page.missing!==undefined || !page.title) continue;
+      var extract = page.extract || '';
+      var wb = page.pageprops && page.pageprops.wikibase_item ? page.pageprops.wikibase_item : null;
+      return { title: page.title, text: summarize(extract,750), extract: extract, url: page.canonicalurl || ('https://'+lang+'.wikipedia.org/wiki/'+encodeURIComponent(page.title.replace(/ /g,'_'))), label: 'Wikipedia — '+page.title, wikibase_item: wb, lang: lang };
+    }
+    return null;
+  }).catch(function(){ return null; });
+}
+/* Resolve uma entidade: Wikipedia PT/EN com título correspondente -> Wikidata; senão busca direta no Wikidata */
+var _entityCache = {};
+async function lookupEntity(variants, entityHint){
+  var entity = entityHint || (variants && variants[0]) || '';
+  var cacheKey = normalizeCompare(entity);
+  if(cacheKey && _entityCache[cacheKey]) return _entityCache[cacheKey];
+  var fallbackWiki = null;
+  var bestWikiNoWd = null;
+  /* 1) título exato (ex.: "Mia Khalifa" -> Q18735049) — caminho mais confiável */
+  for(var ti=0; ti<Math.min(variants.length,3); ti++){
+    var langsT = ['pt','en'];
+    for(var tl=0; tl<langsT.length; tl++){
+      var byTitle = await fetchWikiByTitle(langsT[tl], variants[ti]);
+      if(byTitle && titleMatchesEntity(entity, byTitle.title)){
+        if(byTitle.wikibase_item){
+          var wdT = await getWikidataEntity(byTitle.wikibase_item);
+          if(wdT){ var resT = { wiki: byTitle, wd: wdT, name: wdLabel(wdT) || byTitle.title }; if(cacheKey) _entityCache[cacheKey]=resT; return resT; }
+        }
+        if(!bestWikiNoWd) bestWikiNoWd = byTitle;
+      }
+    }
+  }
+  /* 2) busca na Wikipedia aceitando o 1º título que corresponde à entidade */
+  for(var vi=0; vi<variants.length; vi++){
+    var langs = ['pt','en'];
+    for(var li=0; li<langs.length; li++){
+      var cands = await searchWikipediaCandidates(langs[li], variants[vi]);
+      var best = pickBestCandidate(cands, entity || variants[vi]);
+      if(!fallbackWiki && cands.length) fallbackWiki = cands[0];
+      if(best){
+        if(best.wikibase_item){
+          var wd = await getWikidataEntity(best.wikibase_item);
+          if(wd){ var res = { wiki: best, wd: wd, name: wdLabel(wd) || best.title }; if(cacheKey) _entityCache[cacheKey]=res; return res; }
+        }
+        if(!bestWikiNoWd) bestWikiNoWd = best;
+      }
+    }
+    /* achou wiki sem wikidata mas com título certo: ainda tenta Wikidata direto antes de desistir */
+    if(bestWikiNoWd) break;
+  }
+  /* 3) Wikidata direto, validando o label */
+  for(var vj=0; vj<variants.length; vj++){
+    var hit = await searchWikidataEntity(variants[vj]);
+    if(hit && hit.id){
+      /* se o label não corresponde nada à entidade e já temos wiki, não troca por entidade errada */
+      if(bestWikiNoWd && hit.label && !titleMatchesEntity(entity, hit.label) && !titleMatchesEntity(variants[vj], hit.label)) continue;
+      var wd2 = await getWikidataEntity(hit.id);
+      if(wd2){ var res2 = { wiki: bestWikiNoWd || fallbackWiki || null, wd: wd2, name: wdLabel(wd2) || hit.label || variants[vj] }; if(cacheKey) _entityCache[cacheKey]=res2; return res2; }
+    }
+  }
+  if(bestWikiNoWd){ var res3 = { wiki: bestWikiNoWd, wd: null, name: bestWikiNoWd.title }; if(cacheKey) _entityCache[cacheKey]=res3; return res3; }
+  if(fallbackWiki) return { wiki: fallbackWiki, wd: null, name: fallbackWiki.title };
+  return null;
+}
+function claimQuantity(ent, prop){
+  var c = firstClaim(ent, prop);
+  if(!c || !c.mainsnak || !c.mainsnak.datavalue || !c.mainsnak.datavalue.value) return null;
+  var v = c.mainsnak.datavalue.value;
+  var amt = parseFloat(String(v.amount||'').replace('+',''));
+  if(isNaN(amt)) return null;
+  return { amount: amt, unit: v.unit || '' };
+}
+function claimTime(ent, prop){
+  var c = firstClaim(ent, prop);
+  if(!c) return null;
+  return parseWDTime(c);
+}
+
+/* ---- 2. Idade / nascimento via Wikidata (P569 / P570) + fallback no texto da Wikipedia ---- */
+async function tryAgeAnswer(parsed, variants){
+  var found = await lookupEntity(variants, parsed.entity);
+  var birth = null, death = null, name = parsed.entity, wikiUrl = null, extra = '', viaText = false;
+  if(found){
+    name = found.name || name;
+    wikiUrl = found.wiki ? found.wiki.url : (found.wd ? 'https://www.wikidata.org/wiki/'+found.wd.id : null);
+    if(found.wiki && found.wiki.extract) extra = '\n\n'+summarize(found.wiki.extract, 320);
+    if(found.wd){
+      birth = claimTime(found.wd,'P569');
+      death = claimTime(found.wd,'P570');
+    }
+    /* Fallback pedido: se o P569 falhar, extrai a data do resumo da Wikipedia */
+    if(!birth && found.wiki && found.wiki.extract){
+      birth = parseBirthFromText(found.wiki.extract);
+      if(birth) viaText = true;
+    }
+  }
+  /* Sem entidade resolvida: tenta candidatos da Wikipedia direto e o DuckDuckGo */
+  if(!birth){
+    for(var vi=0; vi<variants.length && !birth; vi++){
+      var langsA = ['pt','en'];
+      for(var li=0; li<langsA.length && !birth; li++){
+        var cands = await searchWikipediaCandidates(langsA[li], variants[vi]);
+        var best = pickBestCandidate(cands, parsed.entity);
+        var cand = best || (cands.length && titleMatchesEntity(parsed.entity, cands[0].title) ? cands[0] : null);
+        if(cand && cand.extract){
+          var pb = parseBirthFromText(cand.extract);
+          if(pb){ birth = pb; viaText = true; name = cand.title; wikiUrl = cand.url; extra = '\n\n'+summarize(cand.extract, 320);
+            if(cand.wikibase_item){ var wdB = await getWikidataEntity(cand.wikibase_item); if(wdB){ death = claimTime(wdB,'P570'); var bWd = claimTime(wdB,'P569'); if(bWd){ birth = bWd; viaText = false; } } }
+          }
+        }
+      }
+    }
+  }
+  if(!birth){
+    var ddgAge = await searchDuckDuckGo(parsed.entity);
+    if(ddgAge && ddgAge.text){ var pb2 = parseBirthFromText(ddgAge.text); if(pb2){ birth = pb2; viaText = true; wikiUrl = ddgAge.url; extra = '\n\n'+ddgAge.text; } }
+  }
+  if(!birth) return null;
+  var birthStr = fmtWDDate(birth);
+  var srcLabel = viaText ? 'Wikipedia (data extraída do resumo) — '+name : 'Wikidata + Wikipedia — '+name;
+  if(death){
+    var ageDeath = calcAgeYears(birth, death);
+    return { title: name, direct: true, url: wikiUrl, label: srcLabel,
+      text: '**'+name+'** nasceu em **'+birthStr+'** e faleceu em **'+fmtWDDate(death)+'**, aos **'+ageDeath+' anos**.'+extra };
+  }
+  if(parsed.type === 'death') return null; /* pergunta era de morte, não de idade */
+  var age = calcAgeYears(birth, null);
+  /* "quando nasceu X" responde a data; "quantos anos" responde a idade + data */
+  var wantsBirthOnly = /quando nasceu|data de nascimento|em que ano nasceu/.test(normalize(parsed.raw));
+  if(wantsBirthOnly){
+    return { title: name, direct: true, url: wikiUrl, label: srcLabel,
+      text: '**'+name+'** nasceu em **'+birthStr+'** — hoje tem **'+age+' anos**.'+extra };
+  }
+  return { title: name, direct: true, url: wikiUrl, label: srcLabel,
+    text: '**'+name+' tem '+age+' anos** (nasceu em '+birthStr+').'+extra };
+}
+
+/* ---- 3. Fatos estruturados via Wikidata ---- */
+async function tryStructuredAnswer(parsed, variants){
+  var found = await lookupEntity(variants, parsed.entity);
+  if(!found || !found.wd) return null;
+  var wd = found.wd;
+  var name = found.name;
+  var wikiUrl = found.wiki ? found.wiki.url : ('https://www.wikidata.org/wiki/'+wd.id);
+  var extra = (found.wiki && found.wiki.extract) ? '\n\n'+summarize(found.wiki.extract, 300) : '';
+  var src = { title: name, direct: true, url: wikiUrl, label: 'Wikidata + Wikipedia — '+name };
+  async function withLabels(prop, limit){
+    var ids = claimEntityIds(wd, prop);
+    if(!ids.length) return null;
+    var use = ids.slice(0, limit||3);
+    var map = await resolveLabels(use);
+    return use.map(function(id){ return map[id]; }).filter(Boolean);
+  }
+  if(parsed.type === 'capital'){
+    var cap = await withLabels('P36',1); if(cap){ src.text = '**A capital de '+name+' é '+cap[0]+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'president'){
+    var pres = await withLabels('P35',1); if(!pres) pres = await withLabels('P6',1);
+    if(pres){ src.text = '**O presidente (chefe de Estado) de '+name+' é '+pres[0]+'.**'+extra; return src; }
+    var gov = await withLabels('P6',1); if(gov){ src.text = '**Quem governa '+name+' (chefe de governo/Estado registrado) é '+gov[0]+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'population'){
+    var q = claimQuantity(wd,'P1082');
+    if(q){ src.text = '**A população de '+name+' é de aproximadamente '+Math.round(q.amount).toLocaleString('pt-BR')+' habitantes** (dado do Wikidata; o ano varia conforme o censo).'+extra; return src; }
+  }
+  if(parsed.type === 'height'){
+    var hq = claimQuantity(wd,'P2048');
+    if(hq){ var hv = hq.amount; var htxt = hv < 3 ? hv.toFixed(2).replace('.',',')+' m' : (hv/100).toFixed(2).replace('.',',')+' m ('+hv+' cm)'; src.text = '**'+name+' tem '+htxt+' de altura.**'+extra; return src; }
+  }
+  if(parsed.type === 'weight'){
+    var wq = claimQuantity(wd,'P2067');
+    if(wq){ src.text = '**'+name+' pesa cerca de '+String(wq.amount).replace('.',',')+' kg.**'+extra; return src; }
+  }
+  if(parsed.type === 'death'){
+    var dth = claimTime(wd,'P570'); var bth = claimTime(wd,'P569');
+    if(dth){ src.text = '**'+name+'** faleceu em **'+fmtWDDate(dth)+'**'+(bth ? ', aos **'+calcAgeYears(bth,dth)+' anos** (nasceu em '+fmtWDDate(bth)+')' : '')+'.'+extra; return src; }
+    if(found.wiki && found.wiki.extract){ src.text = summarize(found.wiki.extract, 500); return src; }
+  }
+  if(parsed.type === 'spouse'){
+    var sp = await withLabels('P26',3); if(sp){ src.text = '**Cônjuge(s) de '+name+':** '+sp.join(', ')+'.'+extra; return src; }
+  }
+  if(parsed.type === 'children'){
+    var ch = await withLabels('P40',6); if(ch){ src.text = '**Filho(s) de '+name+':** '+ch.join(', ')+' ('+ch.length+' registrado(s) no Wikidata).'+extra; return src; }
+  }
+  if(parsed.type === 'occupation'){
+    var oc = await withLabels('P106',4); if(oc){ src.text = '**'+name+'** — ocupação: **'+oc.join(', ')+'**.'+extra; return src; }
+  }
+  if(parsed.type === 'nationality'){
+    var nat = await withLabels('P27',3); if(nat){ src.text = '**A nacionalidade de '+name+' é: '+nat.join(', ')+'.**'+extra; return src; }
+    var bp = await withLabels('P19',1); if(bp){ src.text = '**'+name+' nasceu em '+bp[0]+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'birthplace'){
+    var bpl = await withLabels('P19',1); if(bpl){ src.text = '**'+name+' nasceu em '+bpl[0]+'.**'+extra; return src; }
+    var b2 = claimTime(wd,'P569'); if(b2){ src.text = '**'+name+'** nasceu em **'+fmtWDDate(b2)+'**.'+extra; return src; }
+  }
+  if(parsed.type === 'currency'){
+    var cur = await withLabels('P38',2); if(cur){ src.text = '**A moeda de '+name+' é '+cur.join(', ')+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'language'){
+    var lng = await withLabels('P37',3); if(lng){ src.text = '**O idioma oficial de '+name+' é '+lng.join(', ')+'.**'+extra; return src; }
+    var lng2 = await withLabels('P103',1); if(lng2){ src.text = '**O idioma nativo de '+name+' é '+lng2[0]+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'founder'){
+    var fnd = await withLabels('P112',4); if(!fnd) fnd = await withLabels('P170',4);
+    if(fnd){ src.text = '**'+name+' foi fundado/criado por: '+fnd.join(', ')+'.**'+extra; return src; }
+  }
+  if(parsed.type === 'release'){
+    var rel = claimTime(wd,'P577'); if(!rel) rel = claimTime(wd,'P571'); if(!rel) rel = claimTime(wd,'P580');
+    if(rel){ src.text = '**'+name+'** — data de lançamento/fundação: **'+fmtWDDate(rel)+'**.'+extra; return src; }
+  }
+  if(parsed.type === 'price'){
+    /* preço raramente é estruturado: só devolve se aparecer valor monetário claro no resumo, sem inventar */
+    if(found.wiki && found.wiki.extract){
+      var pm = found.wiki.extract.match(/(US\$\s?[\d.,]+|R\$\s?[\d.,]+|\$\s?[\d.,]+\s?(mil|milhões|bilhões)?|€\s?[\d.,]+)/);
+      if(pm){ src.text = '**Sobre preço/valor de '+name+':** encontrei "'+pm[0]+'" no resumo da fonte. Confere o trecho completo:\n\n'+summarize(found.wiki.extract, 500); return src; }
+      src.text = summarize(found.wiki.extract, 550); return src;
+    }
+  }
+  return null;
+}
+
+/* ---- Wikidata direto (última camada factual) ---- */
+async function wikidataDirectAnswer(entity, variants){
+  for(var i=0;i<variants.length;i++){
+    var hit = await searchWikidataEntity(variants[i]);
+    if(hit && hit.id){
+      var wd = await getWikidataEntity(hit.id);
+      if(!wd) continue;
+      var name = wdLabel(wd) || hit.label || entity;
+      var desc = wdDesc(wd);
+      var parts = [];
+      var b = wd.claims && wd.claims.P569 ? parseWDTime(wd.claims.P569[0]) : null;
+      if(b) parts.push('Nasceu em '+fmtWDDate(b)+(wd.claims.P570 ? '' : ' — tem '+calcAgeYears(b,null)+' anos')+'.');
+      if(desc) parts.unshift(desc.charAt(0).toUpperCase()+desc.slice(1)+'.');
+      if(!parts.length) continue;
+      return { title: name, direct: true, text: '**'+name+'**\n\n'+parts.join(' '), url: 'https://www.wikidata.org/wiki/'+hit.id, label: 'Wikidata — '+name };
+    }
+  }
+  return null;
+}
+
+/* ---- Fontes especializadas públicas (CORS aberto) ---- */
+function slugifyPokemon(s){ return removeAccents(String(s||'').toLowerCase()).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
+async function tryRestCountries(parsed){
+  var ent = parsed.entity; if(!ent) return null;
+  var queries = [ent, removeAccents(ent)];
+  /* traduções comuns PT -> EN que a API entende melhor */
+  var dict = { 'australia':'Australia','japao':'Japan','franca':'France','alemanha':'Germany','estados unidos':'United States','eua':'USA','reino unido':'United Kingdom','inglaterra':'England','brasil':'Brazil','espanha':'Spain','italia':'Italy','canada':'Canada','mexico':'Mexico','argentina':'Argentina','chile':'Chile','peru':'Peru','colombia':'Colombia','portugal':'Portugal','china':'China','india':'India','russia':'Russia','coreia do sul':'South Korea','egito':'Egypt','africa do sul':'South Africa','nova zelandia':'New Zealand','suica':'Switzerland','suecia':'Sweden','noruega':'Norway','dinamarca':'Denmark','holanda':'Netherlands','belgica':'Belgium','austria':'Austria','grecia':'Greece','turquia':'Turkey','israel':'Israel','ucrania':'Ukraine','polonia':'Poland' };
+  var dk = dict[normalizeCompare(ent)]; if(dk) queries.unshift(dk);
+  for(var i=0;i<queries.length;i++){
+    try{
+      var data = await fetchJson('https://restcountries.com/v3.1/name/'+encodeURIComponent(queries[i])+'?fields=name,capital,currencies,languages,population,region,subregion,flags,cca2,translations');
+      if(!Array.isArray(data) || !data.length) continue;
+      var c = data[0];
+      /* valida: nome/tradução precisa corresponder à entidade */
+      var namesToCheck = [c.name && c.name.common, c.name && c.name.official, c.translations && c.translations.por && c.translations.por.common].filter(Boolean);
+      var ok = namesToCheck.some(function(nm){ return titleMatchesEntity(ent, nm) || titleMatchesEntity(nm, ent); });
+      if(!ok && i===0 && queries.length>1) continue;
+      var ptName = (c.translations && c.translations.por && c.translations.por.common) || c.name.common;
+      var cap = (c.capital||[]).join(', ') || '—';
+      var cur = c.currencies ? Object.keys(c.currencies).map(function(k){ var cc=c.currencies[k]; return cc.name+' ('+(cc.symbol||k)+')'; }).join(', ') : '—';
+      var lang = c.languages ? Object.values(c.languages).join(', ') : '—';
+      var pop = typeof c.population==='number' ? c.population.toLocaleString('pt-BR') : '—';
+      var url = 'https://restcountries.com/v3.1/name/'+encodeURIComponent(c.name.common);
+      var head = '';
+      if(parsed.type==='capital') head = '**A capital de '+ptName+' é '+cap+'.**';
+      else if(parsed.type==='currency') head = '**A moeda de '+ptName+' é '+cur+'.**';
+      else if(parsed.type==='language') head = '**O idioma oficial de '+ptName+' é '+lang+'.**';
+      else if(parsed.type==='population') head = '**A população de '+ptName+' é de '+pop+' habitantes.**';
+      else head = '**'+ptName+'** — capital: **'+cap+'**.';
+      return { title: ptName, direct: true, url: url, label: 'REST Countries — '+ptName,
+        text: head+'\n\n• Capital: '+cap+'\n• Moeda: '+cur+'\n• Idioma(s): '+lang+'\n• População: '+pop+' habitantes\n• Região: '+(c.region||'')+(c.subregion ? ' — '+c.subregion : '') };
+    }catch(e){}
+  }
+  return null;
+}
+async function tryOpenLibrary(parsed){
+  var ent = parsed.entity; if(!ent) return null;
+  try{
+    var isAuthorQ = /autor|escritor|quem escreveu/.test(normalize(parsed.raw));
+    if(isAuthorQ){
+      var ad = await fetchJson('https://openlibrary.org/search/authors.json?q='+encodeURIComponent(ent));
+      if(ad && ad.docs && ad.docs.length){ var a = ad.docs[0]; return { title: a.name, direct: true, url: 'https://openlibrary.org/authors/'+a.key, label: 'Open Library — '+a.name, text: '**'+a.name+'** — autor(a)'+(a.birth_date ? ' nascido(a) em '+a.birth_date : '')+(a.top_work ? '. Obra mais conhecida: **'+a.top_work+'**' : '')+'. '+(a.work_count ? a.work_count+' obra(s) catalogada(s) no Open Library.' : '') }; }
+    }
+    var data = await fetchJson('https://openlibrary.org/search.json?limit=3&q='+encodeURIComponent(ent));
+    if(data && data.docs && data.docs.length){
+      var b = data.docs[0];
+      if(b.title && titleMatchesEntity(ent, b.title) || /livro/.test(normalize(parsed.raw))){
+        var authors = (b.author_name||[]).join(', ') || 'autor não informado';
+        return { title: b.title, direct: true, url: 'https://openlibrary.org'+(b.key||'/search?q='+encodeURIComponent(ent)), label: 'Open Library — '+b.title,
+          text: '**'+b.title+'**\n\n• Autor(es): **'+authors+'**'+(b.first_publish_year ? '\n• Primeira publicação: **'+b.first_publish_year+'**' : '')+(b.publisher && b.publisher[0] ? '\n• Editora (uma das edições): '+b.publisher[0] : '')+(b.language ? '\n• Idiomas das edições: '+b.language.slice(0,5).join(', ') : '') };
+      }
+    }
+  }catch(e){}
+  return null;
+}
+async function tryTVMaze(parsed){
+  var ent = parsed.entity; if(!ent) return null;
+  try{
+    var data = await fetchJson('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(ent));
+    if(Array.isArray(data) && data.length){
+      var s = data[0].show;
+      if(s && s.name && (titleMatchesEntity(ent, s.name) || /serie|novela|programa|tv/.test(normalize(parsed.raw)))){
+        var clean = String(s.summary||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+        return { title: s.name, direct: true, url: s.url || 'https://www.tvmaze.com', label: 'TVMaze — '+s.name,
+          text: '**'+s.name+'**'+(s.genres && s.genres.length ? ' — '+s.genres.join(', ') : '')+(s.premiered ? '\n• Estreia: **'+s.premiered+'**' : '')+(s.network && s.network.name ? '\n• Canal: '+s.network.name : '')+(s.webChannel && s.webChannel.name ? '\n• Streaming: '+s.webChannel.name : '')+(s.rating && s.rating.average ? '\n• Nota média: '+s.rating.average : '')+(clean ? '\n\n'+summarize(clean, 450) : '') };
+      }
+    }
+    var people = await fetchJson('https://api.tvmaze.com/search/people?q='+encodeURIComponent(ent));
+    if(Array.isArray(people) && people.length && people[0].person){
+      var p = people[0].person;
+      if(titleMatchesEntity(ent, p.name)) return { title: p.name, direct: true, url: p.url, label: 'TVMaze — '+p.name, text: '**'+p.name+'**'+(p.birthday ? ' nasceu em **'+p.birthday+'**'+(p.deathday ? '' : ' — tem **'+calcAgeYears(parseBirthFromText(p.birthday)||{year:+p.birthday.slice(0,4),month:+p.birthday.slice(5,7),day:+p.birthday.slice(8,10),precision:11}, null)+' anos**') : '')+(p.country && p.country.name ? '\n• País: '+p.country.name : '')+(p.gender ? '\n• Gênero: '+p.gender : '') };
+    }
+  }catch(e){}
+  return null;
+}
+async function tryJikan(parsed){
+  var ent = parsed.entity; if(!ent) return null;
+  try{
+    var kind = /manga/.test(normalize(parsed.raw)) ? 'manga' : 'anime';
+    var data = await fetchJson('https://api.jikan.moe/v4/'+kind+'?limit=3&sfw=true&q='+encodeURIComponent(ent));
+    if(data && data.data && data.data.length){
+      var a = data.data[0];
+      var ttl = a.title_english || a.title || ent;
+      if(titleMatchesEntity(ent, ttl) || titleMatchesEntity(ent, a.title||'') || /anime|manga/.test(normalize(parsed.raw))){
+        return { title: ttl, direct: true, url: a.url || 'https://myanimelist.net', label: 'Jikan / MyAnimeList — '+ttl,
+          text: '**'+ttl+'**'+(a.score ? ' — nota **'+a.score+'** no MyAnimeList' : '')+(a.type ? '\n• Tipo: '+a.type : '')+(a.episodes ? '\n• Episódios: '+a.episodes : '')+(a.chapters ? '\n• Capítulos: '+a.chapters : '')+(a.aired && a.aired.from ? '\n• Exibição: '+a.aired.from.slice(0,10)+(a.aired.to ? ' até '+a.aired.to.slice(0,10) : '') : '')+(a.synopsis ? '\n\n'+summarize(a.synopsis, 480) : '') };
+      }
+    }
+    var ch = await fetchJson('https://api.jikan.moe/v4/characters?limit=3&q='+encodeURIComponent(ent));
+    if(ch && ch.data && ch.data.length && titleMatchesEntity(ent, ch.data[0].name)){
+      var c0 = ch.data[0];
+      return { title: c0.name, direct: true, url: c0.url, label: 'Jikan / MyAnimeList — '+c0.name, text: '**'+c0.name+'** — personagem de anime/mangá.'+(c0.about ? '\n\n'+summarize(String(c0.about).replace(/\n/g,' '), 480) : '') };
+    }
+  }catch(e){}
+  return null;
+}
+async function tryPokeAPI(parsed){
+  var rawN = normalize(parsed.raw);
+  var ent = parsed.entity; if(!ent) return null;
+  var slug = slugifyPokemon(ent.replace(/pokemon\s*/i,'').trim() || ent);
+  if(!slug) return null;
+  try{
+    var data = await fetchJson('https://pokeapi.co/api/v2/pokemon/'+encodeURIComponent(slug));
+    if(data && data.name){
+      var types = (data.types||[]).map(function(t){ return t.type.name; }).join(', ');
+      var abilities = (data.abilities||[]).map(function(a){ return a.ability.name; }).join(', ');
+      var hM = (data.height/10).toFixed(1).replace('.',',');
+      var wKg = (data.weight/10).toFixed(1).replace('.',',');
+      var stats = (data.stats||[]).map(function(s){ return s.stat.name+': '+s.base_stat; }).join(' • ');
+      return { title: data.name, direct: true, url: 'https://pokeapi.co/api/v2/pokemon/'+data.name, label: 'PokéAPI — '+data.name,
+        text: '**'+data.name.charAt(0).toUpperCase()+data.name.slice(1)+'** (Pokémon nº '+data.id+')\n\n• Tipo(s): **'+types+'**\n• Altura: '+hM+' m • Peso: '+wKg+' kg\n• Habilidades: '+abilities+(stats ? '\n• Stats base: '+stats : '') };
+    }
+  }catch(e){}
+  /* só tenta espécie se a pergunta citou pokémon explicitamente, pra não gastar tempo à toa */
+  if(/pokemon|pokedex/.test(rawN)){
+    try{
+      var sp = await fetchJson('https://pokeapi.co/api/v2/pokemon-species/'+encodeURIComponent(slug));
+      if(sp && sp.name){ var ft = (sp.flavor_text_entries||[]).filter(function(x){ return x.language.name==='en'; })[0]; return { title: sp.name, direct: true, url: 'https://pokeapi.co/api/v2/pokemon-species/'+sp.name, label: 'PokéAPI — '+sp.name, text: '**'+sp.name+'** — espécie Pokémon.'+(ft ? '\n\n'+summarize(ft.flavor_text.replace(/\s+/g,' '), 400) : '') }; }
+    }catch(e){}
+  }
+  return null;
+}
+async function tryNominatim(parsed){
+  var ent = parsed.entity; if(!ent) return null;
+  try{
+    var data = await fetchJson('https://nominatim.openstreetmap.org/search?format=json&limit=3&addressdetails=1&q='+encodeURIComponent(ent));
+    if(Array.isArray(data) && data.length){
+      var p = data[0];
+      var osmUrl = 'https://www.openstreetmap.org/?mlat='+p.lat+'&mlon='+p.lon+'#map=15/'+p.lat+'/'+p.lon;
+      return { title: p.display_name.split(',')[0], direct: true, url: osmUrl, label: 'OpenStreetMap / Nominatim — '+p.display_name.split(',')[0],
+        text: '**'+p.display_name+'**\n\n• Tipo: '+(p.type||p.class||'lugar')+'\n• Coordenadas: '+p.lat+', '+p.lon+'\n\nAbre no mapa pelo botão de fonte aqui embaixo.' };
+    }
+  }catch(e){}
+  return null;
+}
+async function tryJinaReader(parsed, wikiHint){
+  /* Último recurso: lê a página pública da Wikipedia via r.jina.ai (proxy de leitura) */
+  var ent = parsed.entity; if(!ent) return null;
+  var titleSlug = ent.split(' ').map(function(w){ return w ? w.charAt(0).toUpperCase()+w.slice(1) : w; }).join('_');
+  var targets = [];
+  if(wikiHint && wikiHint.url) targets.push(wikiHint.url);
+  targets.push('https://pt.wikipedia.org/wiki/'+encodeURIComponent(titleSlug));
+  targets.push('https://en.wikipedia.org/wiki/'+encodeURIComponent(titleSlug));
+  for(var i=0;i<targets.length;i++){
+    try{
+      var txt = await fetchText('https://r.jina.ai/'+targets[i], 10000);
+      if(!txt || txt.length < 200) continue;
+      var cleaned = txt.replace(/^Title:.*$/m,'').replace(/\s+/g,' ').trim();
+      if(cleaned.length < 120) continue;
+      var birth = parseBirthFromText(cleaned);
+      if((parsed.isAge || parsed.type==='age') && birth){
+        var nm = ent;
+        return { title: nm, direct: true, url: targets[i], label: 'Leitura da página (r.jina.ai) — '+nm, text: '**'+nm+' tem '+calcAgeYears(birth,null)+' anos** (nasceu em '+fmtWDDate(birth)+', data extraída do texto da página).\n\n'+summarize(cleaned, 380) };
+      }
+      return { title: ent, direct: true, url: targets[i], label: 'Leitura da página (r.jina.ai) — '+ent, text: summarize(cleaned, 650) };
+    }catch(e){}
+  }
+  return null;
+}
+function routeHints(raw){
+  var n = normalize(raw);
+  return {
+    country: /capital|moeda|idioma|populacao|habitantes|bandeira|pais|fuso/.test(n),
+    book: /livro|autor|escritor|quem escreveu|romance|obra literaria/.test(n),
+    tv: /serie|novela|programa de tv|seriado|temporada|episodio da serie/.test(n),
+    anime: /anime|manga|otaku|naruto|dragon ball|one piece|attack on titan|shingeki|jujutsu|demon slayer/.test(n),
+    pokemon: /pokemon|pokedex|pikachu|charizard|bulbasaur|eevee/.test(n),
+    place: /onde fica|endereco|como chegar|fica onde|localizacao|mapa de|coordenadas/.test(n)
+  };
+}
+
+/* ---- Busca geral: roteia pra fonte certa e tenta as demais antes de desistir ---- */
+async function webAnswer(rawQuery){
+  var parsed = parseQuery(rawQuery);
+  var variants = buildVariants(rawQuery, parsed.entity);
+  var hints = routeHints(rawQuery);
+  var isCountryFact = ['capital','currency','language','population'].indexOf(parsed.type) !== -1;
+
+  /* 0) Países: REST Countries é a fonte mais direta pra capital/moeda/idioma/população */
+  if(isCountryFact || hints.country){
+    var rc = await tryRestCountries(parsed);
+    if(rc) return rc;
+  }
+  /* 1) Idade / nascimento / morte — Wikidata P569/P570 + fallback no texto */
+  if(parsed.isAge || parsed.type==='age' || parsed.type==='death'){
+    var ageAns = await tryAgeAnswer(parsed, variants);
+    if(ageAns) return ageAns;
+    if(parsed.type==='death'){
+      var stD = await tryStructuredAnswer(parsed, variants);
+      if(stD) return stD;
+    }
+  }
+  /* 2) Fatos estruturados no Wikidata (altura, peso, cônjuge, filhos, fundador, etc.) */
+  if(STRUCTURED_TYPES.indexOf(parsed.type) !== -1 && parsed.type!=='age'){
+    var st = await tryStructuredAnswer(parsed, variants);
+    if(st) return st;
+    /* capital/moeda/idioma/população sem Wikidata: tenta REST Countries de novo */
+    if(isCountryFact){ var rc2 = await tryRestCountries(parsed); if(rc2) return rc2; }
+  }
+  /* 3) Fontes especializadas por tema — tenta a indicada e, se for o tema, as vizinhas */
+  if(hints.anime){ var ji = await tryJikan(parsed); if(ji) return ji; }
+  if(hints.book){ var ol = await tryOpenLibrary(parsed); if(ol) return ol; }
+  if(hints.tv){ var tv = await tryTVMaze(parsed); if(tv) return tv; }
+  if(hints.place){ var nm = await tryNominatim(parsed); if(nm) return nm; }
+  if(/pokemon|pokedex/.test(normalize(rawQuery)) || (parsed.entity && parsed.entity.indexOf(' ')===-1 && parsed.type==='general')){
+    var pk = await tryPokeAPI(parsed); if(pk) return pk;
+  }
+
+  /* 4) Geral: Wikipedia com título correspondente (PT, depois EN), por variante */
+  var lastWiki = null;
+  for(var i=0;i<variants.length;i++){
+    var langsG = ['pt','en'];
+    for(var li=0; li<langsG.length; li++){
+      var cands = await searchWikipediaCandidates(langsG[li], variants[i]);
+      if(cands.length && !lastWiki) lastWiki = cands[0];
+      var best = pickBestCandidate(cands, parsed.entity);
+      if(best && best.extract && best.extract.trim().length >= 60){
+        return { title: best.title, text: best.text, url: best.url, label: best.label, wikibase_item: best.wikibase_item };
+      }
+    }
+    var ddg = await searchDuckDuckGo(variants[i]);
+    if(ddg){
+      /* se a pergunta era de idade e o snippet do DDG tem a data, calcula na hora */
+      if(parsed.isAge){ var pbD = parseBirthFromText(ddg.text); if(pbD) return { title: parsed.entity, direct: true, url: ddg.url, label: ddg.label, text: '**'+parsed.entity+' tem '+calcAgeYears(pbD,null)+' anos** (nasceu em '+fmtWDDate(pbD)+').\n\n'+ddg.text }; }
+      return ddg;
+    }
+  }
+  /* 5) Especializadas sem pista explícita: tenta todas rapidamente antes de desistir */
+  if(!hints.anime){ var ji2 = await tryJikan(parsed); if(ji2 && /anime|manga/.test(normalize(ji2.title+' '+ji2.text))) return ji2; }
+  if(!hints.book){ var ol2 = await tryOpenLibrary(parsed); if(ol2) return ol2; }
+  if(!hints.tv){ var tv2 = await tryTVMaze(parsed); if(tv2) return tv2; }
+  if(!hints.place && parsed.type==='general'){ /* lugar só com pista, pra não responder endereço errado */ }
+
+  /* 6) Wikidata direto (descrição + nascimento) */
+  var wdAns = await wikidataDirectAnswer(parsed.entity, variants);
+  if(wdAns) return wdAns;
+
+  /* 7) Último recurso: leitura da página pública via r.jina.ai */
+  var jina = await tryJinaReader(parsed, lastWiki);
+  if(jina) return jina;
+
+  /* 8) Se sobrou qualquer resumo da Wikipedia, devolve ele em vez de desistir */
+  if(lastWiki && lastWiki.extract && lastWiki.extract.trim().length >= 60){
+    return { title: lastWiki.title, text: lastWiki.text, url: lastWiki.url, label: lastWiki.label };
+  }
+  return null;
+}
+
+/* ================= ENVIO ================= */
+var isSending = false;
+async function sendQuestion(text){
+  var q = (text||'').trim();
+  if(!q || isSending) return;
+  if(state.credits <= 0){ renderCredits(); scrollBottom(); return; }
+
+  /* Desconta 1 crédito e, se caiu do saldo cheio, inicia o relógio de recarga */
+  var wasFull = state.credits >= MAX_CREDITS;
+  state.credits -= 1;
+  if(wasFull && !state.nextRecharge) state.nextRecharge = Date.now() + RECHARGE_MS;
+  saveState(); renderCredits();
+
+  addMsg('user', q);
+  inputEl.value=''; autoResize();
+
+  var local = localAnswer(q);
+  if(local){
+    var tid1 = showTyping('');
+    isSending = true; renderCredits();
+    setTimeout(function(){ hideTyping(tid1); isSending = false; addMsg('ai', local); renderCredits(); }, 550);
+    return;
+  }
+
+  isSending = true; renderCredits();
+  var tid2 = showTyping('🔎 Buscando na web — Wikipedia, Wikidata, países, livros, séries, anime, Pokémon, mapas…');
+  try{
+    var found = await webAnswer(q);
+    hideTyping(tid2);
+    if(found){
+      if(found.direct){
+        addMsg('ai', found.text, {label: found.label, url: found.url});
+      } else {
+        addMsg('ai', '**'+found.title+'**\n\n'+found.text, {label: found.label, url: found.url});
+      }
+    } else {
+      addMsg('ai','🤔 **Não encontrei uma resposta confiável para isso agora.**\n\nTentei de tudo: extraí o nome/tema, busquei com e sem acentos, em português e inglês, no **Wikidata, Wikipedia, DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI, OpenStreetMap** e até lendo a página direto — e não achei um resultado bom o bastante. Prefiro ser honesta a inventar.\n\n**Tenta assim:**\n• Usa o nome completo da pessoa, lugar ou tema (ex.: "Quantos anos tem a Mia Khalifa?")\n• Reformula com outras palavras\n• Ou testa um dos exemplos no topo da página\n\nVocê tem **'+state.credits+' créditos** restantes.');
+    }
+  }catch(e){
+    hideTyping(tid2);
+    addMsg('ai','⚠️ **Não consegui buscar na web agora.**\n\nPode ser sua conexão ou as fontes estarem fora do ar no momento. Tenta de novo em alguns segundos — ou pergunta algo de matemática, data/hora, bolo de cenoura, dicas de estudo, Instagram ou GTA 6, que eu respondo na hora, sem internet.');
+  }
+  isSending = false;
+  renderCredits();
+  if(state.credits===0){ setTimeout(scrollBottom,100); }
+}
+
+function autoResize(){ inputEl.style.height='auto'; inputEl.style.height=Math.min(inputEl.scrollHeight,110)+'px'; }
+inputEl.addEventListener('input', autoResize);
+inputEl.addEventListener('keydown', function(e){
+  if(e.key==='Enter' && !e.shiftKey){ e.preventDefault(); sendQuestion(inputEl.value); }
+});
+sendBtn.addEventListener('click', function(){ sendQuestion(inputEl.value); });
+document.getElementById('chips').addEventListener('click', function(e){
+  var b = e.target.closest('[data-q]'); if(!b) return; sendQuestion(b.getAttribute('data-q'));
+});
+document.getElementById('clearBtn').addEventListener('click', function(){
+  chatEl.innerHTML='';
+  addMsg('ai','Conversa limpa! 🧹\n\nPode perguntar de novo — qualquer tema: idade de famoso, capitais, ciência, receitas, estudos, jogos... Você tem **'+state.credits+' créditos** restantes.');
+});
+
+/* Boas-vindas */
+addMsg('ai','Olá! Eu sou a **Minha IA** ✦ — sua assistente pessoal pública.\n\nPergunte **qualquer coisa, até dúvida boba**: "quantos anos tem a Mia Khalifa?", "qual a capital da Austrália?", "quem é o presidente do Brasil?", "qual a altura do Neymar?", livros, séries, anime, Pokémon, lugares, ciência e muito mais. O que eu não souber de cabeça, **busco em qualquer canto público — Wikipedia PT/EN, Wikidata, DuckDuckGo, REST Countries, Open Library, TVMaze, Jikan, PokéAPI e OpenStreetMap — calculo a idade pela data de nascimento e mostro a fonte**.\n\nVocê tem **100 créditos** — cada pergunta custa 1. Se o saldo cair, ele volta sozinho: **+50 a cada 1 hora** até completar 100. Toque em um exemplo acima ou digite sua pergunta 👇');
+renderCredits();
+</script>
+
+<script>
+/* ================= ABAS ================= */
+(function(){
+  var footer = document.getElementById('chatFooter');
+  var mainEl = document.getElementById('mainScroll');
+  document.querySelector('.tabbar-inner').addEventListener('click', function(e){
+    var b = e.target.closest('[data-tab]'); if(!b) return;
+    var tab = b.getAttribute('data-tab');
+    document.querySelectorAll('.tab-btn').forEach(function(x){ x.classList.toggle('active', x===b); });
+    ['chat','jogos','enquetes','videos'].forEach(function(t){
+      var p = document.getElementById('panel-'+t);
+      if(p) p.classList.toggle('active', t===tab);
+    });
+    footer.style.display = (tab==='chat') ? '' : 'none';
+    mainEl.scrollTop = 0;
+    if(tab==='videos' && window.__vidDrawIdle) window.__vidDrawIdle();
+  });
+})();
+
+/* ================= JOGOS — QUIZ ================= */
+var QUIZ_BANK = {
+  geral: [
+    {q:'Quantos dias tem um ano bissexto?', o:['365','366','364','367'], a:1},
+    {q:'Qual é o maior planeta do Sistema Solar?', o:['Marte','Saturno','Júpiter','Netuno'], a:2},
+    {q:'Quantos lados tem um hexágono?', o:['5','6','7','8'], a:1},
+    {q:'Qual é o elemento químico de símbolo "O"?', o:['Ouro','Oxigênio','Ósmio','Prata'], a:1},
+    {q:'Em que continente fica o Egito?', o:['Ásia','Europa','África','Oceania'], a:2},
+    {q:'Quantos minutos tem 2 horas e meia?', o:['120','140','150','160'], a:2},
+    {q:'Qual animal é conhecido como o melhor amigo do homem?', o:['Gato','Cavalo','Cachorro','Papagaio'], a:2},
+    {q:'Qual é a cor da mistura de azul com amarelo?', o:['Roxo','Verde','Laranja','Marrom'], a:1},
+    {q:'Quantos estados tem o Brasil (com o DF)?', o:['26 estados + DF','25','27 estados','24 + DF'], a:0},
+    {q:'Qual é o maior oceano do planeta?', o:['Atlântico','Índico','Ártico','Pacífico'], a:3},
+    {q:'Quem pintou a Mona Lisa?', o:['Van Gogh','Leonardo da Vinci','Picasso','Michelangelo'], a:1},
+    {q:'Qual é o metal líquido em temperatura ambiente?', o:['Ferro','Mercúrio','Chumbo','Estanho'], a:1}
+  ],
+  geografia: [
+    {q:'Qual é a capital da Austrália?', o:['Sydney','Melbourne','Camberra','Perth'], a:2},
+    {q:'Qual é a capital do Japão?', o:['Pequim','Seul','Tóquio','Bangkok'], a:2},
+    {q:'Qual é o maior país do mundo em área?', o:['China','Canadá','Rússia','EUA'], a:2},
+    {q:'Qual rio é famoso por passar pelo Egito?', o:['Amazonas','Nilo','Danúbio','Mississipi'], a:1},
+    {q:'Qual é a capital da Argentina?', o:['Santiago','Lima','Buenos Aires','Montevidéu'], a:2},
+    {q:'Em que país fica a Torre Eiffel?', o:['Itália','França','Espanha','Bélgica'], a:1},
+    {q:'Qual é a moeda do Japão?', o:['Yuan','Won','Iene','Dólar'], a:2},
+    {q:'Qual deserto é o maior do mundo (quente)?', o:['Saara','Gobi','Atacama','Kalahari'], a:0},
+    {q:'Qual é a capital do Canadá?', o:['Toronto','Ottawa','Vancouver','Montreal'], a:1},
+    {q:'O Monte Everest fica em qual cordilheira?', o:['Andes','Alpes','Himalaia','Atlas'], a:2},
+    {q:'Qual país tem a maior população do mundo?', o:['China','Índia','EUA','Indonésia'], a:1},
+    {q:'Qual é o menor continente?', o:['Europa','Oceania','Antártida','África'], a:1}
+  ],
+  ciencia: [
+    {q:'O que é fotossíntese?', o:['Respiração dos animais','Produção de alimento pelas plantas usando luz','Queda das folhas','Polinização'], a:1},
+    {q:'Qual é a fórmula química da água?', o:['CO₂','O₂','H₂O','NaCl'], a:2},
+    {q:'Quantos ossos tem um adulto (aprox.)?', o:['106','206','306','406'], a:1},
+    {q:'Qual é o planeta mais próximo do Sol?', o:['Vênus','Terra','Mercúrio','Marte'], a:2},
+    {q:'Qual gás as plantas absorvem do ar?', o:['Oxigênio','Nitrogênio','Gás carbônico','Hidrogênio'], a:2},
+    {q:'A velocidade da luz é de aproximadamente…', o:['300 km/s','3.000 km/s','300 mil km/s','30 mil km/s'], a:2},
+    {q:'Qual órgão bombeia o sangue no corpo?', o:['Fígado','Pulmão','Coração','Rim'], a:2},
+    {q:'Qual é o maior órgão do corpo humano?', o:['Fígado','Pele','Intestino','Cérebro'], a:1},
+    {q:'Quantos planetas tem o Sistema Solar?', o:['7','8','9','10'], a:1},
+    {q:'O que mede um termômetro?', o:['Pressão','Temperatura','Umidade','Velocidade'], a:1},
+    {q:'Qual partícula é chamada de "partícula de Deus"?', o:['Elétron','Bóson de Higgs','Nêutron','Fóton'], a:1},
+    {q:'Qual força nos mantém presos ao chão?', o:['Magnetismo','Atrito','Gravidade','Inércia'], a:2}
+  ],
+  esporte: [
+    {q:'Quantos jogadores de um time de futebol ficam em campo?', o:['9','10','11','12'], a:2},
+    {q:'De quantos em quantos anos acontece a Copa do Mundo?', o:['2','3','4','5'], a:2},
+    {q:'Qual país ganhou mais Copas do Mundo de futebol?', o:['Alemanha','Argentina','Itália','Brasil'], a:3},
+    {q:'Quantos anéis tem o símbolo das Olimpíadas?', o:['4','5','6','7'], a:1},
+    {q:'Em que esporte se usa a expressão "xeque-mate"?', o:['Damas','Xadrez','Gamão','Pôquer'], a:1},
+    {q:'Qual é a distância oficial de uma maratona (aprox.)?', o:['32 km','37 km','42 km','50 km'], a:2},
+    {q:'Quantos sets tem no máximo uma partida de vôlei?', o:['3','4','5','7'], a:2},
+    {q:'Qual tenista brasileiro é chamado de Guga?', o:['Gustavo Kuerten','Fernando Meligeni','Thomaz Bellucci','Bruno Soares'], a:0},
+    {q:'No basquete, uma cesta de lance livre vale quantos pontos?', o:['1','2','3','4'], a:0},
+    {q:'Qual país sediou as Olimpíadas de 2016?', o:['China','Inglaterra','Brasil','Japão'], a:2},
+    {q:'Quantos minutos dura um jogo de futebol (tempo normal)?', o:['80','90','100','120'], a:1},
+    {q:'Qual esporte é conhecido como "nobre arte"?', o:['Judô','Boxe','Esgrima','Karatê'], a:1}
+  ],
+  cultura: [
+    {q:'Quem escreveu "Dom Casmurro"?', o:['Jorge Amado','Machado de Assis','Clarice Lispector','Guimarães Rosa'], a:1},
+    {q:'Qual série mostra a família Stark e dragões?', o:['Breaking Bad','Game of Thrones','Stranger Things','The Witcher'], a:1},
+    {q:'Qual anime tem o personagem Goku?', o:['Naruto','One Piece','Dragon Ball','Bleach'], a:2},
+    {q:'Quem é o super-herói alter ego de Bruce Wayne?', o:['Superman','Homem-Aranha','Batman','Flash'], a:2},
+    {q:'Qual filme tem o navio Titanic como tema?', o:['Avatar','Titanic','Poseidon','Pearl Harbor'], a:1},
+    {q:'Qual banda cantou "Hey Jude"?', o:['Queen','The Beatles','Pink Floyd','Led Zeppelin'], a:1},
+    {q:'Qual Pokémon é o mascote da franquia?', o:['Charmander','Eevee','Pikachu','Squirtle'], a:2},
+    {q:'Quem escreveu "Harry Potter"?', o:['J.R.R. Tolkien','J.K. Rowling','C.S. Lewis','Suzanne Collins'], a:1},
+    {q:'Qual jogo se passa em Vice City na nova geração?', o:['GTA V','GTA 6','Red Dead 2','Watch Dogs'], a:1},
+    {q:'Qual instrumento tem 88 teclas?', o:['Órgão','Piano','Acordeão','Cravo'], a:1},
+    {q:'Qual é o nome do cowboy de Toy Story?', o:['Buzz','Woody','Jessie','Rex'], a:1},
+    {q:'Qual cantora é conhecida como "Rainha do Pop"?', o:['Beyoncé','Madonna','Lady Gaga','Ariana Grande'], a:1}
+  ]
+};
+(function(){
+  var themeSel = document.getElementById('quizTheme');
+  var area = document.getElementById('quizArea');
+  var scoreEl = document.getElementById('quizScore'), progEl = document.getElementById('quizProg'), barEl = document.getElementById('quizBar'), bestEl = document.getElementById('quizBest');
+  var startBtn = document.getElementById('quizStart'), nextBtn = document.getElementById('quizNext');
+  var best = 0; try{ best = parseInt(localStorage.getItem('minhaIA_quizBest')||'0',10)||0; }catch(e){}
+  bestEl.textContent = best;
+  var round = [], idx = 0, score = 0, answered = false;
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+  function renderQ(){
+    answered = false; nextBtn.style.display='none';
+    var item = round[idx];
+    progEl.textContent = (idx+1)+' de '+round.length;
+    barEl.style.width = Math.round((idx/round.length)*100)+'%';
+    scoreEl.textContent = score;
+    var html = '<div class="quiz-q">'+(idx+1)+'. '+item.q+'</div><div class="quiz-opts">';
+    item.o.forEach(function(op,i){ html += '<button class="quiz-opt" data-opt="'+i+'">'+String.fromCharCode(65+i)+') '+op+'</button>'; });
+    html += '</div><p class="sub" id="quizFeed" style="margin-top:10px"></p>';
+    area.innerHTML = html;
+  }
+  area.addEventListener('click', function(e){
+    var b = e.target.closest('[data-opt]'); if(!b || answered) return;
+    answered = true;
+    var item = round[idx]; var chosen = parseInt(b.getAttribute('data-opt'),10);
+    area.querySelectorAll('.quiz-opt').forEach(function(x){
+      x.disabled = true;
+      var xi = parseInt(x.getAttribute('data-opt'),10);
+      if(xi===item.a) x.classList.add('correct');
+      else if(xi===chosen) x.classList.add('wrong');
+    });
+    var feed = document.getElementById('quizFeed');
+    if(chosen===item.a){ score += 10; feed.textContent = '✅ Acertou! +10 pontos.'; }
+    else { feed.textContent = '❌ Não foi dessa vez. A resposta certa está em verde.'; }
+    scoreEl.textContent = score;
+    barEl.style.width = Math.round(((idx+1)/round.length)*100)+'%';
+    if(idx < round.length-1){ nextBtn.style.display=''; nextBtn.textContent='Próxima →'; }
+    else { nextBtn.style.display=''; nextBtn.textContent='Ver resultado 🏁'; }
+  });
+  nextBtn.addEventListener('click', function(){
+    if(idx < round.length-1){ idx++; renderQ(); return; }
+    if(score > best){ best = score; bestEl.textContent = best; try{ localStorage.setItem('minhaIA_quizBest', String(best)); }catch(e){} }
+    var msg = score>=90 ? '🏆 Perfeito, quase gabaritou!' : score>=60 ? '🎉 Muito bem!' : score>=30 ? '👍 Bom começo — tenta de novo pra subir o placar.' : '💪 Continua tentando, o recorde te espera.';
+    area.innerHTML = '<div class="quiz-q">Fim da rodada!</div><p class="sub">Você fez <strong style="color:var(--accent2)">'+score+' pontos</strong> em '+round.length+' perguntas. '+msg+'</p>';
+    progEl.textContent = '–'; nextBtn.style.display='none'; startBtn.textContent='🔁 Jogar de novo';
+  });
+  startBtn.addEventListener('click', function(){
+    var bank = QUIZ_BANK[themeSel.value] || QUIZ_BANK.geral;
+    round = shuffle(bank.slice()).slice(0,10); idx = 0; score = 0;
+    startBtn.textContent='🔁 Recomeçar';
+    renderQ();
+  });
+})();
+
+/* ================= JOGOS — MEMÓRIA ================= */
+(function(){
+  var grid = document.getElementById('memGrid');
+  var pairsEl = document.getElementById('memPairs'), movesEl = document.getElementById('memMoves'), timeEl = document.getElementById('memTime'), msgEl = document.getElementById('memMsg');
+  var EMOJIS = ['🚀','🎮','🍕','🐶','🌈','⚽','🎸','🍩'];
+  var first = null, lock = false, found = 0, moves = 0, seconds = 0, timer = null, started = false;
+  function fmtT(s){ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+  function startTimer(){ if(timer) return; timer = setInterval(function(){ seconds++; timeEl.textContent = fmtT(seconds); }, 1000); }
+  function build(){
+    if(timer){ clearInterval(timer); timer = null; }
+    first = null; lock = false; found = 0; moves = 0; seconds = 0; started = false;
+    pairsEl.textContent = '0/8'; movesEl.textContent = '0'; timeEl.textContent = '0:00';
+    msgEl.textContent = 'Vira duas cartas e ache os 8 pares iguais.';
+    var cards = EMOJIS.concat(EMOJIS);
+    for(var i=cards.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=cards[i]; cards[i]=cards[j]; cards[j]=t; }
+    grid.innerHTML = '';
+    cards.forEach(function(em){
+      var d = document.createElement('button');
+      d.className = 'mem-card'; d.textContent = em; d.setAttribute('data-emoji', em); d.setAttribute('aria-label','Carta virada');
+      grid.appendChild(d);
+    });
+  }
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.mem-card'); if(!card || lock) return;
+    if(card.classList.contains('open') || card.classList.contains('done')) return;
+    if(!started){ started = true; startTimer(); }
+    card.classList.add('open');
+    if(!first){ first = card; return; }
+    moves++; movesEl.textContent = moves;
+    if(first.getAttribute('data-emoji') === card.getAttribute('data-emoji')){
+      first.classList.add('done'); card.classList.add('done'); first = null;
+      found++; pairsEl.textContent = found+'/8';
+      if(found===8){ if(timer){ clearInterval(timer); timer=null; } msgEl.textContent = '🎉 Você achou todos os pares em '+moves+' jogadas e '+fmtT(seconds)+'! Toca em embaralhar pra jogar de novo.'; }
+      else msgEl.textContent = '✅ Par encontrado! Faltam '+(8-found)+'.';
+    } else {
+      lock = true; var f = first; first = null;
+      setTimeout(function(){ f.classList.remove('open'); card.classList.remove('open'); lock = false; }, 650);
+    }
+  });
+  document.getElementById('memRestart').addEventListener('click', build);
+  document.getElementById('gameSeg').addEventListener('click', function(e){
+    var b = e.target.closest('[data-game]'); if(!b) return;
+    document.querySelectorAll('#gameSeg button').forEach(function(x){ x.classList.toggle('active', x===b); });
+    var g = b.getAttribute('data-game');
+    document.getElementById('game-quiz').style.display = g==='quiz' ? '' : 'none';
+    document.getElementById('game-memoria').style.display = g==='memoria' ? '' : 'none';
+  });
+  build();
+})();
+
+/* ================= ENQUETES ================= */
+(function(){
+  var LS_POLLS = 'minhaIA_polls_v1';
+  function loadPolls(){ try{ return JSON.parse(localStorage.getItem(LS_POLLS)||'{}'); }catch(e){ return {}; } }
+  function savePolls(p){ try{ localStorage.setItem(LS_POLLS, JSON.stringify(p)); }catch(e){} }
+  function pollId(q, opts){ var s = q+'|'+opts.join('|'); var h = 0; for(var i=0;i<s.length;i++){ h = ((h<<5)-h + s.charCodeAt(i))|0; } return 'p'+Math.abs(h).toString(36); }
+  function encodePoll(q, opts){
+    var json = JSON.stringify({q:q, o:opts});
+    var bytes = new TextEncoder().encode(json);
+    var bin = ''; bytes.forEach(function(b){ bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  }
+  function decodePoll(code){
+    try{
+      var b64 = String(code||'').trim().replace(/-/g,'+').replace(/_/g,'/');
+      while(b64.length % 4) b64 += '=';
+      var bin = atob(b64); var bytes = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+      var obj = JSON.parse(new TextDecoder().decode(bytes));
+      if(!obj || !obj.q || !Array.isArray(obj.o) || obj.o.length<2) return null;
+      return { q: String(obj.q), opts: obj.o.map(String) };
+    }catch(e){ return null; }
+  }
+  var currentId = null;
+  var viewCard = document.getElementById('pollViewCard');
+  var viewQ = document.getElementById('pollViewQ'), viewBody = document.getElementById('pollViewBody'), viewHint = document.getElementById('pollViewHint');
+  var shareInput = document.getElementById('pollShareCode');
+  var listEl = document.getElementById('pollList');
+
+  function ensurePoll(q, opts){
+    var polls = loadPolls(); var id = pollId(q, opts);
+    if(!polls[id]){ polls[id] = { q:q, opts:opts, votes: opts.map(function(){ return 0; }), myVote: -1 }; savePolls(polls); }
+    return id;
+  }
+  function renderList(){
+    var polls = loadPolls(); var ids = Object.keys(polls);
+    if(!ids.length){ listEl.innerHTML = '<p class="sub" style="margin:0">Nenhuma enquete ainda. Cria a primeira aqui em cima 👆</p>'; return; }
+    listEl.innerHTML = '';
+    ids.forEach(function(id){
+      var p = polls[id]; var total = p.votes.reduce(function(a,b){ return a+b; },0);
+      var d = document.createElement('div'); d.className='poll-item';
+      d.innerHTML = '<strong></strong><span></span>';
+      d.querySelector('strong').textContent = p.q;
+      d.querySelector('span').textContent = total+' voto(s) • '+p.opts.length+' opções — tocar pra abrir';
+      d.addEventListener('click', function(){ openPoll(id); });
+      listEl.appendChild(d);
+    });
+  }
+  function renderView(){
+    if(!currentId) return;
+    var polls = loadPolls(); var p = polls[currentId]; if(!p) return;
+    viewCard.style.display = '';
+    viewQ.textContent = p.q;
+    shareInput.value = encodePoll(p.q, p.opts);
+    var total = p.votes.reduce(function(a,b){ return a+b; },0);
+    var voted = p.myVote >= 0;
+    viewHint.textContent = voted ? 'Você já votou. Resultado com '+total+' voto(s) neste navegador:' : 'Toque numa opção pra votar. Seu voto fica salvo neste navegador.';
+    viewBody.innerHTML = '';
+    if(!voted){
+      p.opts.forEach(function(op,i){
+        var b = document.createElement('button'); b.className='poll-vote'; b.textContent = op;
+        b.addEventListener('click', function(){
+          var pp = loadPolls(); if(!pp[currentId]) return;
+          pp[currentId].votes[i]++; pp[currentId].myVote = i; savePolls(pp); renderView(); renderList();
+        });
+        viewBody.appendChild(b);
+      });
+    } else {
+      p.opts.forEach(function(op,i){
+        var pct = total ? Math.round(p.votes[i]/total*100) : 0;
+        var wrap = document.createElement('div'); wrap.className='poll-bar-wrap';
+        wrap.innerHTML = '<div class="poll-bar-head"><span></span><span></span></div><div class="poll-bar"><i style="width:'+pct+'%"></i></div>';
+        wrap.querySelectorAll('span')[0].textContent = op + (i===p.myVote ? ' ✓ seu voto' : '');
+        wrap.querySelectorAll('span')[1].textContent = p.votes[i]+' voto(s) • '+pct+'%';
+        viewBody.appendChild(wrap);
+      });
+    }
+  }
+  function openPoll(id){ currentId = id; renderView(); viewCard.scrollIntoView({behavior:'smooth', block:'start'}); }
+
+  var optsForm = document.getElementById('pollOptsForm');
+  document.getElementById('pollAddOpt').addEventListener('click', function(){
+    if(optsForm.children.length >= 6) return;
+    var row = document.createElement('div'); row.className='poll-opt-row';
+    row.innerHTML = '<input type="text" maxlength="60" placeholder="Nova opção"/><button class="btn" data-del-opt aria-label="Remover opção">✕</button>';
+    optsForm.appendChild(row);
+  });
+  optsForm.addEventListener('click', function(e){
+    var b = e.target.closest('[data-del-opt]'); if(!b) return;
+    if(optsForm.children.length <= 2) return;
+    b.parentElement.remove();
+  });
+  var formMsg = document.getElementById('pollFormMsg');
+  document.getElementById('pollCreate').addEventListener('click', function(){
+    var q = document.getElementById('pollQuestion').value.trim();
+    var opts = [];
+    optsForm.querySelectorAll('input').forEach(function(inp){ var v = inp.value.trim(); if(v) opts.push(v); });
+    if(!q){ formMsg.textContent = 'Escreve a pergunta da enquete.'; return; }
+    if(opts.length < 2){ formMsg.textContent = 'Preenche pelo menos 2 opções.'; return; }
+    formMsg.textContent = '';
+    var id = ensurePoll(q, opts);
+    renderList(); openPoll(id);
+  });
+  document.getElementById('pollImportBtn').addEventListener('click', function(){
+    var code = document.getElementById('pollImportCode').value;
+    var dec = decodePoll(code);
+    if(!dec){ formMsg.textContent = 'Código inválido. Confere e tenta de novo.'; return; }
+    formMsg.textContent = '';
+    var id = ensurePoll(dec.q, dec.opts);
+    renderList(); openPoll(id);
+  });
+  document.getElementById('pollCopyBtn').addEventListener('click', function(){
+    shareInput.select(); shareInput.setSelectionRange(0, 99999);
+    var done = function(){ var b = document.getElementById('pollCopyBtn'); b.textContent='✅ Copiado!'; setTimeout(function(){ b.textContent='📋 Copiar código'; }, 1800); };
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(shareInput.value).then(done).catch(function(){ try{ document.execCommand('copy'); }catch(e){} done(); }); }
+    else { try{ document.execCommand('copy'); }catch(e){} done(); }
+  });
+  document.getElementById('pollChangeVote').addEventListener('click', function(){
+    if(!currentId) return;
+    var polls = loadPolls(); var p = polls[currentId]; if(!p || p.myVote<0) return;
+    p.votes[p.myVote] = Math.max(0, p.votes[p.myVote]-1); p.myVote = -1; savePolls(polls); renderView(); renderList();
+  });
+  /* Enquete compartilhada aberta pelo endereço (#poll=CODIGO ou ?poll=CODIGO) */
+  (function(){
+    var code = null;
+    try{
+      var h = String(location.hash||''); var m = h.match(/poll=([A-Za-z0-9\-_]+)/); if(m) code = m[1];
+      if(!code){ var s = String(location.search||''); var m2 = s.match(/poll=([A-Za-z0-9\-_]+)/); if(m2) code = m2[1]; }
+    }catch(e){}
+    if(code){ var dec = decodePoll(code); if(dec){ var id = ensurePoll(dec.q, dec.opts); currentId = id; renderView(); } }
+  })();
+  renderList(); renderView();
+})();
+
+/* ================= VÍDEOS — ANIMAÇÃO EM CANVAS 9:16 ================= */
+(function(){
+  var canvas = document.getElementById('vidCanvas');
+  var ctx = canvas.getContext('2d');
+  var W = canvas.width, H = canvas.height;
+  var titleEl = document.getElementById('vidTitle'), scenesEl = document.getElementById('vidScenes'), themeEl = document.getElementById('vidTheme'), durEl = document.getElementById('vidDur'), durLabel = document.getElementById('vidDurLabel');
+  var statusEl = document.getElementById('vidStatus'), dlEl = document.getElementById('vidDownload');
+  var THEMES = {
+    violeta: ['#2B1B5E','#7C6CF0','#2DD4BF'],
+    oceano: ['#062A4A','#0E7CC4','#39D0D8'],
+    sunset: ['#3B1145','#E8503A','#F5A623'],
+    neon: ['#03130B','#0FA968','#B6FF3C']
+  };
+  var particles = [];
+  for(var i=0;i<46;i++) particles.push({ x: Math.random()*W, y: Math.random()*H, r: 1+Math.random()*3, s: .2+Math.random()*.7, o: .15+Math.random()*.5 });
+  var playing = false, startAt = 0, rafId = null, recording = false;
+  function getScenes(){
+    var lines = scenesEl.value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean).slice(0,6);
+    return lines.length ? lines : ['Sua cena aparece aqui'];
+  }
+  function wrapText(text, maxW, font){
+    ctx.font = font;
+    var words = String(text).split(' '), lines = [], cur = '';
+    words.forEach(function(w){ var test = cur ? cur+' '+w : w; if(ctx.measureText(test).width > maxW && cur){ lines.push(cur); cur = w; } else cur = test; });
+    if(cur) lines.push(cur);
+    return lines.slice(0,6);
+  }
+  function drawFrame(elapsed){
+    var theme = THEMES[themeEl.value] || THEMES.violeta;
+    var perScene = parseInt(durEl.value,10) * 1000;
+    var scenes = getScenes();
+    var total = perScene * (scenes.length + 1); /* cena 0 = capa com título */
+    var t = elapsed % total;
+    var sceneIdx = Math.floor(t / perScene);
+    var local = (t - sceneIdx * perScene) / perScene; /* 0..1 dentro da cena */
+    var fadeIn = Math.min(1, local / .18), fadeOut = Math.min(1, (1-local) / .15);
+    var alpha = Math.max(0, Math.min(fadeIn, fadeOut));
+    var shift = (1 - fadeIn) * 26;
+    var grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, theme[0]); grad.addColorStop(.55, theme[1]); grad.addColorStop(1, theme[2]);
+    ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+    /* brilho diagonal animado */
+    var gx = ((elapsed/22) % (W*1.6)) - W*.3;
+    var rg = ctx.createRadialGradient(gx, H*.28, 10, gx, H*.28, 340);
+    rg.addColorStop(0,'rgba(255,255,255,.28)'); rg.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0,0,W,H);
+    /* partículas subindo */
+    ctx.fillStyle = '#fff';
+    particles.forEach(function(p){
+      var y = (p.y - elapsed * p.s * .06) % H; if(y < 0) y += H;
+      ctx.globalAlpha = p.o; ctx.beginPath(); ctx.arc(p.x, y, p.r, 0, Math.PI*2); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    ctx.textAlign = 'center';
+    if(sceneIdx === 0){
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.font = '700 25px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('✦ APRESENTA', W/2, H*.30 + shift);
+      var titleLines = wrapText(titleEl.value.trim() || 'Meu vídeo', W-90, '800 54px "Plus Jakarta Sans", sans-serif');
+      ctx.fillStyle = '#fff'; ctx.font = '800 54px "Plus Jakarta Sans", sans-serif';
+      titleLines.forEach(function(ln, li){ ctx.fillText(ln, W/2, H*.42 + li*62 + shift); });
+      ctx.globalAlpha = alpha * .9;
+      ctx.font = '600 24px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.92)';
+      ctx.fillText(scenes.length + (scenes.length===1 ? ' cena' : ' cenas') + ' • vídeo animado', W/2, H*.42 + titleLines.length*62 + 44 + shift);
+    } else {
+      var text = scenes[sceneIdx-1];
+      ctx.globalAlpha = alpha * .85;
+      ctx.fillStyle = '#fff'; ctx.font = '700 23px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('CENA ' + sceneIdx + ' DE ' + scenes.length, W/2, 92);
+      ctx.globalAlpha = alpha;
+      var lines = wrapText(text, W-80, '800 47px "Plus Jakarta Sans", sans-serif');
+      ctx.font = '800 47px "Plus Jakarta Sans", sans-serif'; ctx.fillStyle = '#fff';
+      var startY = H/2 - (lines.length-1)*30 + shift;
+      lines.forEach(function(ln, li){ ctx.fillText(ln, W/2, startY + li*60); });
+      ctx.globalAlpha = alpha * .9;
+      ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      var ttl = wrapText(titleEl.value.trim() || '', W-110, '600 22px "Plus Jakarta Sans", sans-serif');
+      if(ttl.length) ctx.fillText(ttl[0], W/2, H-118);
+    }
+    ctx.globalAlpha = 1;
+    /* barra de progresso */
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.fillRect(36, H-64, W-72, 9);
+    ctx.fillStyle = '#fff'; ctx.fillRect(36, H-64, (W-72) * (t/total), 9);
+  }
+  function loop(now){
+    if(!playing) return;
+    drawFrame(now - startAt);
+    rafId = requestAnimationFrame(loop);
+  }
+  window.__vidDrawIdle = function(){ if(!playing && !recording) drawFrame(900); };
+  durEl.addEventListener('input', function(){ durLabel.textContent = durEl.value+'s'; window.__vidDrawIdle(); });
+  [titleEl, scenesEl, themeEl].forEach(function(el){ el.addEventListener('input', window.__vidDrawIdle); el.addEventListener('change', window.__vidDrawIdle); });
+  document.getElementById('vidPlay').addEventListener('click', function(){
+    if(playing) return;
+    playing = true; startAt = performance.now();
+    rafId = requestAnimationFrame(loop);
+    statusEl.textContent = '▶ Prévia rodando…';
+  });
+  document.getElementById('vidPause').addEventListener('click', function(){
+    playing = false; if(rafId) cancelAnimationFrame(rafId);
+    statusEl.textContent = '⏸ Prévia pausada.';
+  });
+  document.getElementById('vidRecord').addEventListener('click', function(){
+    if(recording) return;
+    if(!canvas.captureStream || typeof MediaRecorder === 'undefined'){
+      statusEl.textContent = '⚠️ Este navegador não suporta gravar o canvas (MediaRecorder). A prévia funciona — tenta no Chrome, Edge ou Android pra baixar o WebM.';
+      return;
+    }
+    var scenes = getScenes();
+    var totalMs = parseInt(durEl.value,10) * 1000 * (scenes.length + 1);
+    var stream = canvas.captureStream(30);
+    var mime = '';
+    ['video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'].forEach(function(m){ if(!mime && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) mime = m; });
+    var rec;
+    try{ rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 3500000 } : { videoBitsPerSecond: 3500000 }); }
+    catch(e){ statusEl.textContent = '⚠️ Não consegui iniciar a gravação neste navegador. A prévia continua disponível.'; return; }
+    var chunks = [];
+    rec.ondataavailable = function(ev){ if(ev.data && ev.data.size) chunks.push(ev.data); };
+    rec.onstop = function(){
+      recording = false; playing = false;
+      var blob = new Blob(chunks, { type: 'video/webm' });
+      var url = URL.createObjectURL(blob);
+      dlEl.href = url; dlEl.style.display = '';
+      statusEl.textContent = '✅ Vídeo gerado (' + Math.max(1, Math.round(blob.size/1024)) + ' KB, WebM, 9:16). Toca em “Baixar vídeo” pra salvar. Lembrando: é animação gerada na página, não filmagem real.';
+    };
+    recording = true; dlEl.style.display = 'none';
+    statusEl.textContent = '⏺ Gravando a animação inteira (' + Math.round(totalMs/1000) + 's)… não troca de aba.';
+    playing = true; startAt = performance.now();
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(loop);
+    rec.start(250);
+    setTimeout(function(){ try{ rec.stop(); }catch(e){} }, totalMs + 120);
+  });
+  window.__vidDrawIdle();
+})();
+</script>
+</body>
+</html>
