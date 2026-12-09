@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <meta name="color-scheme" content="dark"/>
 <link rel="icon" href="data:,"/>
-<title>Minha IA — Assistente Pessoal Pública</title>
+<title>Lumi AI — Assistente Pessoal Pública</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -231,15 +231,25 @@ textarea:disabled{opacity:.5}
 #mascotBubble.show{opacity:1;transform:none}
 #mascotBtn{background:none;border:0;padding:0;cursor:pointer;min-height:0!important;min-width:0!important;width:110px;height:118px;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
 #mascotBtn:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;border-radius:18px}
-#mascotBtn svg{width:110px;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+#mascotBtn svg{width:110px;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35)) drop-shadow(0 4px 16px rgba(124,108,240,.32)) saturate(1.06)}
 .mascot-svg{animation:mascotFloat 3.6s ease-in-out infinite;transform-origin:50% 82%}
 @keyframes mascotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
 .m-body-g{transform-box:fill-box;transform-origin:50% 92%;animation:mascotBreath 3.6s ease-in-out infinite}
 @keyframes mascotBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.02,1.035)}}
-.m-body{fill:var(--mascot-main)}
-.m-belly{fill:rgba(255,255,255,.22)}
-.m-ear,.m-arm-shape,.m-foot{fill:var(--mascot-dark)}
-.m-ear-inner,.m-cheek{fill:#FF9EBB;opacity:.75}
+.m-body{fill:url(#lumiBodyGrad)}
+.m-belly{fill:url(#lumiBellyGrad)}
+.m-ear{fill:url(#lumiEarGrad)}
+.m-arm-shape,.m-foot{fill:var(--mascot-dark)}
+.m-ear-inner{fill:#FFB3C9;opacity:.92}
+.m-cheek{fill:url(#lumiCheekGrad);opacity:.95}
+.m-hood{fill:none;stroke:var(--mascot-light);stroke-width:11;stroke-linecap:round;opacity:.95}
+.m-tuft{fill:var(--mascot-light)}
+.m-fluff{fill:var(--mascot-light);opacity:.92}
+.m-sheen{fill:#fff;opacity:.34}
+.m-stitch{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.6;stroke-dasharray:4 5;stroke-linecap:round}
+.m-foot-pad{fill:#FFB3C9;opacity:.85}
+.m-nose{fill:#FF8FAB;opacity:.92}
+.m-brow{fill:none;stroke:#221C3F;stroke-width:2.6;stroke-linecap:round;opacity:.55}
 .m-eye{transform-box:fill-box;transform-origin:center;animation:mascotBlink 4.4s infinite}
 @keyframes mascotBlink{0%,91%,98%,100%{transform:scaleY(1)}94.5%{transform:scaleY(.08)}}
 .m-face{transition:transform .35s ease}
@@ -312,7 +322,7 @@ textarea:disabled{opacity:.5}
     <div class="brand">
       <div class="avatar">✦</div>
       <div>
-        <h1>Minha <span>IA</span></h1>
+        <h1>Lumi <span>AI</span></h1>
         <p>Pergunte qualquer coisa</p>
       </div>
     </div>
@@ -523,7 +533,7 @@ O jogo se passa no estado fictício de Leonida</textarea>
   <div class="wrap panel" id="panel-premium">
     <div class="tool-card">
       <h2>Premium</h2>
-      <p class="sub">Sem espera, sem limite de créditos. Criado pelo Ness.</p>
+      <p class="sub">Lumi AI Premium — sem espera, sem limite de créditos. Criado pelo Ness.</p>
       <div class="premium-compare">
         <div class="plan-box">
           <h3>Grátis</h3>
@@ -580,7 +590,28 @@ O jogo se passa no estado fictício de Leonida</textarea>
 <div id="mascotWrap" data-state="idle" data-tab="chat" data-style="violeta">
   <div id="mascotBubble" role="status" aria-live="polite"></div>
   <button id="mascotBtn" aria-label="Lumi, a mascote — tocar para ela reagir">
-    <svg class="mascot-svg" viewBox="0 0 200 210" role="img" aria-label="Lumi, mascote de pelúcia da Minha IA">
+    <svg class="mascot-svg" viewBox="0 0 200 210" role="img" aria-label="Lumi, mascote de pelúcia da Lumi AI">
+      <defs>
+        <radialGradient id="lumiBodyGrad" cx="35%" cy="26%" r="88%">
+          <stop offset="0%" style="stop-color:var(--mascot-light)"/>
+          <stop offset="52%" style="stop-color:var(--mascot-main)"/>
+          <stop offset="100%" style="stop-color:var(--mascot-dark)"/>
+        </radialGradient>
+        <radialGradient id="lumiBellyGrad" cx="50%" cy="36%" r="72%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".96"/>
+          <stop offset="68%" stop-color="#FFFFFF" stop-opacity=".58"/>
+          <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".26"/>
+        </radialGradient>
+        <radialGradient id="lumiCheekGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FF8FAB" stop-opacity=".95"/>
+          <stop offset="58%" stop-color="#FF9EBB" stop-opacity=".62"/>
+          <stop offset="100%" stop-color="#FF9EBB" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="lumiEarGrad" cx="38%" cy="32%" r="78%">
+          <stop offset="0%" style="stop-color:var(--mascot-light)"/>
+          <stop offset="100%" style="stop-color:var(--mascot-dark)"/>
+        </radialGradient>
+      </defs>
       <!-- brilhos de comemoração -->
       <g class="acc acc-sparkles" fill="#FFD94D">
         <path d="M28 62l3.2 7.4 7.4 3.2-7.4 3.2L28 83.2l-3.2-7.4-7.4-3.2 7.4-3.2z"/>
@@ -604,25 +635,41 @@ O jogo se passa no estado fictício de Leonida</textarea>
         <circle cx="117" cy="33" r="2.6" fill="#F472B6"/>
       </g>
       <g class="m-body-g">
-        <!-- orelhinhas de pelúcia -->
-        <circle class="m-ear" cx="56" cy="58" r="17"/>
-        <circle class="m-ear" cx="144" cy="58" r="17"/>
-        <circle class="m-ear-inner" cx="56" cy="58" r="8"/>
-        <circle class="m-ear-inner" cx="144" cy="58" r="8"/>
+        <!-- orelhinhas de pelúcia com degradê e brilho -->
+        <circle class="m-ear" cx="55" cy="59" r="18"/>
+        <circle class="m-ear" cx="145" cy="59" r="18"/>
+        <circle class="m-ear-inner" cx="55" cy="60" r="8.5"/>
+        <circle class="m-ear-inner" cx="145" cy="60" r="8.5"/>
+        <ellipse cx="49" cy="52" rx="5" ry="3" fill="#fff" opacity=".28" transform="rotate(-24 49 52)"/>
+        <ellipse cx="139" cy="52" rx="5" ry="3" fill="#fff" opacity=".28" transform="rotate(-24 139 52)"/>
         <!-- pezinhos -->
-        <ellipse class="m-foot" cx="72" cy="184" rx="15" ry="8"/>
-        <ellipse class="m-foot" cx="128" cy="184" rx="15" ry="8"/>
-        <!-- corpinho -->
-        <ellipse class="m-body" cx="100" cy="118" rx="54" ry="60"/>
-        <ellipse class="m-belly" cx="100" cy="136" rx="33" ry="29"/>
+        <ellipse class="m-foot" cx="71" cy="185" rx="16" ry="8.5"/>
+        <ellipse class="m-foot" cx="129" cy="185" rx="16" ry="8.5"/>
+        <!-- corpinho de pelúcia: degradê suave, brilho e barriguinha costurada -->
+        <ellipse class="m-body" cx="100" cy="118" rx="56" ry="62"/>
+        <ellipse class="m-sheen" cx="74" cy="80" rx="19" ry="10" transform="rotate(-26 74 80)"/>
+        <ellipse class="m-belly" cx="100" cy="138" rx="34" ry="30"/>
+        <ellipse class="m-stitch" cx="100" cy="138" rx="29.5" ry="25.5"/>
+        <ellipse class="m-foot-pad" cx="71" cy="186" rx="7" ry="3.6"/>
+        <ellipse class="m-foot-pad" cx="129" cy="186" rx="7" ry="3.6"/>
+        <!-- capuz de pelúcia: faixa fofinha sobre a cabecinha + pompons laterais -->
+        <path class="m-hood" d="M51 99 Q47 51 100 48 Q153 51 149 99"/>
+        <circle class="m-fluff" cx="50" cy="95" r="8.5"/>
+        <circle class="m-fluff" cx="150" cy="95" r="8.5"/>
+        <circle class="m-fluff" cx="72" cy="56" r="7"/>
+        <circle class="m-fluff" cx="128" cy="56" r="7"/>
+        <!-- prendedorzinho de estrelinha no capuz -->
+        <path d="M150 76l1.9 4.3 4.3 1.9-4.3 1.9-1.9 4.3-1.9-4.3-4.3-1.9 4.3-1.9z" fill="#FFD94D" stroke="#E8A812" stroke-width="1.2" stroke-linejoin="round"/>
         <!-- bracinhos -->
-        <g class="m-arm m-arm-left"><ellipse class="m-arm-shape" cx="44" cy="122" rx="11" ry="20" transform="rotate(18 44 122)"/></g>
-        <g class="m-arm m-arm-right"><ellipse class="m-arm-shape" cx="156" cy="122" rx="11" ry="20" transform="rotate(-18 156 122)"/></g>
+        <g class="m-arm m-arm-left"><ellipse class="m-arm-shape" cx="43" cy="124" rx="11.5" ry="21" transform="rotate(18 43 124)"/></g>
+        <g class="m-arm m-arm-right"><ellipse class="m-arm-shape" cx="157" cy="124" rx="11.5" ry="21" transform="rotate(-18 157 124)"/></g>
         <!-- rostinho -->
         <g class="m-face">
+          <path class="m-brow" d="M72 93 Q81 89.5 90 93"/>
+          <path class="m-brow" d="M110 93 Q119 89.5 128 93"/>
           <g class="m-eyes-normal" fill="#221C3F">
-            <g class="m-eye"><circle cx="81" cy="106" r="7.5"/><circle cx="84" cy="103" r="2.6" fill="#fff"/></g>
-            <g class="m-eye"><circle cx="119" cy="106" r="7.5"/><circle cx="122" cy="103" r="2.6" fill="#fff"/></g>
+            <g class="m-eye"><circle cx="81" cy="106" r="8.4"/><circle cx="84.2" cy="102.6" r="3.1" fill="#fff"/><circle cx="78.4" cy="109.2" r="1.4" fill="#fff" opacity=".9"/></g>
+            <g class="m-eye"><circle cx="119" cy="106" r="8.4"/><circle cx="122.2" cy="102.6" r="3.1" fill="#fff"/><circle cx="116.4" cy="109.2" r="1.4" fill="#fff" opacity=".9"/></g>
           </g>
           <g class="m-eyes-happy" fill="none" stroke="#221C3F" stroke-width="4" stroke-linecap="round">
             <path d="M72 108 Q81 97 90 108"/>
@@ -632,8 +679,9 @@ O jogo se passa no estado fictício de Leonida</textarea>
             <path d="M72 104 Q81 112 90 106"/>
             <path d="M110 106 Q119 112 128 104"/>
           </g>
-          <ellipse class="m-cheek" cx="66" cy="122" rx="8.5" ry="5"/>
-          <ellipse class="m-cheek" cx="134" cy="122" rx="8.5" ry="5"/>
+          <ellipse class="m-cheek" cx="63" cy="123" rx="11.5" ry="7"/>
+          <ellipse class="m-cheek" cx="137" cy="123" rx="11.5" ry="7"/>
+          <ellipse class="m-nose" cx="100" cy="117.5" rx="4.2" ry="3"/>
           <path class="m-mouth-idle" d="M91 126 Q100 133 109 126" fill="none" stroke="#221C3F" stroke-width="3.6" stroke-linecap="round"/>
           <g class="m-mouth-talk"><ellipse cx="100" cy="129" rx="6" ry="6.5" fill="#5B2340"/><ellipse cx="100" cy="132" rx="3.6" ry="2.2" fill="#FF8FA8"/></g>
           <path class="m-mouth-happy" d="M88 124 Q100 140 112 124 Q100 130 88 124 Z" fill="#5B2340"/>
@@ -999,17 +1047,17 @@ function identityAnswer(raw){
   var n = ' ' + normalize(raw).replace(/[?!.,;:]+/g,' ').replace(/\s+/g,' ').trim() + ' ';
   /* Perguntas sobre outras empresas/coisas famosas NÃO são sobre esta IA */
   if(/(apple|facebook|instagram|google|microsoft|tesla|amazon|youtube|tiktok|whatsapp|netflix|disney|minecraft|gta|nasa|brasil|mundo|universo|internet|computador|bitcoin|openai|chatgpt|samsung|nike)/.test(n)){
-    if(!/(minha ia|desse site|deste site|dessa ia|desta ia|desse app|daqui)/.test(n)) return null;
+    if(!/(lumi ai| lumi |minha ia|desse site|deste site|dessa ia|desta ia|desse app|daqui)/.test(n)) return null;
   }
   /* "Quem é você?" — apresentação */
-  if(/quem e (voce|vc)|o que (voce|vc) e |qual (e )?o seu nome|como (voce|vc) se chama|se apresenta|quem e essa ia|quem e esta ia/.test(n)){
-    return 'Eu sou a **Minha IA** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
+  if(/quem e (voce|vc)|o que (voce|vc) e |qual (e )?o seu nome|como (voce|vc) se chama|se apresenta|quem e essa ia|quem e esta ia|quem e a lumi/.test(n)){
+    return 'Eu sou a **Lumi AI** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
   }
-  var selfRef = /(voce|vc|te\b|ti\b|essa ia|esta ia|dessa ia|desta ia|esse site|este site|desse site|deste site|do site|da ia|daqui|desse app|deste app|dessa pagina|desta pagina|dessa pagina|minha ia|esse chatbot|desse chatbot)/.test(n);
+  var selfRef = /(voce|vc|te\b|ti\b|essa ia|esta ia|dessa ia|desta ia|esse site|este site|desse site|deste site|do site|da ia|daqui|desse app|deste app|dessa pagina|desta pagina|dessa pagina|lumi ai| lumi |minha ia|esse chatbot|desse chatbot)/.test(n);
   var creatorWord = /(criou|criador|fundou|fundador|fez|dono|desenvolveu|desenvolvedor|inventou|inventor|programou|construiu|autor|responsavel)/.test(n);
   var standaloneCreator = /(quem|qual)/.test(n) && creatorWord && !/(criador|fundador|dono|desenvolvedor)\s+(do|da|de|dos|das)\s+(?!site|ia|daqui|voce|vc|minha)/.test(n) && !/(criou|fundou|fez|desenvolveu)\s+(o|a|os|as)\s+(?!site|ia|voce|vc)/.test(n);
   if((selfRef && creatorWord) || standaloneCreator){
-    return 'Fui criada pelo **Ness**, o fundador deste site. Ele criou a Minha IA pra responder dúvidas de qualquer tema de forma simples e direta.';
+    return 'Fui criada pelo **Ness**, o fundador deste site. Ele criou a Lumi AI pra responder dúvidas de qualquer tema de forma simples e direta.';
   }
   return null;
 }
@@ -1024,10 +1072,10 @@ function localAnswer(raw){
   if(common) return common;
 
   if(hasIn(q,['bom dia','boa tarde','boa noite']) || ((hasIn(q,['ola','hey','eai','e ai']) || /^oi\b/i.test(q)) && q.length < 30)){
-    return 'Olá! 👋 Eu sou a **Minha IA**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
+    return 'Olá! 👋 Eu sou a **Lumi AI**, sua assistente pessoal pública.\n\nPode perguntar sobre **qualquer assunto** — ciência, história, tecnologia, receitas, estudos, saúde geral, curiosidades, jogos... Se eu não souber de cabeça, busco na web e te mostro a fonte.\n\nVocê tem **'+state.credits+' créditos** restantes.';
   }
-  if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e','quem criou voce','quem fundou','quem e o dono','quem fez'])){
-    return 'Eu sou a **Minha IA** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
+  if(hasIn(q,['quem e voce','seu nome','quem te criou','o que voce e','quem criou voce','quem fundou','quem e o dono','quem fez','lumi ai'])){
+    return 'Eu sou a **Lumi AI** ✦ — fui criada pelo **Ness**, o fundador deste site.\n\nPosso responder dúvidas de qualquer tema, buscar informações e ajudar no dia a dia. É só perguntar!';
   }
   if(hasIn(q,['bolo de cenoura'])){
     return '🥕 **Bolo de cenoura com chocolate — receita simples**\n\n**Massa:** 3 cenouras médias, 4 ovos, 1 xícara de óleo, 2 xícaras de açúcar, 2 e 1/2 xícaras de farinha de trigo, 1 colher (sopa) de fermento.\n\n1. Bata no liquidificador cenoura, ovos, óleo e açúcar até ficar liso\n2. Misture com a farinha numa tigela e, por último, o fermento\n3. Asse em forma untada a 180°C por cerca de 40 min (teste do palito)\n\n**Cobertura:** 1 xícara de açúcar, 1/2 xícara de chocolate em pó, 1 colher de manteiga e 4 colheres de leite — ferva 2 min e jogue quente sobre o bolo.';
@@ -2437,7 +2485,7 @@ document.getElementById('clearBtn').addEventListener('click', function(){
 });
 
 /* Boas-vindas */
-addMsg('ai', isPremiumActive() ? 'Olá! 👋 Pergunte qualquer coisa — idade de famosos, capitais, ciência, história, curiosidades. Respondo direto, em português.\n\nVocê está no **Premium**: créditos ilimitados, sem espera.' : 'Olá! 👋 Pergunte qualquer coisa — idade de famosos, capitais, ciência, história, curiosidades. Respondo direto, em português.\n\nVocê tem **100 créditos**: 1 por pergunta, com +50 a cada hora.');
+addMsg('ai', isPremiumActive() ? 'Olá! 👋 Eu sou a **Lumi AI**. Pergunte qualquer coisa — idade de famosos, capitais, ciência, história, curiosidades. Respondo direto, em português.\n\nVocê está no **Premium**: créditos ilimitados, sem espera.' : 'Olá! 👋 Eu sou a **Lumi AI**. Pergunte qualquer coisa — idade de famosos, capitais, ciência, história, curiosidades. Respondo direto, em português.\n\nVocê tem **100 créditos**: 1 por pergunta, com +50 a cada hora.');
 renderCredits();
 </script>
 
